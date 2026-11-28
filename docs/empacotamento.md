@@ -39,3 +39,7 @@ Para recriar o repositório em outro lugar: publicar o pacote `bin-v1` (pré-lan
 
 ## Rodar no Linux
 Baixe o `HomeLab-<versão>.AppImage` do Release, marque como executável (`chmod +x HomeLab-*.AppImage`) e execute (`./HomeLab-*.AppImage`) ou dê duplo clique. Não instala nada e não pede senha; para remover, apague o arquivo. Se não abrir: em distribuições recentes pode faltar o FUSE 2 (`sudo apt install libfuse2`, ou `libfuse2t64` no Ubuntu 24.04), e o sandbox do Chromium pode ser bloqueado pelo AppArmor (rode com `--no-sandbox`). Ffmpeg, yt-dlp e Whisper são baixados pelo assistente do app para `userData/bin/linux-x64`, porque o AppImage é somente leitura. Não atualiza sozinho (o app avisa e abre o Release).
+
+## Licença e avisos de terceiros
+- O código está sob a **PolyForm Strict 1.0.0** (`LICENSE`): visível, mas só leitura e uso não comercial. O instalador leva o `LICENSE` (como `LICENSE.txt`) e o `THIRD_PARTY_NOTICES.md` ao lado do executável (`extraResources` em `electron-builder.yml`).
+- `THIRD_PARTY_NOTICES.md` é **gerado a cada build** (`npm run dist:*` roda `npm run notices` antes do `electron-builder`; `scripts/third-party-notices.mjs`) a partir das dependências do processo principal e dos pacotes que o front importa, com a licença de cada um. Não é versionado: nada para atualizar à mão. Em todo pull request a CI roda `npm run notices -- --check`, que **falha** se entrar dependência com GPL/AGPL/SSPL, sem licença ou `UNLICENSED`.

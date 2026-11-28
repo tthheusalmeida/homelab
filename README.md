@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/tthheusalmeida/homelab/releases/latest"><img alt="Última versão" src="https://img.shields.io/github/v/release/tthheusalmeida/homelab?style=flat-square&color=0e7490&label=vers%C3%A3o" /></a>
   <img alt="Plataformas" src="https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux-0e7490?style=flat-square" />
-  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-0e7490?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="Licença PolyForm Strict" src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Strict-0e7490?style=flat-square" /></a>
 </p>
 
 <p align="center">
@@ -151,4 +151,4 @@ A documentação fica em [`docs/`](docs/): arquitetura, canais IPC, empacotament
 
 ## Licença
 
-[MIT](LICENSE)
+O código fica visível por transparência, mas **não é de uso livre**: está sob a [PolyForm Strict 1.0.0](LICENSE). Dá para ler e usar para fins não comerciais; não dá para copiar, modificar nem redistribuir. O app instalado segue os Termos de Uso do site. O que é de terceiros (bibliotecas, Electron, whisper.cpp, ffmpeg, yt-dlp...) mantém a licença própria: a lista, com o texto de cada licença, é gerada a cada build (`npm run notices`) e vai no instalador como `THIRD_PARTY_NOTICES.md`.

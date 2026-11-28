@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "HomeLab desktop (Electron)",
-  "license": "MIT",
+  "license": "PolyForm-Strict-1.0.0",
   "main": "dist/main/index.js",
   "engines": {
     "node": ">=24.14.0"
@@ -27,16 +27,17 @@
     "icons": "node scripts/build-icons.mjs",
     "fonts": "node scripts/build-fonts-css.mjs",
     "dist": "npm run dist:win",
-    "dist:dir": "npm run icons && npm run build && electron-builder --win dir --x64",
-    "dist:win": "npm run icons && npm run build && electron-builder --win nsis --x64",
-    "dist:linux": "npm run build && electron-builder --linux AppImage --x64",
+    "dist:dir": "npm run icons && npm run build && npm run notices && electron-builder --win dir --x64",
+    "dist:win": "npm run icons && npm run build && npm run notices && electron-builder --win nsis --x64",
+    "dist:linux": "npm run build && npm run notices && electron-builder --linux AppImage --x64",
     "prepare": "husky",
     "test:commitlint": "node --test scripts/commitlint.test.mjs",
     "test:release": "node --test scripts/release/release.test.mjs scripts/bin-utils.test.mjs scripts/changed-checks.test.mjs",
     "check:changed": "node scripts/changed-checks.mjs",
     "check:all": "npm run lint && npm run typecheck:renderer && npm test && npm run test:renderer",
     "bin:pack": "node scripts/bin-pack.mjs",
-    "bin:fetch": "node scripts/bin-fetch.mjs"
+    "bin:fetch": "node scripts/bin-fetch.mjs",
+    "notices": "node scripts/third-party-notices.mjs"
   },
   "jest": {
     "moduleFileExtensions": [
