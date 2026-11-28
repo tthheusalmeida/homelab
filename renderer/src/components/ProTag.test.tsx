@@ -16,6 +16,6 @@ describe('ProTag', () => {
   it('when a class is given, should merge it with the tag style', () => {
     render(<ProTag className="ml-2" />);
 
-    expect(screen.getByText('Plano Pro')).toHaveClass('ml-2', 'bg-primary');
+    expect(screen.getByText('Plano Pro')).toHaveClass('ml-2', 'bg-brand');
   });
 });

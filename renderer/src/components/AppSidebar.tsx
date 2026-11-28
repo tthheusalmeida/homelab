@@ -211,13 +211,14 @@ export function AppSidebar() {
               <SidebarMenuButton
                 onClick={openAccount}
                 aria-label={AccountStrings.openAccount}
-                className="h-10 select-none text-[13px]"
+                className="h-10 select-none overflow-visible text-[13px]"
               >
                 <AccountAvatar
                   name={account.name}
                   email={account.email}
                   photoUrl={account.photoUrl}
                   size={28}
+                  premium={account.plan === 'pro'}
                 />
                 <span className="min-w-0 flex-1 truncate text-left">
                   {account.name ?? account.email}

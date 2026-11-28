@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
 
-import { CreditCard, LogOut, RefreshCw, Sparkles, Undo2 } from 'lucide-react';
+import { CreditCard, LogOut, RefreshCw, Undo2 } from 'lucide-react';
 
+import { SubscribeButton } from '#components/SubscribeButton';
 import { Tip } from '#components/Tip';
 import {
   useAccount,
-  useOpenCheckout,
   useOpenPortal,
   useOpenSubscriptions,
   useRefreshAccount,
@@ -41,15 +41,13 @@ function IconAction({ label, children, loading = false, ...props }: IconActionPr
  */
 function AccountActionsBar() {
   const { data: state } = useAccount();
-  const checkout = useOpenCheckout();
   const portal = useOpenPortal();
   const subscriptions = useOpenSubscriptions();
   const refresh = useRefreshAccount();
   const signOut = useSignOut();
 
   useErrorAlert(
-    checkout.error?.message ??
-      portal.error?.message ??
+    portal.error?.message ??
       subscriptions.error?.message ??
       (refresh.isError ? AccountStrings.refreshFailed : null),
   );
@@ -103,11 +101,7 @@ function AccountActionsBar() {
         </IconAction>
       </div>
 
-      {state.plan !== 'pro' && (
-        <Button loading={checkout.isPending} onClick={() => checkout.mutate()}>
-          <Sparkles /> {AccountStrings.subscribeShort}
-        </Button>
-      )}
+      {state.plan !== 'pro' && <SubscribeButton />}
     </DialogFooter>
   );
 }

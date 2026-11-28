@@ -56,6 +56,21 @@ describe('AppSidebar', () => {
     expect(await screen.findByRole('dialog', { name: 'Minha conta' })).toBeInTheDocument();
   });
 
+  it('when the account is Pro, should let the crown sticker go beyond the button so it is not cut', async () => {
+    mockApi({
+      [IpcChannels.account.state]: () =>
+        ok(accountState({ name: 'Ana Souza', plan: 'pro', trialEndsAt: null, proValidUntil: 2_000_000_000_000 })),
+    });
+
+    renderSidebar();
+
+    const button = await screen.findByRole('button', { name: 'Abrir a minha conta' });
+
+    // o botão do menu corta o que passa dele por padrão (overflow-hidden); a coroa precisa passar
+    expect(button).toHaveClass('overflow-visible');
+    expect(button.querySelector('[data-slot=premium-crown]')).not.toBeNull();
+  });
+
   it('when there is no account yet, should not show the account item', () => {
     renderSidebar();
 

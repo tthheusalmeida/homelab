@@ -133,5 +133,46 @@ Todo recurso que é só do Pro usa a **mesma parede**, para o usuário entender 
 
 Outras mensagens:
 - **Pagamento:** se o servidor responde com erro ao abrir o checkout ou o portal, a mensagem é "Não foi possível abrir o pagamento agora. Tente de novo em instantes." (e não "sem internet"); sem rede de verdade: "Sem conexão com o servidor. Confira a internet e tente de novo."
-- **Cota do dia do teste:** a mensagem nomeia a criação: "Você já criou um mapa mental hoje. Volte amanhã ou assine o Pro."; com outra em andamento: "Já há uma criação em andamento. Termine uma antes de começar outra."
+- **Cota do dia do teste:** a mensagem nomeia a criação: "Você já criou um mapa mental hoje. Assine o Pro ou espere até amanhã."; com outra em andamento: "Já há uma criação em andamento. Termine uma antes de começar outra."
 - **Alerta (Snackbar) de erro:** o texto longo ganha mais tempo na tela (90 ms por caractere, de 6 s até 12 s) e o cartão é mais estreito (até 28 rem).
+
+## Nova tarefa: cartão travado
+
+Na tela **Nova tarefa**, cada cartão (PDF para resumo, vídeo para transcrição, vídeo para resumo) fica **desfocado e fora do alcance** (`CardLock`, `inert`) com um aviso por cima, só no teste grátis:
+- **Criação em andamento:** vale para todos os cartões (o teste roda uma de cada vez). Mostra "Criação em andamento", a explicação e "Ver andamento", que leva a Em andamento.
+- **Cota do dia usada:** trava só o cartão daquele tipo. Mostra a coroa, "Já criou hoje", "Assine o Pro ou espere até amanhã." e "Assinar o Pro".
+- No Pro (sem limite) ou sem a contagem do servidor, nada trava. A regra está em `pages/jobs/create/lock.ts` (`jobTypeLock`, que usa o `daily` da conta) e o cartão destrava sozinho quando a criação termina, é devolvida ou vira o dia.
+
+## Botão "Assinar o Pro"
+
+Há um só botão (`components/SubscribeButton.tsx`), usado nas paredes do Pro, no cartão travado de Nova tarefa, no diálogo "Adicionar a um livro" e na modal da conta: tamanho padrão, **ícone de coroa** e o texto "Assinar o Pro". Ao clicar, todo o conteúdo dá lugar ao carregamento, com largura mínima (`min-w-36`) para o botão não encolher nem quebrar o layout. A falha do pagamento aparece no alerta do rodapé.
+
+## Quem é Pro
+
+- **Coroa no avatar:** quem tem o plano Pro ganha o adesivo de coroa do site no canto superior direito do hexágono da foto, no menu lateral e na modal da conta (`AccountAvatar` com `premium`). Ela fica virada para a esquerda, a 30° (o ângulo da aresta do hexágono), apoiada no vértice de cima e avançando para o lado esquerdo.
+- **Etiqueta do plano (`PlanTag`):** na modal da conta, no canto direito do **Perfil**, ao lado do nome: cinza "Teste grátis" (discreta), **ciano** "Plano Pro" (o destaque) e cinza apagado "Teste encerrado", na forma de hexágono achatado do site.
+- **Modal da conta no Pro:** o painel ganha o destaque em azul ciano (cor da marca), "Você é Pro!" e "Obrigado por apoiar o HomeLab." (a coroa já está no avatar, então não se repete no texto). O nome do plano também fica ciano.
+- **Fundo 3D:** o painel do plano (Pro) e o painel "homelab — status" da **Início** (Pro) trocam a colmeia 2D simples pela colmeia 3D do app (`HexScene` com `backdrop`: só a colmeia, sem o logo, no tamanho do próprio espaço, ancorada à direita e desvanecendo para a esquerda para o texto continuar legível). Na Início ela cobre o painel desvanecendo para a esquerda e tem um efeito que escurece as bordas (tema escuro). Fora do Pro, a Início mantém o desenho simples.
+- **Transição entre planos:** o painel do plano é refeito quando o plano muda (teste, Pro, vencido) e entra com um fade; a etiqueta do perfil também é refeita e entra com um leve crescimento.
+- **Criações de hoje:** no Pro os hexágonos continuam em cada item, **pulsando** (3 por item, em ciano, um atrás do outro), no lugar dos hexágonos de cota do teste.
+- **Comemoração:** quando o plano muda de teste (ou vencido) para Pro com o app aberto, o confete estoura no meio da janela e um aviso agradece (`ProWelcome`). Abrir o app já como Pro não comemora de novo.
+
+## Parede do Pro sem rolagem à toa
+
+A parede (`ProWall`) tem altura própria (mínimo de 26 rem e teto de 40 rem), e não a da janela: o cabeçalho da tela já ocupa espaço, então usar a janela inteira fazia a página rolar sem necessidade. Fora da Conversa (que ocupa a tela cheia), ela não cria rolagem num conteúdo pequeno.
+
+## Modal da conta: foco e Escape
+
+O foco inicial da modal vai para ela mesma (e não para o primeiro botão, "Atualizar plano"), porque no botão o tooltip abria sozinho e o primeiro Escape só o fechava, deixando a modal aberta.
+
+## Cores: o plano é ciano, o resto é a cor de destaque
+
+- **O que é do plano** (etiqueta "Plano Pro", nome do plano, "Você é Pro!", borda do painel do plano, etiqueta "Plano Pro" das telas bloqueadas) é sempre **azul ciano da marca** (`brand`), mesmo que o usuário troque a cor de destaque.
+- **O resto** (hexágono do avatar e iniciais, hexágonos de "Criações de hoje", botões) usa a **cor de destaque** escolhida em Configurações > Aparência (`primary`).
+- **Única exceção dentro do plano:** o fundo 3D de colmeia (`HexScene` com `backdrop`) segue a cor de destaque: ele lê `--primary` e muda na hora quando a cor é trocada. O logo e a colmeia das telas com logo (login) continuam no ciano da marca, como no site.
+- **Fundo mais preto:** a colmeia do painel do plano (Pro) tem o escurecimento forte nas bordas (`HexVignette strength="strong"`), e a da Início o normal; só no tema escuro.
+- **Sem distorção, igual ao site:** a colmeia usa a mesma câmera, o mesmo hexágono e a mesma proporção da página do site. Um canvas muito largo e baixo (o painel da Início, o da modal) esticava a perspectiva e distorcia o desenho, então o canvas de fundo tem a proporção 16:9 da tela (`aspect-video`), fica centralizado e o painel corta o que passa: o hexágono tem o mesmo formato e o mesmo tamanho do site. Só na **Início** os hexágonos são 30% menores (`HexScene` com `cellScale={0.7}`), para a colmeia ficar mais fina atrás do painel; na modal da conta ficam iguais aos do site.
+
+## Coroa na lateral
+
+O botão do menu lateral corta por padrão o que passa dele (`overflow-hidden`); o item da conta usa `overflow-visible` para o adesivo de coroa aparecer inteiro. Ele fica acima dos itens vizinhos do menu e abaixo da modal (`z-50`) e dos avisos do rodapé (`z-[70]`), porque está dentro da barra lateral.

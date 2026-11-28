@@ -1,9 +1,6 @@
-import { cn } from "#lib/utils";
-
 import { ProWallStrings } from "#lib/account-text";
-
-/** Etiqueta em hexágono achatado (a mesma forma da etiqueta de plano do site) que marca um recurso do Pro. */
-const HEX_TAG_CLIP = "[clip-path:polygon(8px_0,calc(100%-8px)_0,100%_50%,calc(100%-8px)_100%,8px_100%,0_50%)]";
+import { HEX_TAG_CLIP } from "#lib/hex";
+import { cn } from "#lib/utils";
 
 /**
  * "Plano Pro" em destaque no canto da tela (`PageHeader` com `tag`): avisa de longe que aquela parte do app só
@@ -14,7 +11,7 @@ export function ProTag({ className }: { className?: string }) {
     <span
       data-slot="pro-tag"
       className={cn(
-        "inline-flex items-center bg-primary px-5 py-1 font-mono text-[10.5px] font-bold tracking-[0.1em] whitespace-nowrap text-primary-foreground uppercase select-none",
+        "inline-flex items-center bg-brand px-5 py-1 font-mono text-[10.5px] font-bold tracking-[0.1em] whitespace-nowrap text-black uppercase select-none",
         HEX_TAG_CLIP,
         className,
       )}

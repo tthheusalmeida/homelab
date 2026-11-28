@@ -30,7 +30,7 @@ describe('AccountActions', () => {
     });
 
     renderActions();
-    await userEvent.click(await screen.findByRole('button', { name: 'Assinar' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Assinar o Pro' }));
 
     await waitFor(() => expect(invoke).toHaveBeenCalledWith(IpcChannels.account.checkout));
     expect(screen.queryByRole('button', { name: /gerenciar assinatura/i })).not.toBeInTheDocument();
@@ -46,7 +46,7 @@ describe('AccountActions', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Gerenciar assinatura' }));
 
     await waitFor(() => expect(invoke).toHaveBeenCalledWith(IpcChannels.account.portal));
-    expect(screen.queryByRole('button', { name: 'Assinar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Assinar o Pro' })).not.toBeInTheDocument();
   });
 
   it('when the actions are icons, should name each one with an accessible label', async () => {
@@ -89,7 +89,7 @@ describe('AccountActions', () => {
     });
 
     renderActions();
-    await userEvent.click(await screen.findByRole('button', { name: 'Assinar' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Assinar o Pro' }));
 
     expect(await screen.findByText('Você já é Pro.')).toBeInTheDocument();
   });

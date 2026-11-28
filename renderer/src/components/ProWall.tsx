@@ -1,16 +1,11 @@
 import type { ReactNode } from "react";
 
-import { Sparkles } from "lucide-react";
-
 import { cn } from "#lib/utils";
 
 import crownDark from "../assets/stickers/coroa-dark.svg";
 import crownLight from "../assets/stickers/coroa-light.svg";
 
-import { useOpenCheckout } from "#hooks/use-account";
-import { useErrorAlert } from "#hooks/use-error-alert";
-import { ProWallStrings } from "#lib/account-text";
-import { Button } from "#ui/button";
+import { SubscribeButton } from "#components/SubscribeButton";
 import { Card, CardContent } from "#ui/card";
 
 interface ProWallProps {
@@ -28,18 +23,15 @@ interface ProWallProps {
  * Parede de um recurso que o plano não inclui, a mesma em todo o app: o recurso aparece **desfocado** (um
  * desenho de mentira, sem dado real, e fora do alcance do clique), e no centro da área de conteúdo um cartão
  * com o adesivo de coroa do plano Pro (o mesmo do site), a mensagem e o botão para assinar. Quem usa só dá o
- * texto e o desenho de fundo.
+ * texto e o desenho de fundo. A altura é só a do recurso (com mínimo e teto) e não a da janela, porque o
+ * cabeçalho da tela já ocupa espaço: usar a janela inteira faria a página rolar sem precisar.
  */
 export function ProWall({ title, message, backdrop, actions, className }: ProWallProps) {
-  const checkout = useOpenCheckout();
-
-  useErrorAlert(checkout.error?.message);
-
   return (
     <div
       data-testid="pro-wall"
       className={cn(
-        "relative min-h-[calc(100dvh-9rem)] animate-enter-fade overflow-hidden rounded-lg",
+        "relative max-h-[40rem] min-h-[26rem] animate-enter-fade overflow-hidden rounded-lg",
         className,
       )}
     >
@@ -64,10 +56,7 @@ export function ProWall({ title, message, backdrop, actions, className }: ProWal
             <p className="text-sm text-muted-foreground">{message}</p>
 
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <Button loading={checkout.isPending} onClick={() => checkout.mutate()}>
-                {!checkout.isPending && <Sparkles />}
-                {ProWallStrings.subscribe}
-              </Button>
+              <SubscribeButton />
 
               {actions}
             </div>

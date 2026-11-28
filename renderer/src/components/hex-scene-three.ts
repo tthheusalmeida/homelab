@@ -2,6 +2,7 @@ import {
   AmbientLight,
   BackSide,
   Clock,
+  Color,
   ColorManagement,
   CylinderGeometry,
   DirectionalLight,
@@ -34,6 +35,8 @@ const ICON_LIGHT = 0xe0f2fe;
 const EDGE_GRAY = 0x9aa5b1;
 const EDGE_BLUE = 0x0e7490;
 const CELL_SIZE = 1.35;
+/** Meia largura da colmeia, em unidades da cena (a mesma do site). */
+const FIELD_HALF_WIDTH = 24;
 const CAMERA_Z = 15;
 const FOV = 45;
 /** Altura do logo montado, em unidades da cena (três hexágonos de raio 0,95). */
@@ -87,11 +90,32 @@ function seeded(seed: number) {
   };
 }
 
+export interface HexSceneOptions {
+  /** O espaço da tela onde o logo fica: ele acompanha a posição e a altura desse elemento. */
+  anchor?: HTMLElement | null;
+  /** Desenha o logo de três hexágonos (padrão). `false` deixa só a colmeia, para fundos de cartões e páginas. */
+  logo?: boolean;
+  /**
+   * Tamanho dos hexágonos da colmeia em relação ao do site (1 = igual; 0,7 = 30% menores). A colmeia se
+   * estende para cobrir o espaço, então hexágonos menores só deixam a colmeia mais fina.
+   */
+  cellScale?: number;
+  /**
+   * O tamanho da cena: a janela inteira (padrão, para telas cheias) ou o do próprio `canvas`
+   * (um fundo dentro de um cartão ou de uma página, que acompanha o tamanho dele).
+   */
+  fit?: "window" | "canvas";
+}
+
 /**
- * Desenha a cena no `canvas` e devolve a função que a desmonta. `anchor` é o espaço da tela onde o logo fica:
- * ele acompanha a posição e a altura desse elemento. Sem WebGL devolve uma função vazia.
+ * Desenha a cena no `canvas` e devolve a função que a desmonta. Sem WebGL devolve uma função vazia.
  */
-export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement | null): () => void {
+export function createHexScene(canvas: HTMLCanvasElement, options: HexSceneOptions = {}): () => void {
+  const { anchor = null, logo: withLogo = true, fit = "window", cellScale = 1 } = options;
+  /** Fundo de cartão ou de página (sem o logo): a colmeia segue a cor de destaque do app, não o ciano fixo. */
+  const followsAccent = fit === "canvas" && !withLogo;
+  const cellSize = CELL_SIZE * cellScale;
+
   let renderer: WebGLRenderer;
 
   try {
@@ -147,8 +171,34 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
   const blueLine = new LineBasicMaterial({ color: EDGE_BLUE, transparent: true, opacity: 0.95 });
   const grayRim = new MeshBasicMaterial({ color: EDGE_GRAY, side: BackSide });
 
+  /** A cor de destaque escolhida em Configurações (`--primary`); sem ela, o ciano da marca. */
+  const readAccent = (dark: boolean): Color => {
+    const css = getComputedStyle(root).getPropertyValue("--primary").trim();
+
+    return new Color(css || (dark ? 0x22d3ee : 0x0891b2));
+  };
+
   const applyTheme = () => {
     const dark = isDark();
+
+    if (followsAccent) {
+      const accent = readAccent(dark);
+
+      scene.fog = new Fog(dark ? 0x0b0c0e : 0xf4f5f7, 16, 34);
+      ambient.intensity = (dark ? 0.55 : 1.05) * LEGACY_LIGHT;
+      key.intensity = (dark ? 0.55 : 0.4) * LEGACY_LIGHT;
+      key.color.copy(accent);
+      darkMat.color.setHex(dark ? 0x1a1d21 : 0xdde1e6);
+      grayRim.color.setHex(dark ? EDGE_GRAY : 0x8e99a6);
+      grayLine.color.copy(grayRim.color);
+      glowMat.color.copy(accent).lerp(new Color(dark ? 0x000000 : 0xffffff), dark ? 0.45 : 0.55);
+      glowMat.emissive.copy(accent);
+      edgeMat.color.copy(accent);
+      edgeMat.opacity = dark ? 0.32 : 0.5;
+
+      return;
+    }
+
     const accent = dark ? 0x22d3ee : 0x0891b2;
 
     scene.fog = new Fog(dark ? 0x0b0c0e : 0xf4f5f7, 16, 34);
@@ -168,16 +218,18 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
   const field = new Group();
   const cells: Cell[] = [];
   const rand = seeded(7);
-  const cellGeometry = hexGeometry(CELL_SIZE * 0.93, 0.35);
+  const cellGeometry = hexGeometry(cellSize * 0.93, 0.35);
   const cellEdges = new EdgesGeometry(cellGeometry);
   let maxDistance = 1;
 
-  for (let q = -12; q <= 12; q++) {
-    for (let r = -9; r <= 9; r++) {
-      const x = CELL_SIZE * Math.sqrt(3) * (q + r / 2);
-      const y = CELL_SIZE * 1.5 * r;
+  const columns = Math.ceil(FIELD_HALF_WIDTH / (cellSize * Math.sqrt(3))) + 5;
 
-      if (Math.abs(x) > 24 || Math.abs(y) > 15) continue;
+  for (let q = -columns; q <= columns; q++) {
+    for (let r = -11; r <= 11; r++) {
+      const x = cellSize * Math.sqrt(3) * (q + r / 2);
+      const y = cellSize * 1.5 * r;
+
+      if (Math.abs(x) > FIELD_HALF_WIDTH || Math.abs(y) > 15) continue;
 
       const lit = rand() < 0.045;
       const mesh = new Mesh(cellGeometry, lit ? glowMat : darkMat);
@@ -231,7 +283,9 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
     makePart(lightMat, 0.97, -0.56, 9, -7, 6, 2.0),
   ];
 
-  scene.add(logo);
+  if (withLogo) {
+    scene.add(logo);
+  }
 
   const gather = (amount: number, time: number) => {
     parts.forEach((part, index) => {
@@ -254,9 +308,15 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
     targetX = (event.clientX / window.innerWidth) * 2 - 1;
     targetY = (event.clientY / window.innerHeight) * 2 - 1;
   };
+  const size = () =>
+    fit === "canvas"
+      ? { width: canvas.clientWidth || 320, height: canvas.clientHeight || 200 }
+      : { width: window.innerWidth, height: window.innerHeight };
   const resize = () => {
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const { width, height } = size();
+
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
     if (reduced) draw(0);
   };
@@ -284,10 +344,12 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
     mouseX += (targetX - mouseX) * 0.05;
     mouseY += (targetY - mouseY) * 0.05;
 
-    gather(reduced ? 1 : clamp01((time - 0.1) / 1.3), time);
-    placeLogo(time);
-    logo.rotation.y = Math.sin(time * 0.45) * 0.35 + mouseX * 0.45;
-    logo.rotation.x = Math.sin(time * 0.5) * 0.12 - mouseY * 0.3;
+    if (withLogo) {
+      gather(reduced ? 1 : clamp01((time - 0.1) / 1.3), time);
+      placeLogo(time);
+      logo.rotation.y = Math.sin(time * 0.45) * 0.35 + mouseX * 0.45;
+      logo.rotation.x = Math.sin(time * 0.5) * 0.12 - mouseY * 0.3;
+    }
 
     field.rotation.x = -0.35 + mouseY * 0.06;
     field.rotation.y = mouseX * 0.08;
@@ -321,7 +383,11 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
   resize();
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", onPointer, { passive: true });
-  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+  const canvasObserver =
+    fit === "canvas" && typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+
+  canvasObserver?.observe(canvas);
+  observer.observe(root, { attributes: true, attributeFilter: ["class", "data-accent"] });
 
   if (reduced) {
     draw(0);
@@ -332,6 +398,7 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
   return () => {
     cancelAnimationFrame(frameId);
     observer.disconnect();
+    canvasObserver?.disconnect();
     window.removeEventListener("resize", resize);
     window.removeEventListener("pointermove", onPointer);
     cells.forEach((cell) => scene.remove(cell.mesh));
@@ -340,5 +407,6 @@ export function createHexScene(canvas: HTMLCanvasElement, anchor?: HTMLElement |
       material.dispose(),
     );
     renderer.dispose();
+    renderer.forceContextLoss();
   };
 }

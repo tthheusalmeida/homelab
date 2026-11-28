@@ -34,7 +34,7 @@ describe('AccountDialog', () => {
     const body = dialog.querySelector('[data-slot=dialog-body]');
 
     expect(dialog).toHaveClass('sm:max-w-3xl');
-    expect(dialog.className).toContain('h-[min(44rem');
+    expect(dialog.className).toContain('h-[min(60rem');
     expect(body).toHaveClass('overflow-y-auto');
     expect(dialog.querySelector('[data-slot=dialog-header]')).not.toBeNull();
     expect(await screen.findByRole('button', { name: 'Sair da conta' })).toBeInTheDocument();

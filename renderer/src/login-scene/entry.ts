@@ -17,6 +17,6 @@ const probe = document.createElement("canvas");
 const hasWebGL = Boolean(probe.getContext("webgl2") ?? probe.getContext("webgl"));
 
 if (canvas && hasWebGL) {
-  createHexScene(canvas, anchor);
+  createHexScene(canvas, { anchor });
   document.documentElement.classList.add("gl");
 }

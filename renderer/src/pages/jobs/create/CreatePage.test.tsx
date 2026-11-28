@@ -12,6 +12,10 @@ const jobTypes = {
   isError: false,
 };
 
+vi.mock("#hooks/use-account", () => ({
+  useAccount: () => ({ data: undefined }),
+  useOpenCheckout: () => ({ mutate: vi.fn(), isPending: false, error: null }),
+}));
 vi.mock("./hooks/useJobsTypes", () => ({
   useJobTypes: () => jobTypes,
 }));

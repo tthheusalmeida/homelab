@@ -2,11 +2,15 @@ import { ErrorState } from '#components/ErrorState';
 import { LoadingState } from '#components/LoadingState';
 import { ReconnectButton } from '#components/ReconnectButton';
 import { AccountAvatar } from '#components/AccountAvatar';
+import { HexScene } from '#components/HexScene';
+import { HexVignette } from '#components/HexVignette';
+import { PlanTag } from '#components/PlanTag';
 import { SettingsGroup, SettingsPanel, SettingsRow, SettingsStack } from '#components/SettingsGroup';
 import { useAccount } from '#hooks/use-account';
 import {
   AccountStrings,
   FEATURE_LABELS,
+  ProPlanStrings,
   planName,
   usageText,
   validityText,
@@ -14,10 +18,13 @@ import {
 import { formatDate } from '#lib/format';
 import { HEX_CLIP } from '#lib/hex';
 import { cn } from '#lib/utils';
-import { Collapsible, CollapsibleContent } from '#ui/collapsible';
 import { ACCOUNT_FEATURES, type AccountFeature, type AccountState } from '#shared/contracts/account';
+import { Collapsible, CollapsibleContent } from '#ui/collapsible';
 
 type Daily = NonNullable<AccountState['daily']>;
+
+/** Quantos hexágonos pulsam no Pro, que não tem limite (o desenho de "sempre disponível"). */
+const UNLIMITED_PIPS = 3;
 
 /**
  * Miolo da modal da conta, em áreas separadas: quem é o usuário, o plano e o que já foi criado hoje. As
@@ -34,23 +41,62 @@ export function AccountPanel() {
     return <ErrorState primaryMessage={AccountStrings.loadError} action={() => void refetch()} />;
   }
 
+  const pro = state.plan === 'pro';
   const validity = validityText(state);
 
   return (
     <SettingsStack>
       <SettingsGroup title={AccountStrings.profile}>
-        <SettingsPanel className="flex-row items-center gap-4">
-          <AccountAvatar name={state.name} email={state.email} photoUrl={state.photoUrl} size={64} />
+        <SettingsPanel className="flex-row items-center gap-6">
+          <AccountAvatar
+            name={state.name}
+            email={state.email}
+            photoUrl={state.photoUrl}
+            size={64}
+            premium={pro}
+          />
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="truncate text-base font-semibold">{state.name ?? state.email ?? '—'}</p>
             {state.name && <p className="truncate text-sm text-muted-foreground">{state.email}</p>}
           </div>
+
+          {/* A etiqueta do plano fica no perfil; a chave a refaz (com uma transição) quando o plano muda. */}
+          {state.plan && (
+            <PlanTag
+              key={state.plan}
+              plan={state.plan}
+              className="shrink-0 animate-enter-scale self-start"
+            />
+          )}
         </SettingsPanel>
       </SettingsGroup>
 
       <SettingsGroup title={AccountStrings.plan}>
-        <SettingsPanel highlight={state.plan === 'pro'}>
+        {/* A chave refaz o painel quando o plano muda (teste para Pro e vice-versa): ele entra com uma transição. */}
+        <SettingsPanel
+          key={state.plan ?? 'none'}
+          data-slot="plan-panel"
+          data-plan={state.plan ?? undefined}
+          className={cn(
+            'relative isolate animate-enter-fade overflow-hidden transition-colors duration-300',
+            pro && 'border-brand/40 bg-brand/5',
+          )}
+        >
+          {/* O mesmo fundo 3D de colmeia do resto do app, só para quem é Pro (atrás do conteúdo, bem escuro). A colmeia segue a cor de destaque; o resto do plano é ciano. */}
+          {pro && (
+            <>
+              <HexScene
+                backdrop
+                className="-z-10 top-1/2 bottom-auto left-auto h-auto aspect-video w-[65%] -translate-y-1/2 opacity-70 [mask-image:linear-gradient(to_left,black_35%,transparent)]"
+              />
+
+              <HexVignette strength="strong" />
+            </>
+          )}
+
+          {pro && <ProCelebration />}
+
           {/* Recolhe suavemente quando a conexão volta; `contents` evita um vão do `gap` com ele fechado. */}
           <Collapsible open={state.offline} className="contents">
             <CollapsibleContent>
@@ -66,7 +112,7 @@ export function AccountPanel() {
 
           <div className="flex flex-col gap-2">
             <SettingsRow label={AccountStrings.plan}>
-              <p className="text-sm font-medium">{planName(state)}</p>
+              <p className={cn('text-sm font-medium', pro && 'text-brand-text')}>{planName(state)}</p>
             </SettingsRow>
 
             {validity && (
@@ -84,9 +130,7 @@ export function AccountPanel() {
             <p className="text-xs text-muted-foreground">{AccountStrings.expiredHint}</p>
           )}
 
-          {state.plan === 'pro' && (
-            <p className="text-xs text-muted-foreground">{AccountStrings.manageHint}</p>
-          )}
+          {pro && <p className="text-xs text-muted-foreground">{AccountStrings.manageHint}</p>}
 
           {state.withdrawalUntil !== null && (
             <p className="text-xs text-muted-foreground">
@@ -98,6 +142,16 @@ export function AccountPanel() {
 
       {state.daily && state.plan !== 'expired' && <UsageGroup daily={state.daily} />}
     </SettingsStack>
+  );
+}
+
+/** Quem assinou o Pro: o título de comemoração e o agradecimento (a coroa já fica no avatar). */
+function ProCelebration() {
+  return (
+    <div data-testid="pro-celebration" className="min-w-0 animate-enter space-y-1">
+      <p className="text-lg font-semibold text-brand-text">{ProPlanStrings.title}</p>
+      <p className="text-sm text-muted-foreground">{ProPlanStrings.thanks}</p>
+    </div>
   );
 }
 
@@ -122,18 +176,25 @@ function UsageGroup({ daily }: { daily: Daily }) {
 /** Uma criação: um hexágono por unidade da cota (cheio = já feita hoje) e "x de y" ao lado. */
 function UsageRow({ feature, daily }: { feature: AccountFeature; daily: Daily }) {
   const used = daily.byFeature[feature];
-  const slots = daily.limit ?? 0;
+  const unlimited = daily.limit === null;
+  const slots = daily.limit ?? UNLIMITED_PIPS;
 
   return (
     <li className="flex items-center gap-3">
-      <span aria-hidden="true" className="flex w-10 shrink-0 items-center gap-1">
+      <span aria-hidden="true" className="flex w-12 shrink-0 items-center gap-1">
         {Array.from({ length: slots }, (_, index) => (
           <span
             key={index}
+            data-pulsing={unlimited || undefined}
+            style={unlimited ? { animationDelay: `${index * 200}ms` } : undefined}
             className={cn(
               'h-[0.9rem] w-[0.78rem] shrink-0',
               HEX_CLIP,
-              index < used ? 'bg-primary' : 'bg-muted-foreground/25',
+              unlimited
+                ? 'animate-pulse bg-primary'
+                : index < used
+                  ? 'bg-primary'
+                  : 'bg-muted-foreground/25',
             )}
           />
         ))}

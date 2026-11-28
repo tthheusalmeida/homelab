@@ -11,6 +11,7 @@ import { CommandPalette } from "#components/CommandPalette";
 import { InstallAssistant } from "#components/InstallAssistant";
 import { NoticeCenter } from "#components/NoticeCenter";
 import { PageHeaderSlotContext } from "#components/PageHeaderSlot";
+import { ProWelcome } from "#components/ProWelcome";
 import { useAppShortcuts } from "#hooks/use-app-shortcuts";
 import { useIpcEvent } from "#hooks/use-ipc-event";
 import { ipc } from "#lib/ipc";
@@ -101,6 +102,8 @@ export function AppLayout() {
       <InstallAssistant />
 
       <NoticeCenter />
+
+      <ProWelcome />
     </SidebarProvider>
     </AccountDialogProvider>
   );

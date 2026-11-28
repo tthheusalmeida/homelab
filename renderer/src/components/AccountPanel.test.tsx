@@ -52,7 +52,8 @@ describe('AccountPanel', () => {
     expect(await screen.findByText('Perfil')).toBeInTheDocument();
     expect(screen.getByText('Ana Souza')).toBeInTheDocument();
     expect(screen.getByText('ana@exemplo.com')).toBeInTheDocument();
-    expect(screen.getByText('Teste grátis')).toBeInTheDocument();
+    // o nome do plano na linha e a etiqueta amarela
+    expect(screen.getAllByText('Teste grátis')).toHaveLength(2);
     expect(screen.getByText('06/12/2026')).toBeInTheDocument();
     expect(screen.getByText('Criações de hoje')).toBeInTheDocument();
   });
@@ -100,6 +101,148 @@ describe('AccountPanel', () => {
 
     expect(await screen.findByText('3 (sem limite)')).toBeInTheDocument();
     expect(screen.getAllByText('0 (sem limite)')).toHaveLength(4);
+  });
+
+  it('when on Pro, should celebrate with the title and a short thanks, with no crown sticker repeated', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const celebration = await screen.findByTestId('pro-celebration');
+
+    expect(celebration).toHaveTextContent('Você é Pro!');
+    expect(celebration).toHaveTextContent('Obrigado por apoiar o HomeLab.');
+    expect(celebration).not.toHaveTextContent(/criações sem limite estão liberados/i);
+    expect(celebration.querySelectorAll('img')).toHaveLength(0);
+    expect(screen.getByText('Pro', { selector: 'p.text-sm' })).toHaveClass('text-brand-text');
+  });
+
+  it('when on Pro, should keep a single crown: the one on the avatar', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+    await screen.findByTestId('pro-celebration');
+
+    expect(document.querySelectorAll('[data-slot=premium-crown]')).toHaveLength(1);
+  });
+
+  it('when on Pro, should draw the 3D honeycomb behind the plan', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const scene = await screen.findByTestId('hex-scene');
+
+    expect(scene).toBeInTheDocument();
+    // 16:9 como o site, para a perspectiva não esticar num painel largo e baixo
+    expect(scene).toHaveClass('aspect-video', 'h-auto');
+    // na modal os hexágonos têm o tamanho do site (a Início é que usa os 30% menores)
+    expect(scene).toHaveAttribute('data-cell-scale', '1');
+  });
+
+  it('when on the trial, should show the gray tag in the profile and no 3D honeycomb', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(trial()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const tag = await screen.findByText('Teste grátis', { selector: '[data-slot=plan-tag]' });
+
+    expect(tag).toHaveClass('bg-muted-foreground/25');
+    expect(tag.closest('[data-slot=plan-panel]')).toBeNull();
+    expect(screen.queryByTestId('hex-scene')).not.toBeInTheDocument();
+  });
+
+  it('when on Pro, should keep the plan in the brand cyan and the rest in the accent color', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const panel = await screen.findByText('Você é Pro!');
+
+    // o plano: ciano da marca
+    expect(panel).toHaveClass('text-brand-text');
+    expect(document.querySelector('[data-slot=plan-panel]')).toHaveClass('border-brand/40');
+    expect(screen.getByText('Plano Pro', { selector: '[data-slot=plan-tag]' })).toHaveClass('bg-brand');
+    // o resto (avatar, criações): cor de destaque
+    expect(document.querySelector('[data-slot=plan-panel]')?.querySelectorAll('.bg-primary')).toHaveLength(0);
+    expect(screen.getAllByText('0 (sem limite)').length).toBeGreaterThan(0);
+  });
+
+  it('when on Pro, should darken the honeycomb background of the plan strongly', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    expect(await screen.findByTestId('hex-vignette')).toHaveAttribute('data-strength', 'strong');
+  });
+
+  it('when on Pro, should show the cyan tag', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const tag = await screen.findByText('Plano Pro', { selector: '[data-slot=plan-tag]' });
+
+    expect(tag).toHaveClass('bg-brand');
+    // a etiqueta fica no perfil, junto do nome, e não no painel do plano
+    expect(tag.closest('[data-slot=plan-panel]')).toBeNull();
+  });
+
+  it('when the plan changes from the trial to Pro, should rebuild the plan panel so it enters with a transition', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(trial()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const tagBefore = await screen.findByText('Teste grátis', { selector: '[data-slot=plan-tag]' });
+    const trialPanel = document.querySelector('[data-slot=plan-panel]');
+
+    expect(trialPanel).toHaveAttribute('data-plan', 'trial');
+    expect(trialPanel).toHaveClass('animate-enter-fade');
+
+    act(() => emitEvent(IpcEvents.accountChanged, pro()));
+
+    const tagAfter = await screen.findByText('Plano Pro', { selector: '[data-slot=plan-tag]' });
+    const proPanel = document.querySelector('[data-slot=plan-panel]');
+
+    expect(proPanel).toHaveAttribute('data-plan', 'pro');
+    expect(proPanel).not.toBe(trialPanel);
+    expect(proPanel).toHaveClass('animate-enter-fade');
+    // a etiqueta também é refeita (entra com a transição de crescimento)
+    expect(tagAfter).not.toBe(tagBefore);
+    expect(tagAfter).toHaveClass('animate-enter-scale');
+  });
+
+  it('when not on Pro, should show no celebration', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(trial()) });
+
+    renderWithProviders(<AccountPanel />);
+    await screen.findByText('Perfil');
+
+    expect(screen.queryByTestId('pro-celebration')).not.toBeInTheDocument();
+  });
+
+  it('when on Pro, should keep the hexagons of each creation and make them pulse', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(pro()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const row = (await screen.findByText('Resumo de PDF')).closest('li');
+    const pips = row?.querySelectorAll('[data-pulsing]');
+
+    expect(pips).toHaveLength(3);
+    // as criações de hoje usam a cor de destaque do app (só o que é do plano é ciano)
+    pips?.forEach((pip) => expect(pip).toHaveClass('animate-pulse', 'bg-primary'));
+  });
+
+  it('when on the trial, should keep the hexagons still: filled for what was used', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(trial()) });
+
+    renderWithProviders(<AccountPanel />);
+
+    const row = (await screen.findByText('Resumo de PDF')).closest('li');
+
+    expect(row?.querySelectorAll('[data-pulsing]')).toHaveLength(0);
+    expect(row?.querySelectorAll('.bg-primary')).toHaveLength(1);
   });
 
   it('when the Pro was canceled, should show until when it still works', async () => {
