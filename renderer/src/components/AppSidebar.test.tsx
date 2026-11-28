@@ -14,6 +14,9 @@ import { availableUpdate } from '#test/updates-fixtures';
 
 import { COLLAPSED_GROUPS_KEY } from '#hooks/use-collapsed-groups';
 
+import { accountState } from '#test/account-fixtures';
+
+import { AccountDialogProvider } from './AccountDialog';
 import { AppSidebar, findActiveUrl } from './AppSidebar';
 
 function Where() {
@@ -24,15 +27,41 @@ const renderSidebar = (path = '/') =>
   render(
     <QueryClientProvider client={createTestQueryClient()}>
       <MemoryRouter initialEntries={[path]}>
-        <SidebarProvider>
-          <AppSidebar />
-          <Where />
-        </SidebarProvider>
+        <AccountDialogProvider>
+          <SidebarProvider>
+            <AppSidebar />
+            <Where />
+          </SidebarProvider>
+        </AccountDialogProvider>
       </MemoryRouter>
     </QueryClientProvider>,
   );
 
 describe('AppSidebar', () => {
+  it('when there is an account, should show its name below Configurações and open the account dialog', async () => {
+    mockApi({ [IpcChannels.account.state]: () => ok(accountState({ name: 'Ana Souza' })) });
+
+    renderSidebar();
+
+    const user = await screen.findByRole('button', { name: 'Abrir a minha conta' });
+    const settings = screen.getByRole('button', { name: 'Configurações' });
+
+    expect(user).toHaveTextContent('Ana Souza');
+    expect(
+      settings.compareDocumentPosition(user) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await userEvent.click(user);
+
+    expect(await screen.findByRole('dialog', { name: 'Minha conta' })).toBeInTheDocument();
+  });
+
+  it('when there is no account yet, should not show the account item', () => {
+    renderSidebar();
+
+    expect(screen.queryByRole('button', { name: 'Abrir a minha conta' })).not.toBeInTheDocument();
+  });
+
   it('when a restart is pending, should show the restart notice with its button above Configurações', async () => {
     mockApi({ [IpcChannels.app.restartPending]: () => ok(true) });
 

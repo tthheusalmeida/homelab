@@ -15,6 +15,9 @@ import { cn } from '#lib/utils';
 export const SNACKBAR_DURATION_MS = 3000;
 /** Erros ficam mais tempo na tela: dá tempo de ler o que falhou. */
 export const SNACKBAR_ERROR_DURATION_MS = 6000;
+/** Mensagem de erro longa fica mais: tempo de leitura por caractere, até um teto. */
+export const SNACKBAR_ERROR_MS_PER_CHAR = 90;
+export const SNACKBAR_ERROR_MAX_MS = 12_000;
 /** Tempo da animação de saída: a mensagem só sai do DOM depois dela. */
 export const SNACKBAR_EXIT_MS = 240;
 
@@ -101,7 +104,13 @@ export function SnackbarProvider({
     (kind: SnackbarKind, text: string, action?: SnackbarAction) => {
       const region = REGION_OF[kind];
       const durationMs =
-        kind === 'error' ? Math.max(duration, SNACKBAR_ERROR_DURATION_MS) : duration;
+        kind === 'error'
+          ? Math.max(
+              duration,
+              SNACKBAR_ERROR_DURATION_MS,
+              Math.min(SNACKBAR_ERROR_MAX_MS, text.length * SNACKBAR_ERROR_MS_PER_CHAR),
+            )
+          : duration;
 
       clearTimeout(timers.current[region]);
       counter.current += 1;
@@ -153,7 +162,7 @@ export function SnackbarProvider({
         role={message.kind === 'error' ? 'alert' : 'status'}
         data-kind={message.kind}
         className={cn(
-          'pointer-events-auto relative flex max-w-[calc(100vw-2rem)] items-center gap-3 overflow-hidden rounded-lg border bg-card px-4 py-3 text-sm shadow-lg',
+          'pointer-events-auto relative flex max-w-[min(calc(100vw-2rem),28rem)] items-center gap-3 overflow-hidden rounded-lg border bg-card px-4 py-2.5 text-sm shadow-lg',
           leaving ? 'animate-exit-down' : 'animate-enter',
         )}
       >

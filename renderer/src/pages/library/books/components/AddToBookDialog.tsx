@@ -13,7 +13,10 @@ import { Input } from "#ui/input";
 
 import { useAddBookChapter, useBooks, useCreateBook } from "../hooks";
 import { bookKindLabels } from "../types";
+import { useOpenCheckout } from "#hooks/use-account";
 import { useErrorAlert } from "#hooks/use-error-alert";
+import { LockedBooksStrings } from "#lib/account-text";
+import { isPlanRequired } from "#lib/plan-required";
 
 interface AddToBookDialogProps {
   open: boolean;
@@ -50,6 +53,23 @@ export function AddToBookDialog({
   );
 }
 
+/** Livros fora do plano: explica e leva a assinar (o hook do checkout só entra em cena neste caso). */
+function ProRequiredNotice() {
+  const checkout = useOpenCheckout();
+
+  useErrorAlert(checkout.error?.message);
+
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">{LockedBooksStrings.dialogMessage}</p>
+
+      <Button loading={checkout.isPending} onClick={() => checkout.mutate()}>
+        {LockedBooksStrings.subscribe}
+      </Button>
+    </div>
+  );
+}
+
 function Picker({
   documentId,
   onDone,
@@ -77,6 +97,11 @@ function Picker({
           add.mutate({ id: book.id, documentId }, { onSuccess: onDone }),
       },
     );
+  }
+
+  // O plano não inclui Livros: explica e leva a assinar, em vez de uma lista que falha.
+  if (isPlanRequired(books.error)) {
+    return <ProRequiredNotice />;
   }
 
   return (

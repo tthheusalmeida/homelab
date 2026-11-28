@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { SidebarProvider, SidebarTrigger } from "#ui/sidebar";
 
 import { AppSidebar } from "../../components/AppSidebar";
+import { AccountDialogProvider } from "#components/AccountDialog";
 import { ClockAndTime } from "#components/ClockAndTime";
 import { CommandPalette } from "#components/CommandPalette";
 import { InstallAssistant } from "#components/InstallAssistant";
@@ -51,6 +52,7 @@ export function AppLayout() {
   }, []);
 
   return (
+    <AccountDialogProvider>
     <SidebarProvider>
       <AppSidebar />
 
@@ -100,5 +102,6 @@ export function AppLayout() {
 
       <NoticeCenter />
     </SidebarProvider>
+    </AccountDialogProvider>
   );
 }
