@@ -73,6 +73,9 @@ jobs:
       - name: Validar o cálculo de versão e changelog do release
         run: npm run test:release
 
+      - name: Licenças de terceiros (falha com GPL/AGPL ou sem licença)
+        run: npm run notices -- --check
+
       - name: Lint
         run: npm run lint
 

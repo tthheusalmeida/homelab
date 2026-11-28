@@ -64,3 +64,6 @@ Thumbs.db
 
 # Binários gerados por scripts/build-whisper-linux.sh
 /dist-components/
+
+# Gerado a cada build do instalador por `npm run notices` (scripts/third-party-notices.mjs)
+/THIRD_PARTY_NOTICES.md

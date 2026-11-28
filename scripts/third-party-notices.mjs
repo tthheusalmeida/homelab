@@ -3,7 +3,9 @@
  * Gera THIRD_PARTY_NOTICES.md: a lista de tudo de terceiros que viaja dentro do app, com versão, licença e o texto
  * de licença de cada pacote. Entram (1) as `dependencies` (processo principal) e (2) os pacotes que o front importa
  * (o Vite junta no bundle, mesmo estando em `devDependencies`), com as dependências de cada um.
- * Uso: `npm run notices` (rode depois de `npm install` e de mudar dependências).
+ * Uso: `npm run notices` (o `dist:*` já roda antes de empacotar, então o instalador sempre leva a lista certa).
+ * `npm run notices -- --check` também falha se aparecer uma dependência com licença que não podemos levar no app
+ * (GPL/AGPL/SSPL sem exceção, sem licença ou "UNLICENSED"); a CI roda isso em todo pull request.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -87,6 +89,15 @@ function repoOf(meta) {
 }
 
 const list = [...seen.values()].sort((a, b) => a.meta.name.localeCompare(b.meta.name));
+
+// Licenças que exigem decisão humana antes de entrar no app
+const BLOCKED = /(^|[^L])GPL|AGPL|SSPL|BUSL|UNLICENSED|UNKNOWN|SEE LICENSE/i;
+const blocked = list.filter(({ meta }) => BLOCKED.test(licenseOf(meta)));
+if (blocked.length) {
+  const lines = blocked.map(({ meta }) => "  - " + meta.name + "@" + meta.version + " (" + licenseOf(meta) + ")");
+  console.error(["Licença que precisa de revisão:", ...lines].join("\n"));
+  if (process.argv.includes("--check")) process.exit(1);
+}
 const own = pkg.name;
 let out = `# Avisos de terceiros
 

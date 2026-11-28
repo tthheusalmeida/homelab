@@ -151,4 +151,4 @@ A documentação fica em [`docs/`](docs/): arquitetura, canais IPC, empacotament
 
 ## Licença
 
-O código fica visível por transparência, mas **não é de uso livre**: está sob a [PolyForm Strict 1.0.0](LICENSE). Dá para ler e usar para fins não comerciais; não dá para copiar, modificar nem redistribuir. O app instalado segue os Termos de Uso do site. O que é de terceiros (bibliotecas, Electron, whisper.cpp, ffmpeg, yt-dlp...) mantém a licença própria: veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (gerado por `npm run notices`).
+O código fica visível por transparência, mas **não é de uso livre**: está sob a [PolyForm Strict 1.0.0](LICENSE). Dá para ler e usar para fins não comerciais; não dá para copiar, modificar nem redistribuir. O app instalado segue os Termos de Uso do site. O que é de terceiros (bibliotecas, Electron, whisper.cpp, ffmpeg, yt-dlp...) mantém a licença própria: a lista, com o texto de cada licença, é gerada a cada build (`npm run notices`) e vai no instalador como `THIRD_PARTY_NOTICES.md`.
