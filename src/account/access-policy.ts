@@ -21,8 +21,8 @@ export const AccessMessages = {
   expired: 'O seu teste grátis acabou. Assine o Pro para continuar criando.',
   termsRequired: 'Aceite os Termos de Uso no site para continuar.',
   /** `what` é o artigo e o nome da criação ("um mapa mental"). */
-  quotaExceeded: (what: string) => `Você já criou ${what} hoje. Volte amanhã ou assine o Pro.`,
-  quotaExceededAny: 'Você já fez esta criação hoje. Volte amanhã ou assine o Pro.',
+  quotaExceeded: (what: string) => `Você já criou ${what} hoje. Assine o Pro ou espere até amanhã.`,
+  quotaExceededAny: 'Você já fez esta criação hoje. Assine o Pro ou espere até amanhã.',
   jobInProgress: 'Já há uma criação em andamento. Termine uma antes de começar outra.',
   paymentUnavailable: 'Não foi possível abrir o pagamento agora. Tente de novo em instantes.',
   paymentNeedsInternet: 'Sem conexão com o servidor. Confira a internet e tente de novo.',

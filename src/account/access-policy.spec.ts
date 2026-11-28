@@ -187,8 +187,8 @@ describe('AccessPolicy messages and the books preview', () => {
   });
 
   it.each([
-    ['summary', 'Você já criou um resumo hoje. Volte amanhã ou assine o Pro.'],
-    ['mindmap', 'Você já criou um mapa mental hoje. Volte amanhã ou assine o Pro.'],
+    ['summary', 'Você já criou um resumo hoje. Assine o Pro ou espere até amanhã.'],
+    ['mindmap', 'Você já criou um mapa mental hoje. Assine o Pro ou espere até amanhã.'],
   ] as const)(
     'when the %s of the day was already made, should name it in a short message',
     async (feature, message) => {

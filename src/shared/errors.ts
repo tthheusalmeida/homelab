@@ -30,7 +30,8 @@ export const IpcDefaultMessages: Record<IpcErrorCode, string> = {
   PERSIST_FAILED: 'Não foi possível gravar os arquivos.',
   ACCOUNT_REQUIRED: 'Entre na sua conta para continuar.',
   PLAN_REQUIRED: 'Este recurso não está disponível no seu plano.',
-  QUOTA_EXCEEDED: 'Você já usou este recurso hoje no teste grátis. Volte amanhã ou assine o Pro.',
+  QUOTA_EXCEEDED:
+    'Você já usou este recurso hoje no teste grátis. Assine o Pro ou espere até amanhã.',
   JOB_IN_PROGRESS:
     'Já há uma criação em andamento. No teste grátis, termine uma antes de começar outra.',
   INTERNAL: 'Erro interno.',
