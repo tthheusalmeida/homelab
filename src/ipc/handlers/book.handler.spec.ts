@@ -47,6 +47,23 @@ const notFound = (message = 'Livro não encontrado.') => new HttpLikeError(messa
 const invalid = (message: string) => new HttpLikeError(message, 400);
 
 describe('BookHandler: leitura', () => {
+  it('when library:books:preview is called, should return only the color and kind of each book', async () => {
+    const { ipc } = setup({
+      list: jest.fn().mockResolvedValue([
+        { id: 'b1', title: 'Segredo', coverColor: 'teal', kind: 'pos', description: 'x' },
+        { id: 'b2', title: 'Outro', coverColor: 'rose', kind: 'course', description: 'y' },
+      ]),
+    });
+
+    await expect(ipc.invoke(IpcChannels.library.books.preview, {})).resolves.toEqual({
+      ok: true,
+      data: [
+        { coverColor: 'teal', kind: 'pos' },
+        { coverColor: 'rose', kind: 'course' },
+      ],
+    });
+  });
+
   it('when library:books:list is called without a document, should list every book', async () => {
     const summaries = [{ id: 'b1', title: 'Livro' }];
     const { ipc, books } = setup({ list: jest.fn().mockResolvedValue(summaries) });

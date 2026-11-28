@@ -7,6 +7,14 @@ export const IpcErrorCode = {
   PROVIDER_FAILED: 'PROVIDER_FAILED',
   /** Falha ao gravar, copiar ou apagar arquivos do usuário (disco cheio, arquivo em uso, permissão). */
   PERSIST_FAILED: 'PERSIST_FAILED',
+  /** A conta está bloqueada (sem login, sem internet para confirmar o plano). */
+  ACCOUNT_REQUIRED: 'ACCOUNT_REQUIRED',
+  /** O plano não inclui isto (teste acabou ou recurso só do Pro). */
+  PLAN_REQUIRED: 'PLAN_REQUIRED',
+  /** A cota do dia do teste grátis acabou. */
+  QUOTA_EXCEEDED: 'QUOTA_EXCEEDED',
+  /** O teste só roda uma criação de cada vez e já há uma em andamento. */
+  JOB_IN_PROGRESS: 'JOB_IN_PROGRESS',
   INTERNAL: 'INTERNAL',
 } as const;
 
@@ -20,6 +28,11 @@ export const IpcDefaultMessages: Record<IpcErrorCode, string> = {
   UNSUPPORTED_PLATFORM: 'Plataforma não suportada.',
   PROVIDER_FAILED: 'Falha ao consultar o provider.',
   PERSIST_FAILED: 'Não foi possível gravar os arquivos.',
+  ACCOUNT_REQUIRED: 'Entre na sua conta para continuar.',
+  PLAN_REQUIRED: 'Este recurso não está disponível no seu plano.',
+  QUOTA_EXCEEDED: 'Você já usou este recurso hoje no teste grátis. Volte amanhã ou assine o Pro.',
+  JOB_IN_PROGRESS:
+    'Já há uma criação em andamento. No teste grátis, termine uma antes de começar outra.',
   INTERNAL: 'Erro interno.',
 };
 

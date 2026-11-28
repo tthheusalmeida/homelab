@@ -3,6 +3,7 @@ import type {
   BookCreateRequest,
   BookDetail,
   BookModuleDraft,
+  BookPreview,
   BookPosition,
   BookReading,
   BookSummary,
@@ -49,9 +50,17 @@ export class BookHandler extends IpcHandler {
   private readRoutes(): IpcRoute[] {
     return [
       this.route(IpcChannels.library.books.list, ({ documentId }) => this.books.list(documentId)),
+      this.route(IpcChannels.library.books.preview, () => this.preview()),
       this.route(IpcChannels.library.books.get, ({ id }) => this.books.get(id)),
       this.route(IpcChannels.library.books.read, ({ id }) => this.books.read(id)),
     ];
+  }
+
+  /** Só cor e tipo de cada livro: nada que revele o conteúdo (vale para qualquer plano). */
+  private async preview(): Promise<BookPreview[]> {
+    const books = await this.books.list();
+
+    return books.map(({ coverColor, kind }) => ({ coverColor, kind }));
   }
 
   private writeRoutes(): IpcRoute[] {

@@ -5,6 +5,7 @@ import type { SettingsService } from '../../settings/settings.service';
 import type { EventPublisher } from '../event-publisher';
 import type { IpcHandler } from '../ipc-handler';
 
+import { AccountHandler, type AccountPort } from './account.handler';
 import { AiHandler, type AiCatalog, type AiSelectionPort, type AiUsageSource } from './ai.handler';
 import { AppHandler, type AppInfo } from './app.handler';
 import { BackupHandler, type BackupPort } from './backup.handler';
@@ -63,6 +64,7 @@ export interface BackReaders {
 export interface HandlerDeps {
   /** Eventos do main para a tela (ex.: a resposta do chat aos pedaços). */
   events?: EventPublisher;
+  account: AccountPort;
   appInfo: AppInfo;
   folderPicker: FolderPicker;
   libraryMover: LibraryFolderPort;
@@ -88,6 +90,7 @@ export interface HandlerDeps {
 /** Lista única de handlers do app. Cada fase acrescenta os seus aqui. */
 export function createHandlers(deps: HandlerDeps): IpcHandler[] {
   return [
+    new AccountHandler(deps.account),
     new AppHandler(deps.appInfo),
     new SettingsHandler(deps.settings, deps.folderPicker, deps.libraryMover),
     new ExternalProvidersHandler(deps.externalProviders),

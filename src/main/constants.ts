@@ -24,6 +24,8 @@ export const UPDATES_OFF = 'off';
 /** Arquivos que ficam em userData (segredos cifrados com a chave do usuário do sistema: não portáveis). */
 export const DataFiles = {
   secrets: 'secrets.json',
+  /** Sessão da conta: última resposta assinada do servidor e o relógio mais recente visto. */
+  account: 'account.json',
   /** Qual modelo do Whisper está em uso (ver `components/components.service.ts`). */
   components: 'components.json',
 } as const;

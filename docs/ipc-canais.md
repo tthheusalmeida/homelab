@@ -13,6 +13,22 @@ Origem: os 37 endpoints HTTP atuais (`/api/v1`) + os canais novos de app, settin
 | `app:restart-pending` | — | `boolean`: há alteração salva que só vale depois de reiniciar (estado do main, vale para todas as janelas) |
 | `app:mark-restart-pending` | — | nada (marca o reinício como pendente e publica o evento `app:restart-needed` para todas as janelas) |
 
+## account (login e plano; ver `conta.md`)
+| Canal | Payload | Retorno |
+|---|---|---|
+| `account:state` | — | `AccountState`: `{ access: full|readonly|locked, lockReason: signed-out|needs-internet|not-configured|terms-required|null, email, plan: trial|pro|expired|null, trialEndsAt, proValidUntil, cancelsAtPeriodEnd, withdrawalUntil, daily: { limit, used, inProgress } | null, permissions, validUntil, offline, signingIn, error }` (tempos em ms; `quotas`, `cancelsAtPeriodEnd` e `withdrawalUntil` vêm do `/api/me` fora da parte assinada e servem só para mostrar) |
+| `account:sign-in` | — | abre o login no navegador e só responde quando ele termina (o `AccountState` já com a conta, ou com `error`) |
+| `account:cancel-sign-in` | — | cancela o login em andamento |
+| `account:sign-out` | — | apaga a sessão guardada e bloqueia |
+| `account:refresh` | — | confirma o plano no servidor agora |
+| `account:checkout` | — | pede ao servidor o endereço do pagamento do Pro (Stripe) e o abre no navegador; já Pro → `PLAN_REQUIRED` ("Você já é Pro.") |
+| `account:portal` | — | abre o portal do Stripe (cartão, faturas, cancelar); sem assinatura → `PLAN_REQUIRED` |
+| `account:subscriptions` | — | abre a área de assinaturas do site (desistir da compra em até 7 dias) |
+
+Com a conta `locked`, **todo** canal fora de `account:*`, `app:*`, `updates:*` e `appearance:get` responde `ACCOUNT_REQUIRED` (barrado no `IpcRegistrar` pelo `AccessPolicy`).
+
+Com a conta liberada, o `AccessPolicy` ainda aplica o **plano** a canais de criação (ver `conta.md`): `jobs:create-pdf-to-summary`, `jobs:create-video-to-transcript`, `jobs:create-video-to-summary`, `library:mind-map:generate` e `library:infographic:generate` reservam a criação do dia no servidor durante o teste (1 por dia, uma de cada vez: `QUOTA_EXCEEDED` quando já fez, `JOB_IN_PROGRESS` quando há outra rodando; `ACCOUNT_REQUIRED` sem internet para reservar); a reserva é confirmada quando o job/geração termina e devolvida se falha ou é cancelada; `jobs:retry` reserva de novo. `chat:send` e `library:books:*` pedem o Pro; com o plano vencido esses canais e `jobs:retry` respondem `PLAN_REQUIRED`.
+
 ## updates (atualização do app; ver `atualizacoes.md`)
 | Canal | Payload | Retorno |
 |---|---|---|
@@ -128,6 +144,7 @@ A pasta da biblioteca não gera `NOT_CONFIGURED`: ela é obrigatória nas Config
 | Canal | Substitui | Payload | Retorno | Fase |
 |---|---|---|---|---|
 | `library:books:list` | `GET library/books` | `{ documentId? }` | resumos dos livros (capa, progresso, `moduleCount`; com `documentId`, cada um traz `containsDocument`) | 7a (feito) |
+| `library:books:preview` | (novo, sem equivalente HTTP) | — | `[{ coverColor, kind }]` de cada livro: só cor e tipo, sem título nem conteúdo. Vale em qualquer plano com conta (a tela de Livros bloqueada desenha a estante desfocada com isso) | conta |
 | `library:books:get` | `GET library/books/:id` | `{ id }` | livro com módulos e capítulos (`available` é `false` se o documento saiu da biblioteca) e `readDocumentIds` | 7a (feito) |
 | `library:books:read` | `GET library/books/:id/read` | `{ id }` | livro + conteúdo dos capítulos disponíveis (os indisponíveis ficam de fora) | 7a (feito) |
 | `library:books:create` | `POST library/books` | `{ title, kind?, description?, subtitle?, coverColor?, coverImageUrl? }` | livro (`BookDetail`) | 7b (feito) |
@@ -220,6 +237,7 @@ Enviados com `webContents.send` a todas as janelas; a ponte (`window.api.on(even
 | `backup:progress` | `{ phase: preparing|running|verifying|done, processed, total, currentFile? }` | criar e restaurar backup |
 | `pdf:progress` | `{ phase, processed, total, stage }`; `stage` é `text` (páginas lidas), `language` (descobrindo o idioma), `download` (baixando os dados do idioma) ou `recognize` (páginas escaneadas); `total` 0 nas etapas sem contagem | ler o texto de um PDF |
 | `library-move:progress` | o mesmo | mover a biblioteca |
+| `account:changed` | `AccountState` | login, saída, nova confirmação do plano ou validade que acabou |
 | `app:notice` | `{ id, level: info|warning|error, title, message?, detail?, link? }` | job terminou ou falhou, falha ao gravar em disco (aviso com `link` para a tela em que o usuário já está não é mostrado: dentro de Em andamento, o resultado já está no job) |
 
 ## Regras

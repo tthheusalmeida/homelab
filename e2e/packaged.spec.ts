@@ -17,6 +17,8 @@ test('when running the packaged app, should open the home and find the bundled w
       HOMELAB_USER_DATA_DIR: userData,
       // Os testes não consultam o GitHub atrás de versão nova.
       HOMELAB_UPDATES: 'off',
+      // O app instalado ignora o bypass: este teste prova isso.
+      HOMELAB_ACCOUNT_BYPASS: '1',
       HOMELAB_DATA_ROOT_DIR: path.join(userData, 'data-root'),
     },
   });
@@ -26,15 +28,20 @@ test('when running the packaged app, should open the home and find the bundled w
     await expect.poll(() => app.windows().length, { timeout: 30_000 }).toBe(2);
     const home = app.windows().find((window) => window.url().startsWith('app://front/index'));
     const main = home ?? app.windows().find((window) => !window.url().includes('splash.html')) ?? app.windows()[0];
-    const locals = (await main.evaluate(() => window.api.invoke('providers:local:list'))) as {
+    const account = (await main.evaluate(() => window.api.invoke('account:state'))) as {
       ok: true;
-      data: Array<{ id: string; editable: boolean }>;
+      data: { access: string };
     };
-    const whisper = locals.data.find((provider) => provider.id === 'whisper');
+    const blocked = (await main.evaluate(() => window.api.invoke('providers:local:list'))) as {
+      ok: false;
+      error: { code: string };
+    };
     const resources = path.join(path.dirname(exe), 'resources', 'bin', 'win32-x64');
 
-    // O Whisper usa os padrões do app (fixos, só dá para testar): o binário vem no instalador.
-    expect(whisper?.editable).toBe(false);
+    // Sem login, o app instalado fica bloqueado (o bypass de desenvolvimento não vale) e o main recusa os canais.
+    expect(account.data.access).toBe('locked');
+    expect(blocked.error.code).toBe('ACCOUNT_REQUIRED');
+    // O binário do Whisper vem no instalador.
     expect(fs.existsSync(path.join(resources, 'whisper-cli.exe'))).toBe(true);
   } finally {
     await app.close();
