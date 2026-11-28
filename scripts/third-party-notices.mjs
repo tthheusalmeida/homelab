@@ -92,7 +92,9 @@ const list = [...seen.values()].sort((a, b) => a.meta.name.localeCompare(b.meta.
 
 // Licenças que exigem decisão humana antes de entrar no app
 const BLOCKED = /(^|[^L])GPL|AGPL|SSPL|BUSL|UNLICENSED|UNKNOWN|SEE LICENSE/i;
-const blocked = list.filter(({ meta }) => BLOCKED.test(licenseOf(meta)));
+// "MIT OR GPL-2.0": basta uma alternativa liberada para valer
+const isBlocked = (expr) => expr.replace(/[()]/g, "").split(/s+ORs+/i).every((part) => BLOCKED.test(part));
+const blocked = list.filter(({ meta }) => isBlocked(licenseOf(meta)));
 if (blocked.length) {
   const lines = blocked.map(({ meta }) => "  - " + meta.name + "@" + meta.version + " (" + licenseOf(meta) + ")");
   console.error(["Licença que precisa de revisão:", ...lines].join("\n"));
