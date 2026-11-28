@@ -15,6 +15,12 @@ asar: true
 # O reconhecimento de texto em imagens (tesseract.js) roda num worker, e um worker não executa
 # de dentro do .asar: o motor e as bibliotecas que ele carrega ficam desempacotados
 # (app.asar.unpacked). O código troca "app.asar" por "app.asar.unpacked" (tesseract-engine.ts).
+# Licença do app e avisos de terceiros, ao lado do executável (exigência das licenças das bibliotecas).
+extraResources:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
 asarUnpack:
   - node_modules/tesseract.js/**
   - node_modules/tesseract.js-core/**

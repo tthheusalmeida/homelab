@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "HomeLab desktop (Electron)",
-  "license": "MIT",
+  "license": "PolyForm-Strict-1.0.0",
   "main": "dist/main/index.js",
   "engines": {
     "node": ">=24.14.0"
@@ -36,7 +36,8 @@
     "check:changed": "node scripts/changed-checks.mjs",
     "check:all": "npm run lint && npm run typecheck:renderer && npm test && npm run test:renderer",
     "bin:pack": "node scripts/bin-pack.mjs",
-    "bin:fetch": "node scripts/bin-fetch.mjs"
+    "bin:fetch": "node scripts/bin-fetch.mjs",
+    "notices": "node scripts/third-party-notices.mjs"
   },
   "jest": {
     "moduleFileExtensions": [
