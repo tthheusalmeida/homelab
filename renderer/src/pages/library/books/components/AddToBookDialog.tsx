@@ -13,7 +13,10 @@ import { Input } from "#ui/input";
 
 import { useAddBookChapter, useBooks, useCreateBook } from "../hooks";
 import { bookKindLabels } from "../types";
+import { SubscribeButton } from "#components/SubscribeButton";
 import { useErrorAlert } from "#hooks/use-error-alert";
+import { LockedBooksStrings } from "#lib/account-text";
+import { isPlanRequired } from "#lib/plan-required";
 
 interface AddToBookDialogProps {
   open: boolean;
@@ -50,6 +53,17 @@ export function AddToBookDialog({
   );
 }
 
+/** Livros fora do plano: explica e leva a assinar. */
+function ProRequiredNotice() {
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">{LockedBooksStrings.dialogMessage}</p>
+
+      <SubscribeButton />
+    </div>
+  );
+}
+
 function Picker({
   documentId,
   onDone,
@@ -77,6 +91,11 @@ function Picker({
           add.mutate({ id: book.id, documentId }, { onSuccess: onDone }),
       },
     );
+  }
+
+  // O plano não inclui Livros: explica e leva a assinar, em vez de uma lista que falha.
+  if (isPlanRequired(books.error)) {
+    return <ProRequiredNotice />;
   }
 
   return (

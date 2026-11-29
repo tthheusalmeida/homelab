@@ -1,11 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { retryUnlessPlanRequired } from "#lib/plan-required";
+
 import {
   addBookChapter,
   createBook,
   deleteBook,
   getBook,
   getBooks,
+  getBooksPreview,
   readBook,
   resetBookProgress,
   saveBookPosition,
@@ -24,10 +27,22 @@ import type {
 // documento removido) também atualiza os livros.
 const BOOKS_KEY = ["library", "books"] as const;
 
+
 export function useBooks(documentId?: string) {
   return useQuery({
     queryKey: [...BOOKS_KEY, "list", documentId ?? null],
     queryFn: () => getBooks(documentId),
+    // Sem o plano a lista é recusada: não repete, a tela mostra a estante bloqueada.
+    retry: retryUnlessPlanRequired,
+  });
+}
+
+/** Cor e tipo dos livros do usuário, para a estante bloqueada (`enabled` só quando o plano não inclui Livros). */
+export function useBooksPreview(enabled: boolean) {
+  return useQuery({
+    queryKey: [...BOOKS_KEY, "preview"],
+    queryFn: getBooksPreview,
+    enabled,
   });
 }
 

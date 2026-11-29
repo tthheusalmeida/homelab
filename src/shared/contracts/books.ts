@@ -31,6 +31,15 @@ export interface BookSummary {
   containsDocument?: boolean;
 }
 
+/**
+ * O que o app mostra de um livro a quem não tem acesso a Livros (fora do Pro): só a cor e o tipo, para a tela
+ * bloqueada desenhar a estante do usuário sem revelar títulos nem conteúdo.
+ */
+export interface BookPreview {
+  coverColor: BookCoverColor;
+  kind: BookKind;
+}
+
 export interface BookChapter {
   documentId: string;
   title: string;

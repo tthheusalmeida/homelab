@@ -9,7 +9,7 @@
     "node": ">=24.14.0"
   },
   "scripts": {
-    "build:main": "tsc -p tsconfig.build.json && npm run build:preload",
+    "build:main": "tsc -p tsconfig.build.json && npm run build:preload && npm run build:login-scene",
     "build": "npm run build:renderer && npm run build:main",
     "start": "npm run build && electron .",
     "dev": "npm run build:main && concurrently -k -n app \"vite --config vite.renderer.main.config.mts\" \"wait-on tcp:5173 && cross-env HOMELAB_FRONT_URL=http://localhost:5173 electron .\"",
@@ -18,6 +18,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
+    "build:login-scene": "esbuild renderer/src/login-scene/entry.ts --bundle --minify --format=iife --outfile=dist/account/login-scene.js",
     "build:preload": "esbuild src/preload/index.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload/index.js",
     "build:renderer:main": "vite build --config vite.renderer.main.config.mts",
     "build:renderer": "npm run build:renderer:main",
@@ -74,6 +75,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
+    "@types/three": "^0.187.0",
     "@types/yauzl": "^3.4.0",
     "@types/yazl": "^3.3.1",
     "@vitejs/plugin-react": "^6.1.0",
@@ -133,6 +135,7 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "tesseract.js": "^6.0.1",
+    "three": "^0.187.0",
     "uuidv7": "^1.2.1",
     "yaml": "^2.9.1",
     "yauzl": "^3.4.0",

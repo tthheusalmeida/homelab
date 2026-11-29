@@ -102,6 +102,7 @@ export class LibraryHandler extends IpcHandler {
 - `BrowserWindow`: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, sem `remote`.
 - O preload expõe `window.api.invoke(channel, payload)` restrito à lista de canais permitida (`allChannels()`, derivada de `IpcChannels`); canal fora da lista é rejeitado. Nunca expõe `ipcRenderer`.
 - Com `sandbox: true` o preload não resolve imports locais; `build:preload` (esbuild) gera um único `dist/preload/index.js`.
+- Única porta aberta: o servidor do login (`account/loopback-login.ts`), só em `127.0.0.1`, durante o login, aceitando só o `/callback` com o `state` certo (ver `conta.md`). Todo canal do IPC passa pelo `AccessPolicy` (conta bloqueada = `ACCOUNT_REQUIRED`).
 - Navegação externa bloqueada; links externos abrem no navegador do sistema.
 
 ## Front durante a migração

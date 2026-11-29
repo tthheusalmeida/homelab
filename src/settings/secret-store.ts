@@ -21,7 +21,11 @@ export interface SecretCipher {
 }
 
 /** Chave de API de cada provider externo (`<id>.apiKey`) e os logins de plataformas de vídeo. */
-export type SecretKey = `${ExternalProviderId}.apiKey` | 'platform.cookies';
+export type SecretKey =
+  | `${ExternalProviderId}.apiKey`
+  | 'platform.cookies'
+  /** Sessão da conta HomeLab (refresh token do login pelo site). */
+  | 'account.refreshToken';
 
 /** Nome do segredo que guarda a chave de API do provider. */
 export function apiKeySecret(provider: ExternalProviderId): SecretKey {
@@ -71,6 +75,14 @@ export class SecretStore {
     }
 
     this.file.write({ ...this.file.read(), [key]: await this.cipher.encrypt(value) });
+  }
+
+  /** Apaga o segredo (não faz nada se ele não existe). */
+  remove(key: SecretKey): void {
+    const saved = { ...this.file.read() };
+
+    delete saved[key];
+    this.file.write(saved);
   }
 
   /** O sistema trocou a chave de criptografia: regrava o segredo com a nova (falhar aqui não afeta a leitura). */

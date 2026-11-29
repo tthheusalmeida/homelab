@@ -5,11 +5,13 @@ import { Search } from "lucide-react";
 import { SidebarProvider, SidebarTrigger } from "#ui/sidebar";
 
 import { AppSidebar } from "../../components/AppSidebar";
+import { AccountDialogProvider } from "#components/AccountDialog";
 import { ClockAndTime } from "#components/ClockAndTime";
 import { CommandPalette } from "#components/CommandPalette";
 import { InstallAssistant } from "#components/InstallAssistant";
 import { NoticeCenter } from "#components/NoticeCenter";
 import { PageHeaderSlotContext } from "#components/PageHeaderSlot";
+import { ProWelcome } from "#components/ProWelcome";
 import { useAppShortcuts } from "#hooks/use-app-shortcuts";
 import { useIpcEvent } from "#hooks/use-ipc-event";
 import { ipc } from "#lib/ipc";
@@ -51,6 +53,7 @@ export function AppLayout() {
   }, []);
 
   return (
+    <AccountDialogProvider>
     <SidebarProvider>
       <AppSidebar />
 
@@ -99,6 +102,9 @@ export function AppLayout() {
       <InstallAssistant />
 
       <NoticeCenter />
+
+      <ProWelcome />
     </SidebarProvider>
+    </AccountDialogProvider>
   );
 }

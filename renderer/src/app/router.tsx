@@ -1,7 +1,12 @@
 import type { ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router';
 
+import { ProGate } from '#components/ProGate';
+import { ProPermission, type ProPermissionId } from '#lib/plan-access';
+
 import { AppLayout } from './layouts/AppLayout';
+import { LockedChat } from '../pages/ai/chat/components/LockedChat';
+import { LockedBooks } from '../pages/library/books/components/LockedBooks';
 
 // A Início abre junto com o app; as demais telas são carregadas sob demanda (cada uma vira um
 // arquivo separado), então o app abre lendo bem menos código. O roteador espera a tela carregar
@@ -13,6 +18,24 @@ type Loader = () => Promise<Record<string, unknown>>;
 /** Rota carregada sob demanda: o roteador espera o arquivo e usa o componente exportado com `name`. */
 const lazyRoute = (load: Loader, name: string) => ({
   lazy: async () => ({ Component: (await load())[name] as ComponentType }),
+});
+
+/**
+ * Rota de um recurso do plano Pro: sem a permissão mostra a parede (`ProWall`) em vez da tela. Cada recurso
+ * entra aqui com a sua permissão e a sua parede; as telas em si nem sabem do plano.
+ */
+const proRoute = (load: Loader, name: string, permission: ProPermissionId, Wall: ComponentType) => ({
+  lazy: async () => {
+    const Page = (await load())[name] as ComponentType;
+
+    return {
+      Component: () => (
+        <ProGate permission={permission} wall={<Wall />}>
+          <Page />
+        </ProGate>
+      ),
+    };
+  },
 });
 
 const loaders = {
@@ -108,8 +131,11 @@ export const router = createBrowserRouter([
           { index: true, ...lazyRoute(loaders.library, 'LibraryPage') },
           { path: 'inbox', ...lazyRoute(loaders.inbox, 'InboxPage') },
           { path: 'new', ...lazyRoute(loaders.newArticle, 'NewArticlePage') },
-          { path: 'books', ...lazyRoute(loaders.books, 'BooksPage') },
-          { path: 'books/:bookId', ...lazyRoute(loaders.book, 'BookPage') },
+          { path: 'books', ...proRoute(loaders.books, 'BooksPage', ProPermission.books, LockedBooks) },
+          {
+            path: 'books/:bookId',
+            ...proRoute(loaders.book, 'BookPage', ProPermission.books, LockedBooks),
+          },
           { path: ':id', ...lazyRoute(loaders.document, 'DocumentPage') },
           { path: ':id/edit', ...lazyRoute(loaders.editDocument, 'EditDocumentPage') },
         ],
@@ -117,7 +143,7 @@ export const router = createBrowserRouter([
       {
         path: 'ai',
         children: [
-          { path: 'chat', ...lazyRoute(loaders.chat, 'ChatPage') },
+          { path: 'chat', ...proRoute(loaders.chat, 'ChatPage', ProPermission.chat, LockedChat) },
           { path: 'usage', ...lazyRoute(loaders.usage, 'UsagePage') },
         ],
       },

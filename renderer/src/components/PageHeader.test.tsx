@@ -23,6 +23,23 @@ describe("PageHeader compacto", () => {
   });
 });
 
+describe("PageHeader com etiqueta", () => {
+  it.each([[true], [false]])(
+    "when a tag is given (compact %s), should show it in the header",
+    (compact) => {
+      render(<PageHeader compact={compact} title="Livros" command="library --books" tag={<span>Plano Pro</span>} />);
+
+      expect(screen.getByText("Plano Pro").closest("[data-slot=page-header]")).not.toBeNull();
+    },
+  );
+
+  it("when no tag is given, should show none", () => {
+    render(<PageHeader title="Livros" command="library --books" />);
+
+    expect(screen.queryByText("Plano Pro")).not.toBeInTheDocument();
+  });
+});
+
 describe("PageHeader", () => {
   it("when rendered, should show the title as the page heading and the terminal command", () => {
     render(<PageHeader title="Nova tarefa" command="jobs --new" />);

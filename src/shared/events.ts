@@ -1,4 +1,5 @@
 import type { ComponentsStatus } from './contracts/components';
+import type { AccountState } from './contracts/account';
 import type { UpdateStatus } from './contracts/updates';
 import type { AppNotice, ProgressEventPayload } from './contracts/events';
 import type { PdfProgressPayload } from './contracts/pdf';
@@ -18,6 +19,7 @@ export const IpcEvents = {
   updatesChanged: 'updates:changed',
   restartPending: 'app:restart-needed',
   chatChunk: 'chat:chunk',
+  accountChanged: 'account:changed',
 } as const;
 
 export type IpcEvent = (typeof IpcEvents)[keyof typeof IpcEvents];
@@ -38,6 +40,8 @@ export interface IpcEventPayloads {
   [IpcEvents.restartPending]: boolean;
   /** Pedaço novo da resposta que o modelo está escrevendo no chat. */
   [IpcEvents.chatChunk]: ChatChunkPayload;
+  /** A conta mudou (login, saída, nova confirmação do servidor, plano vencido). */
+  [IpcEvents.accountChanged]: AccountState;
 }
 
 export type IpcEventPayload<E extends IpcEvent> = IpcEventPayloads[E];

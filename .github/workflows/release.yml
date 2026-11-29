@@ -84,6 +84,13 @@ jobs:
         shell: bash
       - name: Baixar Whisper e ffmpeg embutidos
         run: node scripts/bin-fetch.mjs
+      - name: Configuração da conta (endereços e chaves públicas; falta valor = o build falha)
+        run: node scripts/write-account-config.mjs
+        env:
+          HOMELAB_SITE_URL: ${{ vars.HOMELAB_SITE_URL }}
+          HOMELAB_API_URL: ${{ vars.HOMELAB_API_URL }}
+          HOMELAB_FIREBASE_API_KEY: ${{ vars.HOMELAB_FIREBASE_API_KEY }}
+          HOMELAB_SIGNING_PUBLIC_KEY: ${{ vars.HOMELAB_SIGNING_PUBLIC_KEY }}
       - name: Gerar o instalador
         run: npm run dist:win -- --publish never
       - name: Conferir o que foi gerado
@@ -120,6 +127,13 @@ jobs:
       - run: npm ci
       - name: Versão do release (só no build; não é commitada)
         run: npm version "${{ needs.plan.outputs.version }}" --no-git-tag-version --allow-same-version
+      - name: Configuração da conta (endereços e chaves públicas; falta valor = o build falha)
+        run: node scripts/write-account-config.mjs
+        env:
+          HOMELAB_SITE_URL: ${{ vars.HOMELAB_SITE_URL }}
+          HOMELAB_API_URL: ${{ vars.HOMELAB_API_URL }}
+          HOMELAB_FIREBASE_API_KEY: ${{ vars.HOMELAB_FIREBASE_API_KEY }}
+          HOMELAB_SIGNING_PUBLIC_KEY: ${{ vars.HOMELAB_SIGNING_PUBLIC_KEY }}
       - name: Gerar o AppImage
         run: npm run dist:linux -- --publish never
       - name: Conferir o que foi gerado
