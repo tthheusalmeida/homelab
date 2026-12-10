@@ -170,7 +170,7 @@ export type SectionId =
   | 'updates';
 
 /** Chave de `useCollapsedGroups` das Configurações (separada da barra do app). */
-export const SETTINGS_COLLAPSED_KEY = 'homelab.settings-collapsed';
+export const SETTINGS_COLLAPSED_KEY = 'zettel.settings-collapsed';
 
 export interface SectionInfo {
   id: SectionId;

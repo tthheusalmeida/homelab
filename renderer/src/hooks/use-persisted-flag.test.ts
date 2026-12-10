@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 
 import { usePersistedFlag } from './use-persisted-flag';
 
-const KEY = 'homelab.teste-flag';
+const KEY = 'zettel.teste-flag';
 
 describe('usePersistedFlag', () => {
   afterEach(() => {
@@ -51,9 +51,9 @@ describe('usePersistedFlag', () => {
   });
 
   it('when two keys are used, should keep them apart', () => {
-    const a = renderHook(() => usePersistedFlag('homelab.a', false));
+    const a = renderHook(() => usePersistedFlag('zettel.a', false));
     act(() => a.result.current[1](true));
 
-    expect(renderHook(() => usePersistedFlag('homelab.b', false)).result.current[0]).toBe(false);
+    expect(renderHook(() => usePersistedFlag('zettel.b', false)).result.current[0]).toBe(false);
   });
 });

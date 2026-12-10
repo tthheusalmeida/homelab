@@ -6,7 +6,7 @@ import { createDefaultSettings } from './settings-defaults';
 
 /** Pasta temporária do SO para testes; remova com `fs.rmSync(dir, { recursive: true })`. */
 export function makeTempDir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-desktop-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'zettel-'));
 }
 
 export function removeDir(dir: string): void {

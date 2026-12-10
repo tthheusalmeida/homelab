@@ -11,12 +11,12 @@ import {
 const root = path.resolve('/projects/desktop');
 
 describe('resolveFrontDist', () => {
-  it('when HOMELAB_FRONT_DIST_DIR is not set, should use dist-renderer inside the project', () => {
+  it('when ZETTEL_FRONT_DIST_DIR is not set, should use dist-renderer inside the project', () => {
     expect(resolveFrontDist(root, {})).toBe(path.join(root, 'dist-renderer'));
   });
 
-  it('when HOMELAB_FRONT_DIST_DIR is set, should use it', () => {
-    expect(resolveFrontDist(root, { HOMELAB_FRONT_DIST_DIR: '/x/dist' })).toBe('/x/dist');
+  it('when ZETTEL_FRONT_DIST_DIR is set, should use it', () => {
+    expect(resolveFrontDist(root, { ZETTEL_FRONT_DIST_DIR: '/x/dist' })).toBe('/x/dist');
   });
 });
 
@@ -57,23 +57,23 @@ describe('resolveBinDir packaged', () => {
 });
 
 describe('resolveUserDataDir', () => {
-  it('when HOMELAB_USER_DATA_DIR is not set, should use the Zettel folder inside the app data folder', () => {
+  it('when ZETTEL_USER_DATA_DIR is not set, should use the Zettel folder inside the app data folder', () => {
     expect(resolveUserDataDir('/home/u/.config', {})).toBe(path.join('/home/u/.config', 'zettel'));
   });
 
-  it('when HOMELAB_USER_DATA_DIR is set, should use it', () => {
-    expect(resolveUserDataDir('/home/u/.config', { HOMELAB_USER_DATA_DIR: '/x/user' })).toBe(
+  it('when ZETTEL_USER_DATA_DIR is set, should use it', () => {
+    expect(resolveUserDataDir('/home/u/.config', { ZETTEL_USER_DATA_DIR: '/x/user' })).toBe(
       '/x/user',
     );
   });
 });
 
 describe('resolveDataRoot', () => {
-  it('when HOMELAB_DATA_ROOT_DIR is not set, should use Zettel inside Documents', () => {
+  it('when ZETTEL_DATA_ROOT_DIR is not set, should use Zettel inside Documents', () => {
     expect(resolveDataRoot('/docs', {})).toBe(path.join('/docs', 'Zettel'));
   });
 
-  it('when HOMELAB_DATA_ROOT_DIR is set, should use it', () => {
-    expect(resolveDataRoot('/docs', { HOMELAB_DATA_ROOT_DIR: '/x/root' })).toBe('/x/root');
+  it('when ZETTEL_DATA_ROOT_DIR is set, should use it', () => {
+    expect(resolveDataRoot('/docs', { ZETTEL_DATA_ROOT_DIR: '/x/root' })).toBe('/x/root');
   });
 });

@@ -19,7 +19,7 @@ O instalador é gerado pelo `electron-builder` (config em `electron-builder.yml`
 
 ## Caminhos
 - `resolveResourcesDir` (`src/main/paths.ts`): empacotado usa `process.resourcesPath`; em desenvolvimento, `resources/` do projeto. O padrão do Whisper em Configurações é `<resources>/bin/<plataforma>-<arch>`.
-- Dados do usuário (`userData`): `%APPDATA%\zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%\homelab-desktop`, ver `migracoes.md`). `HOMELAB_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\Zettel).
+- Dados do usuário (`userData`): `%APPDATA%\zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%\homelab-desktop`, ver `migracoes.md`). `ZETTEL_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\Zettel).
 - Desinstalar **não apaga** `userData` nem os dados do usuário (`deleteAppDataOnUninstall: false`).
 
 ## Identidade
@@ -42,7 +42,7 @@ Baixe o `Zettel-<versão>.AppImage` do Release, marque como executável (`chmod 
 
 ## Licença e avisos de terceiros
 - O código está sob a **PolyForm Strict 1.0.0** (`LICENSE`): visível, mas só leitura e uso não comercial. O instalador leva o `LICENSE` (como `LICENSE.txt`) e o `THIRD_PARTY_NOTICES.md` ao lado do executável (`extraResources` em `electron-builder.yml`).
-- `THIRD_PARTY_NOTICES.md` é **gerado a cada build** (`npm run dist:*` roda `npm run notices` antes do `electron-builder`; `scripts/third-party-notices.mjs`) a partir das dependências do processo principal e dos pacotes que o front importa, com a licença de cada um. Não é versionado: nada para atualizar à mão. Em todo pull request a CI roda `npm run notices -- --check`, que **falha** se entrar dependência com GPL/AGPL/SSPL, sem licença ou `UNLICENSED`.%APPDATA%Zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%homelab-desktop`, ver `migracoes.md`). `HOMELAB_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\HomeLab).
+- `THIRD_PARTY_NOTICES.md` é **gerado a cada build** (`npm run dist:*` roda `npm run notices` antes do `electron-builder`; `scripts/third-party-notices.mjs`) a partir das dependências do processo principal e dos pacotes que o front importa, com a licença de cada um. Não é versionado: nada para atualizar à mão. Em todo pull request a CI roda `npm run notices -- --check`, que **falha** se entrar dependência com GPL/AGPL/SSPL, sem licença ou `UNLICENSED`.%APPDATA%Zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%homelab-desktop`, ver `migracoes.md`). `ZETTEL_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\HomeLab).
 - Desinstalar **não apaga** `userData` nem os dados do usuário (`deleteAppDataOnUninstall: false`).
 
 ## Identidade

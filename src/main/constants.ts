@@ -10,13 +10,13 @@ export const FIRST_RUN_SETTINGS_SECTION = 'external';
 
 /** Variáveis de ambiente lidas pelo main (todas opcionais, exceto onde dito). */
 export const MainEnv = {
-  FRONT_URL: 'HOMELAB_FRONT_URL',
-  FRONT_DIST_DIR: 'HOMELAB_FRONT_DIST_DIR',
-  USER_DATA_DIR: 'HOMELAB_USER_DATA_DIR',
+  FRONT_URL: 'ZETTEL_FRONT_URL',
+  FRONT_DIST_DIR: 'ZETTEL_FRONT_DIST_DIR',
+  USER_DATA_DIR: 'ZETTEL_USER_DATA_DIR',
   /** `off` desliga a verificação de atualizações (testes e desenvolvimento). */
-  UPDATES: 'HOMELAB_UPDATES',
+  UPDATES: 'ZETTEL_UPDATES',
   /** Troca a raiz dos dados (só desenvolvimento e testes): evita escrever em Documentos/Zettel. */
-  DATA_ROOT_DIR: 'HOMELAB_DATA_ROOT_DIR',
+  DATA_ROOT_DIR: 'ZETTEL_DATA_ROOT_DIR',
 } as const;
 
 export const UPDATES_OFF = 'off';

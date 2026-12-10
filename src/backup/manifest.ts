@@ -8,7 +8,9 @@ import { IpcError, IpcErrorCode } from '../shared/errors';
 
 import type { ZipEntryInfo } from './zip';
 
-export const BACKUP_FORMAT = 'homelab-backup';
+export const BACKUP_FORMAT = 'zettel-backup';
+/** Nome do formato antes de 0.3.0 (HomeLab): backups antigos continuam legíveis. */
+export const LEGACY_BACKUP_FORMAT = 'homelab-backup';
 export const BACKUP_VERSION = 1;
 export const MANIFEST_ENTRY = 'manifest.json';
 
@@ -106,7 +108,7 @@ export function parseManifest(text: string | null): BackupManifest {
 
   if (
     !data ||
-    data.format !== BACKUP_FORMAT ||
+    (data.format !== BACKUP_FORMAT && data.format !== LEGACY_BACKUP_FORMAT) ||
     typeof data.version !== 'number' ||
     !Array.isArray(data.items)
   ) {

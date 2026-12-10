@@ -4,7 +4,7 @@ import { DATA_ROOT_FOLDER, MainEnv, USER_DATA_FOLDER } from './constants';
 
 type Env = Record<string, string | undefined>;
 
-/** Pasta do build do renderer: `HOMELAB_FRONT_DIST_DIR` ou `dist-renderer` do desktop. */
+/** Pasta do build do renderer: `ZETTEL_FRONT_DIST_DIR` ou `dist-renderer` do desktop. */
 export function resolveFrontDist(projectRoot: string, env: Env): string {
   return env[MainEnv.FRONT_DIST_DIR] ?? path.join(projectRoot, 'dist-renderer');
 }
@@ -45,12 +45,12 @@ export function resolveBinDir(
   return path.join(base, `${platform}-${arch}`);
 }
 
-/** `userData` do app: `HOMELAB_USER_DATA_DIR` ou `<dados de aplicativos>/Zettel`. */
+/** `userData` do app: `ZETTEL_USER_DATA_DIR` ou `<dados de aplicativos>/Zettel`. */
 export function resolveUserDataDir(appDataDir: string, env: Env): string {
   return env[MainEnv.USER_DATA_DIR] ?? path.join(appDataDir, USER_DATA_FOLDER);
 }
 
-/** Raiz dos dados do Zettel: `HOMELAB_DATA_ROOT_DIR` ou `Documentos/Zettel`. */
+/** Raiz dos dados do Zettel: `ZETTEL_DATA_ROOT_DIR` ou `Documentos/Zettel`. */
 export function resolveDataRoot(documentsDir: string, env: Env): string {
   return env[MainEnv.DATA_ROOT_DIR] ?? path.join(documentsDir, DATA_ROOT_FOLDER);
 }

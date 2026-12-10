@@ -54,7 +54,7 @@ import {
       inject: [BackConfig],
       // Sem pasta configurada (testes), usa uma pasta temporária do sistema.
       useFactory: (config: BackConfig) =>
-        new PdfCheckpointStore(config.pdfWorkDir ?? path.join(os.tmpdir(), 'homelab-pdf')),
+        new PdfCheckpointStore(config.pdfWorkDir ?? path.join(os.tmpdir(), 'zettel-pdf')),
     },
 
     {

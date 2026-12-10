@@ -46,7 +46,7 @@ Documentos/Zettel/                  raiz FIXA (não é configurável)
 - **Um JSON por assunto** (`jobs.json`, `chats.json`), não um arquivo por item. Por quê é seguro: o app lê tudo na abertura e regrava o arquivo a cada mudança; texto puro, mesmo com centenas de jobs e chats, são poucos MB. Proteções: escrita **atômica** (grava `.tmp` e renomeia, como o `JsonFile` atual), `version` no arquivo e uma cópia `.bak` da última versão boa; arquivo ilegível vai para `.corrupt` e o app abre com o `.bak`. Se um dia ficar pesado, essa decisão é revista (a `JobRepository` já esconde o armazenamento).
 - **Fora da raiz, em `userData`:** `secrets.json` (chave do Gemini, cifrada pelo `safeStorage` com chave do usuário do sistema, **não portável**), `localStorage` (preferências de tela) e arquivos do Chromium.
 - A raiz é **fixa** porque só a **biblioteca** pode mudar de lugar (ver abaixo). Sem ponteiro `root.json`, sem pasta de dados configurável.
-- `HOMELAB_DATA_ROOT_DIR` (só desenvolvimento e testes) troca a raiz, para o E2E e os testes **não escreverem nos Documentos reais**.
+- `ZETTEL_DATA_ROOT_DIR` (só desenvolvimento e testes) troca a raiz, para o E2E e os testes **não escreverem nos Documentos reais**.
 
 ## Configurações: menos campos
 Hoje a janela expõe 4 pastas, a pasta do Whisper, o executável e o modelo. Passa a ser:
@@ -200,7 +200,7 @@ Nada falha em silêncio. Um aviso único (snackbar com "ver detalhes" para erros
 7. **Aviso de contexto:** em um chat longo (colar texto grande), o aviso de tamanho aparece **antes** do envio, com as opções de enviar ou abrir chat novo.
 8. **Backup:** em Configurações → Backup, desmarcar um item (ex.: Chats), ver os tamanhos, o aviso do que não entra e o progresso; salvar o `.zip`; abrir o zip e conferir `manifest.json` e que **não** há chave nem `temp`. Cancelar no meio: nenhum zip parcial.
 9. **Restaurar (mesclar):** restaurar o zip na mesma máquina: nada duplica e nada do atual é sobrescrito. **Restaurar (substituir)** depois de apagar um livro: o livro volta; apagar outro item e provocar falha (zip corrompido): aviso claro e dados intactos.
-10. **Backup em máquina limpa** (ou com `HOMELAB_USER_DATA_DIR` novo): restaurar o zip traz páginas, livros, jobs e chats; a chave do Gemini precisa ser digitada de novo.
+10. **Backup em máquina limpa** (ou com `ZETTEL_USER_DATA_DIR` novo): restaurar o zip traz páginas, livros, jobs e chats; a chave do Gemini precisa ser digitada de novo.
 11. Provocar uma falha de gravação (pasta somente leitura): o app avisa em vez de falhar em silêncio.
 
 ## Riscos e decisões em aberto

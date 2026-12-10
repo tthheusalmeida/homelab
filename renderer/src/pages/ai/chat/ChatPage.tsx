@@ -67,7 +67,7 @@ export function ChatPage() {
   const [streamed, setStreamed] = useState<{ chatId: string; text: string } | null>(null);
 
   /** A lista de conversas ocupa 240 px; recolhida, a leitura ganha a largura toda (lembrado entre aberturas). */
-  const [listOpen, setListOpen] = usePersistedFlag("homelab:chat-list-open", true);
+  const [listOpen, setListOpen] = usePersistedFlag("zettel:chat-list-open", true);
 
   const [message, setMessage] = useState("");
   const [warning, setWarning] = useState<{ check: ContextCheck; content: string } | null>(null);

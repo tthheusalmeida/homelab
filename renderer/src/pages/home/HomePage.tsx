@@ -17,7 +17,7 @@ export function HomePage() {
       <HoneycombBackdrop />
 
       <div className="relative mx-auto space-y-8">
-        {/* Painel de terminal: a cara de console do homelab */}
+        {/* Painel de terminal: a cara de console do Zettel */}
         <section
           aria-label="Painel do Zettel"
           className="overflow-hidden rounded-lg border border-border bg-card/60 select-none"

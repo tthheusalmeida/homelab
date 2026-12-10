@@ -36,13 +36,13 @@ describe('dismissed-generation', () => {
   });
 
   it('when the stored value is corrupted, should treat every page as free', () => {
-    window.localStorage.setItem('homelab.dismissed.infographic', '{nao e lista');
+    window.localStorage.setItem('zettel.dismissed.infographic', '{nao e lista');
 
     expect(isGenerationDismissed('infographic', 'a')).toBe(false);
   });
 
   it('when the stored list has other types, should ignore them', () => {
-    window.localStorage.setItem('homelab.dismissed.infographic', JSON.stringify(['a', 3, null]));
+    window.localStorage.setItem('zettel.dismissed.infographic', JSON.stringify(['a', 3, null]));
 
     expect(isGenerationDismissed('infographic', 'a')).toBe(true);
   });

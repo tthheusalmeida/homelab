@@ -20,7 +20,7 @@ Falha de rede nunca atrapalha o app: a seção mostra "Não foi possível verifi
 - `AppUpdater` (`src/updates/app-updater.ts`, sem Electron: tudo injetado): estados `idle`, `checking`, `available`, `downloading`, `ready`, `installing`; `error` é um texto à parte (o estado volta ao que era). Não faz duas coisas ao mesmo tempo; com a versão `ready`, novas verificações não fazem nada. Os erros do download viram uma mensagem genérica em português.
 - `main/app-updater-factory.ts` junta tudo com `net.fetch` do Electron. O atualizador nativo só é criado no **Windows empacotado** (`process.platform === 'win32' && app.isPackaged`); senão é `null` e o app só avisa.
 - **Verificação automática:** preferência `updates.autoCheck` (padrão ligada) no `settings.json` (`configuracoes.md`), alterada pelo canal `updates:set-auto-check`. Os temporizadores sempre rodam, mas cada disparo confere a preferência; ligar ou desligar vale na hora.
-- `HOMELAB_UPDATES=off` impede o agendamento (os testes E2E usam). A verificação manual continua funcionando.
+- `ZETTEL_UPDATES=off` impede o agendamento (os testes E2E usam). A verificação manual continua funcionando.
 
 ## Notas da versão em português (IA local)
 As notas vêm do texto do Release no GitHub e saem em inglês (são as linhas dos commits). Em Configurações > Sobre, **se houver IA local**, o grupo "Novidades da versão" ganha o botão **Traduzir para português**:

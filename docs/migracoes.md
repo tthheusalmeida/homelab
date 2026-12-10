@@ -7,7 +7,7 @@ Quando uma versão muda algo que o usuário **já tem no disco** (nome de pasta,
 2. Cada mudança tem um `id` estável. As que ainda não estão em `userData/breaking-changes.json` rodam, **em ordem**. As que ficam prontas são gravadas ali (id, data e versão do app).
 3. Instalação nova (nada para migrar) também marca a mudança como aplicada, então a verificação some depois da primeira abertura.
 4. **Nunca derruba o app.** Se uma mudança não consegue terminar (pasta em uso, sem permissão, destino já com arquivos), ela **não** é marcada, o app segue usando as pastas antigas, mostra um aviso ao abrir e tenta de novo na próxima abertura.
-5. Com `HOMELAB_USER_DATA_DIR` ou `HOMELAB_DATA_ROOT_DIR` definidas (testes e desenvolvimento) nada disso roda, para não tocar nos dados reais.
+5. Com `ZETTEL_USER_DATA_DIR` ou `ZETTEL_DATA_ROOT_DIR` definidas (testes e desenvolvimento) nada disso roda, para não tocar nos dados reais.
 
 ## Como acrescentar uma nova
 1. Crie `src/main/breaking-changes/<nome>.ts` exportando um `BreakingChange`: `id` (`AAAA-MM-nome`, nunca muda), `since` (primeira versão que a traz), `description` e `run(context)`, que é **síncrono** e devolve `{ applied, warnings, useUserDataDir?, useDataRootDir? }`.

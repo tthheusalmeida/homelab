@@ -1,7 +1,7 @@
 /** O que a IA gera sozinha ao abrir a aba do resumo. */
 export type GeneratedKind = 'mind-map' | 'infographic';
 
-const keyOf = (kind: GeneratedKind) => `homelab.dismissed.${kind}`;
+const keyOf = (kind: GeneratedKind) => `zettel.dismissed.${kind}`;
 
 function read(kind: GeneratedKind): Set<string> {
   try {

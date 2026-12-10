@@ -64,6 +64,12 @@ describe('parseManifest', () => {
     expect(() => parseManifest(null)).toThrow(expect.objectContaining({ code: 'VALIDATION' }));
   });
 
+  it('when the manifest uses the format name from before Zettel (homelab-backup), should still accept it', () => {
+    const legacy = JSON.stringify({ ...manifest(), format: 'homelab-backup' });
+
+    expect(parseManifest(legacy).items).toStrictEqual(manifest().items);
+  });
+
   it.each([
     ['not JSON', 'isto não é json'],
     ['another format', JSON.stringify({ ...manifest(), format: 'outro' })],

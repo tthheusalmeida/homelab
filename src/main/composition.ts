@@ -42,7 +42,7 @@ import { resolveBinDir } from './paths';
 
 export interface CompositionOptions {
   userDataDir: string;
-  /** Raiz dos dados (Documentos/Zettel, ou a trocada por `HOMELAB_DATA_ROOT_DIR`). */
+  /** Raiz dos dados (Documentos/Zettel, ou a trocada por `ZETTEL_DATA_ROOT_DIR`). */
   rootDir: string;
   /** Pasta `resources` (do projeto em dev, ao lado do executável no instalador). */
   resourcesDir: string;

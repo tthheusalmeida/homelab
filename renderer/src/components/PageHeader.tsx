@@ -26,7 +26,7 @@ interface PageHeaderProps {
 }
 
 /**
- * Cabeçalho padrão das telas com cara de homelab: prompt de terminal, título, descrição e ações.
+ * Cabeçalho padrão das telas com cara de Zettel: prompt de terminal, título, descrição e ações.
  * O título deve ser o mesmo texto do item da sidebar.
  *
  * **Fica fixo no topo:** dentro do `AppLayout` ele é desenhado (portal) no lugar fixo acima da

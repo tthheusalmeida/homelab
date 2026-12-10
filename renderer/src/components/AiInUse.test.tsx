@@ -262,7 +262,7 @@ describe('AiInUse', () => {
     });
 
     it('when open, should still let the user switch the AI', async () => {
-      window.localStorage.setItem('homelab.ai-in-use-expanded', '1');
+      window.localStorage.setItem('zettel.ai-in-use-expanded', '1');
       const user = userEvent.setup();
       render(<AiInUse collapsible />);
 

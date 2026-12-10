@@ -13,7 +13,7 @@ export interface FrontTarget {
 
 /**
  * Decide o que as janelas carregam: os servidores do Vite (dev, quando
- * `HOMELAB_FRONT_URL` está definida) ou o build estático via protocolo `app`.
+ * `ZETTEL_FRONT_URL` está definida) ou o build estático via protocolo `app`.
  */
 export function resolveFrontTarget(env: Env, appOrigin: string): FrontTarget {
   const devUrl = env[MainEnv.FRONT_URL]?.trim();

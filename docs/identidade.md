@@ -12,8 +12,8 @@ O app tem uma identidade própria, derivada do ícone: três hexágonos (uma col
 - **Contrato** (`src/shared/contracts/appearance.ts`): `ThemeMode`, `AccentId`, `Appearance`, `DEFAULT_APPEARANCE` (`system` e `cyan`). Main e renderer usam as mesmas listas.
 - **Main:** a aparência vive em `settings.json` (`appearance`), validada em `settings-validator.ts` (tema ou cor desconhecidos dão `VALIDATION`). Canais `appearance:get` e `appearance:update` (ver `ipc-canais.md`); `SettingsService.updateAppearance` não pede reinício.
 - **Renderer:** `AppearanceProvider` (`components/AppearanceProvider.tsx`, `hooks/use-appearance.ts`, `lib/appearance.ts`) aplica no `<html>` a classe `dark` e o atributo `data-accent`. As cores são só CSS: tokens em `global.css` (`:root` claro, `.dark` escuro, um bloco `[data-accent="..."]` por cor, claro e escuro).
-- **Sem "piscar":** `public/theme-init.js` (arquivo separado, a CSP bloqueia script inline) lê a cópia local (`localStorage`, chave `homelab.appearance`) antes do primeiro quadro. O valor salvo no main é a fonte da verdade e é relido ao abrir e a cada vez que a janela volta ao foco.
-- **Uma janela só:** as Configurações são uma rota do app, então trocar tema ou cor vale na hora, sem sincronizar entre janelas (o `BroadcastChannel` `homelab-appearance` continua, sem efeito prático).
+- **Sem "piscar":** `public/theme-init.js` (arquivo separado, a CSP bloqueia script inline) lê a cópia local (`localStorage`, chave `zettel.appearance`) antes do primeiro quadro. O valor salvo no main é a fonte da verdade e é relido ao abrir e a cada vez que a janela volta ao foco.
+- **Uma janela só:** as Configurações são uma rota do app, então trocar tema ou cor vale na hora, sem sincronizar entre janelas (o `BroadcastChannel` `zettel-appearance` continua, sem efeito prático).
 - **Pré-visualizar uma cor:** qualquer elemento com `data-accent="x"` e a classe `dark` recebe `bg-primary` naquela cor (os hexágonos das Configurações usam isso).
 
 ## Tela de abertura (loading de colmeia)

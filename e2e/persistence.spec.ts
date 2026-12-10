@@ -47,10 +47,10 @@ function launch(sandbox: Sandbox): Promise<ElectronApplication> {
     args: [root],
     env: {
       ...process.env,
-      HOMELAB_USER_DATA_DIR: sandbox.userData,
+      ZETTEL_USER_DATA_DIR: sandbox.userData,
       // Os testes não consultam o GitHub atrás de versão nova.
-      HOMELAB_UPDATES: 'off',
-      HOMELAB_DATA_ROOT_DIR: sandbox.dataRoot,
+      ZETTEL_UPDATES: 'off',
+      ZETTEL_DATA_ROOT_DIR: sandbox.dataRoot,
     },
   });
 }

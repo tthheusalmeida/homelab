@@ -19,7 +19,7 @@ if (!lock.url || !lock.sha256) {
 }
 
 const target = path.join(root, 'resources', 'bin', 'win32-x64');
-const zip = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-bin-')), 'win32-x64.zip');
+const zip = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'zettel-bin-')), 'win32-x64.zip');
 await downloadVerified(lock.url, lock.sha256, zip);
 fs.rmSync(target, { recursive: true, force: true });
 fs.mkdirSync(target, { recursive: true });

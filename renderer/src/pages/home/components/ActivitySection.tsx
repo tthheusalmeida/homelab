@@ -31,7 +31,7 @@ const formatCost = (value: number) =>
   value.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 /**
- * O que está acontecendo agora no homelab: tarefas rodando, páginas esperando classificação
+ * O que está acontecendo agora no Zettel: tarefas rodando, páginas esperando classificação
  * e o consumo de IA do dia. Cada cartão leva à tela correspondente.
  */
 export function ActivitySection() {

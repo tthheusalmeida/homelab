@@ -174,14 +174,14 @@ describe('TesseractOcrEngine', () => {
   });
 
   it('when a language is not installed, should fail naming it and leave no folder behind', async () => {
-    const before = fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('homelab-ocr-'));
+    const before = fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('zettel-ocr-'));
 
     await expect(engine({ por: 'fast' }).open(['por', 'deu'])).rejects.toThrow(
       OcrEngineMessages.languageMissing('deu'),
     );
 
     expect(createWorker).not.toHaveBeenCalled();
-    expect(fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('homelab-ocr-'))).toEqual(
+    expect(fs.readdirSync(os.tmpdir()).filter((name) => name.startsWith('zettel-ocr-'))).toEqual(
       before,
     );
   });

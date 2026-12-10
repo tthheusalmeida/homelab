@@ -25,7 +25,7 @@ import { IconButton } from './IconButton';
 import { ProviderLogo } from './ProviderLogo';
 
 /** Lembra se o chip flutuante está aberto (começa fechado, só o ícone, para não cobrir o conteúdo). */
-export const AI_IN_USE_EXPANDED_KEY = 'homelab.ai-in-use-expanded';
+export const AI_IN_USE_EXPANDED_KEY = 'zettel.ai-in-use-expanded';
 
 interface AiInUseProps {
   /**

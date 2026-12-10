@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '..');
 
 /**
  * Tudo (userData, raiz de dados, biblioteca, jobs, chats) vive numa pasta temporária: não toca nos
- * dados reais. A raiz de dados (Documentos/Zettel) é trocada por `HOMELAB_DATA_ROOT_DIR`.
+ * dados reais. A raiz de dados (Documentos/Zettel) é trocada por `ZETTEL_DATA_ROOT_DIR`.
  */
 function makeUserData(withSettings: boolean): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-e2e-'));
@@ -37,10 +37,10 @@ const dataRoot = (dir: string): string => path.join(dir, 'data-root');
 /** Variáveis que isolam o app do computador real (userData e raiz de dados). */
 const isolatedEnv = (dir: string): NodeJS.ProcessEnv => ({
   ...process.env,
-  HOMELAB_USER_DATA_DIR: dir,
+  ZETTEL_USER_DATA_DIR: dir,
   // Os testes não consultam o GitHub atrás de versão nova.
-  HOMELAB_UPDATES: 'off',
-  HOMELAB_DATA_ROOT_DIR: dataRoot(dir),
+  ZETTEL_UPDATES: 'off',
+  ZETTEL_DATA_ROOT_DIR: dataRoot(dir),
 });
 
 /** Janela principal: a primeira janela pode ser a tela de abertura (splash), que some sozinha. */

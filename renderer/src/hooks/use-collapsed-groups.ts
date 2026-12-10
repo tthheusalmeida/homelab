@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-export const COLLAPSED_GROUPS_KEY = "homelab.sidebar-collapsed";
+export const COLLAPSED_GROUPS_KEY = "zettel.sidebar-collapsed";
 
 function read(key: string): ReadonlySet<string> {
   try {

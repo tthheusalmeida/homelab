@@ -14,9 +14,9 @@ import { isLanguageId } from "#shared/contracts/language";
 import { DEFAULT_READING, parseReading } from "#shared/contracts/reading";
 
 /** Cópia local da aparência: o tema certo aparece antes do primeiro quadro (ver public/theme-init.js). */
-export const APPEARANCE_CACHE_KEY = "homelab.appearance";
+export const APPEARANCE_CACHE_KEY = "zettel.appearance";
 /** Canal entre as janelas (mesma origem): a troca nas Configurações vale na hora no app. */
-export const APPEARANCE_CHANNEL = "homelab-appearance";
+export const APPEARANCE_CHANNEL = "zettel-appearance";
 
 export const accentLabels: Record<AccentId, string> = {
   pink: "Rosa",

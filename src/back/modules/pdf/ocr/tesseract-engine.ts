@@ -82,7 +82,7 @@ export class TesseractOcrEngine implements OcrEngine {
   ) {}
 
   async open(languages: readonly OcrLanguageId[]): Promise<OcrSession> {
-    const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'homelab-ocr-'));
+    const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'zettel-ocr-'));
     const signature: string[] = [];
 
     try {

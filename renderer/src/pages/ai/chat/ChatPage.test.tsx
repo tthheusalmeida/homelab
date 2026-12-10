@@ -395,19 +395,19 @@ describe("ChatPage: enviar mensagens", () => {
   it("when the list is hidden, should remember it and show the rail instead of the titles", async () => {
     const user = userEvent.setup();
 
-    window.localStorage.removeItem("homelab:chat-list-open");
+    window.localStorage.removeItem("zettel:chat-list-open");
     setup({ chats: [makeChat("a")] });
 
     await within(chatList()).findByText("Conversa a");
     await user.click(screen.getByRole("button", { name: "Esconder conversas" }));
 
     expect(within(chatList()).queryByText("Conversa a")).not.toBeInTheDocument();
-    expect(window.localStorage.getItem("homelab:chat-list-open")).toBe("0");
+    expect(window.localStorage.getItem("zettel:chat-list-open")).toBe("0");
 
     await user.click(screen.getByRole("button", { name: "Mostrar conversas" }));
 
     expect(await within(chatList()).findByText("Conversa a")).toBeInTheDocument();
-    window.localStorage.removeItem("homelab:chat-list-open");
+    window.localStorage.removeItem("zettel:chat-list-open");
   });
 
   it("when Ctrl+F is pressed, should open the floating search inside the conversation and count the matches", async () => {
