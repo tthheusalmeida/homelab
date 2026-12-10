@@ -11,7 +11,9 @@ export const PLATFORM_PARTITION = 'platform-login';
 
 /** Navegador "normal" para o site: sem `Electron/` nem o nome do app, que alguns logins recusam. */
 function browserUserAgent(userAgent: string): string {
-  return userAgent.replace(/\s?Electron\/\S+/, '').replace(/\s?(?:zettel|homelab-desktop)\/\S+/i, '');
+  return userAgent
+    .replace(/\s?Electron\/\S+/, '')
+    .replace(/\s?(?:zettel|homelab-desktop)\/\S+/i, '');
 }
 
 export function platformSession() {
