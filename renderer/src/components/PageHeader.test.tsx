@@ -28,7 +28,7 @@ describe("PageHeader", () => {
     render(<PageHeader title="Nova tarefa" command="jobs --new" />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Nova tarefa" })).toBeInTheDocument();
-    expect(screen.getByText("root@homelab:~$")).toBeInTheDocument();
+    expect(screen.getByText("root@zettel:~$")).toBeInTheDocument();
     expect(screen.getByText("jobs --new")).toBeInTheDocument();
   });
 

@@ -10,18 +10,13 @@ import {
   DEFAULT_TRANSCRIPT,
   parseTranscript,
 } from "#shared/contracts/document-views";
+import { isLanguageId } from "#shared/contracts/language";
 import { DEFAULT_READING, parseReading } from "#shared/contracts/reading";
 
 /** Cópia local da aparência: o tema certo aparece antes do primeiro quadro (ver public/theme-init.js). */
 export const APPEARANCE_CACHE_KEY = "homelab.appearance";
 /** Canal entre as janelas (mesma origem): a troca nas Configurações vale na hora no app. */
 export const APPEARANCE_CHANNEL = "homelab-appearance";
-
-export const themeLabels: Record<ThemeMode, string> = {
-  system: "Sistema",
-  light: "Claro",
-  dark: "Escuro",
-};
 
 export const accentLabels: Record<AccentId, string> = {
   pink: "Rosa",
@@ -80,6 +75,8 @@ export function parseAppearance(value: unknown): Appearance | null {
     return {
       theme: candidate.theme as ThemeMode,
       accent: candidate.accent as AccentId,
+      // Cópias antigas não têm idioma: ainda não escolhido.
+      language: isLanguageId(candidate.language) ? candidate.language : null,
       // Cópias antigas não têm `reading`: vale o padrão.
       reading: parseReading(candidate.reading) ?? DEFAULT_READING,
       transcript: parseTranscript(candidate.transcript) ?? DEFAULT_TRANSCRIPT,

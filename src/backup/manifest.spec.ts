@@ -60,7 +60,7 @@ describe('parseManifest', () => {
     expect(parsed.appVersion).toBe('1.0.0');
   });
 
-  it('when the zip has no manifest (null), should reject saying it is not a HomeLab backup', () => {
+  it('when the zip has no manifest (null), should reject saying it is not a Zettel backup', () => {
     expect(() => parseManifest(null)).toThrow(expect.objectContaining({ code: 'VALIDATION' }));
   });
 

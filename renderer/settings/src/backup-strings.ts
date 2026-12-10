@@ -10,7 +10,7 @@ export const BackupStrings = {
   createTitle: 'Criar backup',
   createHint: 'Escolha o que entra no arquivo .zip. Páginas e livros ficam juntos na biblioteca.',
   restoreTitle: 'Restaurar backup',
-  restoreHint: 'Escolha um .zip criado pelo HomeLab, veja o que há nele e decida o que restaurar.',
+  restoreHint: 'Escolha um .zip criado pelo Zettel, veja o que há nele e decida o que restaurar.',
 
   loadError: 'Não foi possível calcular o tamanho do backup.',
   retry: 'Tentar de novo',
@@ -32,13 +32,13 @@ export const BackupStrings = {
   choose: 'Escolher backup…',
   choosing: 'Abrindo…',
   backupFrom: (date: string, version: string) =>
-    version ? `Criado em ${date} · HomeLab ${version}` : `Criado em ${date}`,
+    version ? `Criado em ${date} · Zettel ${version}` : `Criado em ${date}`,
   modeTitle: 'Como restaurar',
   restore: 'Restaurar',
   restoring: 'Restaurando',
   confirmReplaceTitle: 'Substituir os dados atuais?',
   confirmReplace:
-    'Os itens marcados serão trocados pelos do backup. Antes disso o HomeLab guarda uma cópia do que existe hoje, e desfaz tudo se algo falhar no meio.',
+    'Os itens marcados serão trocados pelos do backup. Antes disso o Zettel guarda uma cópia do que existe hoje, e desfaz tudo se algo falhar no meio.',
   confirmReplaceLabel: 'Substituir',
   done: 'Restauração concluída',
   resultLine: (label: string, added: number, skipped: number) =>

@@ -323,7 +323,7 @@ export function SummaryInfographic({ documentId, title, className }: SummaryInfo
         <EmptyState
           icon={LayoutPanelTop}
           title="Este resumo ainda não tem infográfico"
-          description="A IA conta a história do resumo em seções, cada uma no modelo que melhor a mostra, com os textos tirados do resumo e as peças ilustradas do HomeLab."
+          description="A IA conta a história do resumo em seções, cada uma no modelo que melhor a mostra, com os textos tirados do resumo e as peças ilustradas do Zettel."
           action={
             <GenerateButton pending={pending} onClick={generateNow} primary>
               Gerar infográfico

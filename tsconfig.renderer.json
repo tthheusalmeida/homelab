@@ -17,6 +17,7 @@
       "#ui/*": ["./renderer/src/ui/*.tsx"],
       "#lib/*": ["./renderer/src/lib/*.ts"],
       "#hooks/*": ["./renderer/src/hooks/*.ts"],
+      "#locales/*": ["./renderer/src/locales/*.ts"],
       "#test/*": ["./renderer/src/test/*"],
       "#shared/*": ["./src/shared/*"]
     }

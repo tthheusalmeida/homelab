@@ -103,7 +103,7 @@ if (blocked.length) {
 const own = pkg.name;
 let out = `# Avisos de terceiros
 
-O HomeLab (${own}) é distribuído sob a licença PolyForm Strict 1.0.0 (arquivo \`LICENSE\`). Este arquivo lista o que é de **terceiros**
+O Zettel (${own}) é distribuído sob a licença PolyForm Strict 1.0.0 (arquivo \`LICENSE\`). Este arquivo lista o que é de **terceiros**
 e viaja com o app, cada item com a **licença própria**. Gerado por \`npm run notices\`; não edite à mão.
 
 ## Programas incluídos ou baixados pelo app

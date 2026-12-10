@@ -1,9 +1,9 @@
-# Empacotamento do HomeLab. Cada sistema tem o seu instalador, com só os binários do seu sistema,
+# Empacotamento do Zettel. Cada sistema tem o seu instalador, com só os binários do seu sistema,
 # e é gerado no próprio sistema (ver docs/empacotamento.md). Windows x64 (NSIS) e Linux x64 (AppImage);
 # sem assinatura de código.
 appId: homelab
-productName: HomeLab
-copyright: HomeLab
+productName: Zettel
+copyright: Zettel
 directories:
   output: release
   buildResources: build
@@ -47,7 +47,7 @@ win:
     - target: nsis
       arch:
         - x64
-  artifactName: HomeLab-Setup-${version}.${ext}
+  artifactName: Zettel-Setup-${version}.${ext}
   extraResources:
     - from: resources/bin/win32-x64
       to: bin/win32-x64
@@ -64,7 +64,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   perMachine: false
   deleteAppDataOnUninstall: false
-  shortcutName: HomeLab
+  shortcutName: Zettel
 # Linux: nada vai embutido. Os programas (ffmpeg, yt-dlp...) são baixados pelo assistente do app para
 # a pasta de dados do usuário, porque o AppImage é somente leitura. Gere no próprio Linux.
 linux:
@@ -73,4 +73,4 @@ linux:
       arch:
         - x64
   category: Utility
-  artifactName: HomeLab-${version}.${ext}
+  artifactName: Zettel-${version}.${ext}

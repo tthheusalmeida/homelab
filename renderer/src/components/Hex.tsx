@@ -42,7 +42,7 @@ function HexCluster({ className, fills }: Required<HexMarkProps>) {
   );
 }
 
-/** Logo do HomeLab: dois hexágonos neutros e um na cor de destaque. */
+/** Logo do Zettel: dois hexágonos neutros e um na cor de destaque. */
 export function Logo({ className }: { className?: string }) {
   return (
     <HexCluster

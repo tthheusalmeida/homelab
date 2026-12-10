@@ -1,8 +1,8 @@
 import type { MigrationChoice, MigrationPlan } from './legacy-migration';
 
 export const MigrationPromptText = {
-  title: 'HomeLab',
-  message: 'O HomeLab agora guarda seus dados em uma pasta só',
+  title: 'Zettel',
+  message: 'O Zettel agora guarda seus dados em uma pasta só',
   intro: 'Encontrei dados da versão anterior:',
   library: (dir: string) => `• Biblioteca (páginas e livros): ${dir}`,
   inbox: (dir: string) => `• Entrada: ${dir}`,
@@ -13,7 +13,7 @@ export const MigrationPromptText = {
   keep: 'Manter a biblioteca onde está',
   later: 'Agora não',
   laterHint:
-    '"Agora não" abre o HomeLab com a biblioteca de sempre e pergunta de novo na próxima abertura; a entrada e o histórico antigos só aparecem depois da migração.',
+    '"Agora não" abre o Zettel com a biblioteca de sempre e pergunta de novo na próxima abertura; a entrada e o histórico antigos só aparecem depois da migração.',
   failedTitle: 'Não foi possível migrar seus dados',
   warningTitle: 'Migração concluída com avisos',
 } as const;

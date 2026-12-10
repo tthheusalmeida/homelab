@@ -72,6 +72,38 @@ describe('AppearanceSection', () => {
     ]);
   });
 
+  it('when opened, should offer the languages and mark the saved one', async () => {
+    mockApi({
+      [IpcChannels.appearance.get]: () => ok({ theme: 'system', accent: 'cyan', language: 'en' }),
+    });
+
+    renderSection();
+
+    const languages = within(screen.getByRole('radiogroup', { name: 'Idioma do app' }));
+
+    expect(languages.getAllByRole('radio').map((radio) => radio.textContent)).toEqual([
+      'Português',
+      'English',
+    ]);
+    await waitFor(() => expect(languages.getByRole('radio', { name: 'English' })).toBeChecked());
+  });
+
+  it('when a language is clicked, should save it and write the screen in that language', async () => {
+    const user = userEvent.setup();
+    const invoke = mockApi({
+      [IpcChannels.appearance.get]: () => ok({ theme: 'system', accent: 'cyan', language: 'pt' }),
+      [IpcChannels.appearance.update]: () =>
+        ok({ theme: 'system', accent: 'cyan', language: 'en' }),
+    });
+    renderSection();
+
+    await user.click(screen.getByRole('radio', { name: 'English' }));
+
+    expect(invoke).toHaveBeenCalledWith(IpcChannels.appearance.update, { language: 'en' });
+    expect(await screen.findByRole('radio', { name: 'Dark' })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'App language' })).toBeInTheDocument();
+  });
+
   it('when a theme is clicked, should save it and apply it to the app', async () => {
     const user = userEvent.setup();
     const invoke = mockApi({

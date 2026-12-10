@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import { IpcError, IpcErrorCode } from '../shared/errors';
 import { AI_PROVIDER_IDS } from '../shared/contracts/ai';
 import { ACCENT_IDS, THEME_MODES } from '../shared/contracts/appearance';
+import { isLanguageId } from '../shared/contracts/language';
 import {
   isReadingFontSize,
   isReadingShade,
@@ -18,6 +19,7 @@ export const SettingsMessages = {
   urlInvalid: 'A URL do Ollama deve ser um endereço http ou https válido.',
   themeInvalid: 'Escolha um tema válido: sistema, claro ou escuro.',
   accentInvalid: 'Escolha uma das cores de destaque disponíveis.',
+  languageInvalid: 'Escolha um dos idiomas disponíveis.',
   readingFontInvalid: 'Escolha uma das fontes de leitura disponíveis.',
   readingFontSizeInvalid: 'O tamanho da letra deve ser de 8 a 32, de 2 em 2.',
   readingZoomInvalid: 'O zoom deve ser de 70% a 200%, de 10 em 10.',
@@ -62,6 +64,10 @@ export function validateSettings(settings: SettingsData): void {
 
   if (!ACCENT_IDS.includes(settings.appearance.accent)) {
     fail(SettingsMessages.accentInvalid);
+  }
+
+  if (settings.appearance.language !== null && !isLanguageId(settings.appearance.language)) {
+    fail(SettingsMessages.languageInvalid);
   }
 
   if (typeof settings.updates.autoCheck !== 'boolean') {

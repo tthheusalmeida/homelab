@@ -11,7 +11,7 @@ const HEX_RADIUS = 6.6;
 const FILLS = ['fill-foreground', 'fill-foreground', 'fill-brand'] as const;
 
 /**
- * A logo do HomeLab (três hexágonos, um na cor de destaque) numa animação de agradecimento: os
+ * A logo do Zettel (três hexágonos, um na cor de destaque) numa animação de agradecimento: os
  * hexágonos giram e encolhem como uma galáxia implodindo, viram um ponto (com um clarão) e voltam
  * crescendo e girando até a posição certa. Tudo numa linha do tempo só (`animate-implosion`, ver
  * `global.css`), que termina com a logo normal e parada, então sem animação (ou com "reduzir

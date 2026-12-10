@@ -2,8 +2,8 @@ import { IpcChannels } from "#shared/channels";
 
 export const services = [
   {
-    name: "HomeLab",
-    description: "Back end principal do HomeLab",
+    name: "Zettel",
+    description: "Back end principal do Zettel",
     healthChannel: IpcChannels.health.system,
   },
   {

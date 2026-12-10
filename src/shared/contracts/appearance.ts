@@ -1,3 +1,4 @@
+import type { LanguageId } from './language';
 import { DEFAULT_TRANSCRIPT, type TranscriptPreferences } from './document-views';
 import { DEFAULT_READING, type ReadingPreferences } from './reading';
 
@@ -29,6 +30,8 @@ export type AccentId = (typeof ACCENT_IDS)[number];
 export interface Appearance {
   theme: ThemeMode;
   accent: AccentId;
+  /** Idioma da interface; `null` = ainda não escolhido (vale o do perfil ou do sistema e é gravado no primeiro uso). */
+  language: LanguageId | null;
   /** Como o texto aparece nas páginas e nos livros (fonte, tamanho, largura e cores). */
   reading: ReadingPreferences;
   /** Ajustes só das transcrições com tempo (no mesmo nível de `reading`). */
@@ -44,6 +47,7 @@ export type AppearancePatch = Partial<Omit<Appearance, 'reading' | 'transcript'>
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: 'system',
   accent: 'cyan',
+  language: null,
   reading: DEFAULT_READING,
   transcript: DEFAULT_TRANSCRIPT,
 };

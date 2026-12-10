@@ -28,7 +28,7 @@ Status: **implementado** (ver "Como ficou" no fim; o smoke E2E fica para o usuá
 ## Estrutura nova
 
 ```
-Documentos/HomeLab/                  raiz FIXA (não é configurável)
+Documentos/Zettel/                  raiz FIXA (não é configurável)
 ├─ library/                          páginas e livros (único caminho configurável; este é o padrão)
 ├─ inbox/                            documentos pendentes gerados pelos jobs
 ├─ data/
@@ -53,7 +53,7 @@ Hoje a janela expõe 4 pastas, a pasta do Whisper, o executável e o modelo. Pas
 
 | Fica | Sai da tela (vira padrão fixo) |
 |---|---|
-| **Pasta da biblioteca** (seletor; padrão `Documentos/HomeLab/library`) | Pasta da inbox, dos temporários de vídeo e de áudio |
+| **Pasta da biblioteca** (seletor; padrão `Documentos/Zettel/library`) | Pasta da inbox, dos temporários de vídeo e de áudio |
 | Aparência (tema e cor) | Pasta, executável e modelo do Whisper (padrão: `resources/bin/<plataforma>`, `whisper-cli(.exe)`, `ggml-large-v3-turbo.bin`) |
 | Chave do Gemini (testar/salvar) | |
 | URL do Ollama (padrão `http://localhost:11434`) | |
@@ -69,7 +69,7 @@ Hoje a janela expõe 4 pastas, a pasta do Whisper, o executável e o modelo. Pas
 
 ## O que é "migração"
 Hoje seus dados estão em pastas soltas (`D:\homelab\lib`, `D:/homelab/temp/docs`...) e os arquivos de estado em `userData`; a estrutura nova junta tudo na raiz fixa. "Migração" é **levar o que já existe para o lugar novo**. Ela usa a **mesma rotina de mover a biblioteca** que o usuário terá ao trocar a pasta nas Configurações (`LibraryMover`), então não é código descartável:
-- **Biblioteca (páginas e livros):** movida de `D:\homelab\lib` para `Documentos/HomeLab/library` (ou para a pasta que você escolher), copiando, conferindo e reindexando.
+- **Biblioteca (páginas e livros):** movida de `D:\homelab\lib` para `Documentos/Zettel/library` (ou para a pasta que você escolher), copiando, conferindo e reindexando.
 - **Inbox, `ai-usage.json` e `settings.json`:** copiados para a estrutura nova.
 - Em todos os casos o app **pede confirmação** e **não apaga a origem** sem você marcar a opção; só você decide apagar `D:\homelab\lib` depois de conferir.
 - A etapa que lê o **formato antigo** (caminhos soltos e `userData`) é a única parte temporária e sai do código depois. Jobs e chats antigos não existem em disco, então não há o que migrar.

@@ -28,7 +28,7 @@ export const geminiProfile: AiProviderProfile = {
       },
       { text: 'Copie a chave gerada (ela começa com "AIza").' },
       { text: 'Cole a chave no campo "Chave da API" abaixo e clique em "Testar" para conferir.' },
-      { text: 'Clique em "Salvar" e reinicie o HomeLab para a chave passar a valer.' },
+      { text: 'Clique em "Salvar" e reinicie o Zettel para a chave passar a valer.' },
     ],
     note: 'O uso gratuito tem limites por minuto e por dia. Para ir além, ative o faturamento no Google Cloud. Quem tem a chave usa a sua cota: não compartilhe.',
   },

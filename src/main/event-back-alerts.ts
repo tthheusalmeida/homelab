@@ -10,14 +10,14 @@ export const JOBS_ROUTE = '/jobs/track';
 export const BackAlertMessages = {
   persistTitle: (what: string) => `Não foi possível gravar ${what}`,
   persistHelp:
-    'Confira se o disco tem espaço e se a pasta de dados do HomeLab não está protegida. O que já estava aberto continua funcionando, mas pode não ficar salvo.',
+    'Confira se o disco tem espaço e se a pasta de dados do Zettel não está protegida. O que já estava aberto continua funcionando, mas pode não ficar salvo.',
   jobFailedTitle: (label: string) => `${label} falhou`,
   jobFailedHelp: 'Abra a lista de tarefas para ver em qual etapa parou.',
   jobDoneTitle: (label: string) => `${label} concluído`,
   jobsLink: 'Ver tarefas',
   /** Texto da notificação do sistema (quando o app não está em foco). */
-  systemJobFailedBody: 'Abra o HomeLab para ver em qual etapa parou.',
-  systemJobDoneBody: 'Já está disponível no HomeLab.',
+  systemJobFailedBody: 'Abra o Zettel para ver em qual etapa parou.',
+  systemJobDoneBody: 'Já está disponível no Zettel.',
 } as const;
 
 /** Transforma os avisos do back em `app:notice` para as janelas abertas. */

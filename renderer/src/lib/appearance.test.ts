@@ -14,7 +14,6 @@ import {
   parseAppearance,
   readCachedAppearance,
   resolveMode,
-  themeLabels,
   writeCachedAppearance,
 } from "./appearance";
 
@@ -44,7 +43,7 @@ describe("applyAppearance", () => {
   it("when the theme resolves to dark, should add the dark class and the dark color scheme", () => {
     applyAppearance(
       document.documentElement,
-      { theme: "dark", accent: "cyan", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
+      { theme: "dark", accent: "cyan", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
       false,
     );
 
@@ -57,7 +56,7 @@ describe("applyAppearance", () => {
 
     applyAppearance(
       document.documentElement,
-      { theme: "system", accent: "cyan", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
+      { theme: "system", accent: "cyan", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
       false,
     );
 
@@ -68,7 +67,7 @@ describe("applyAppearance", () => {
   it("when an accent is chosen, should expose it in data-accent", () => {
     applyAppearance(
       document.documentElement,
-      { theme: "light", accent: "violet", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
+      { theme: "light", accent: "violet", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
       true,
     );
 
@@ -78,9 +77,10 @@ describe("applyAppearance", () => {
 
 describe("parseAppearance", () => {
   it("when the value is valid, should return it", () => {
-    expect(parseAppearance({ theme: "dark", accent: "rose", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT })).toEqual({
+    expect(parseAppearance({ theme: "dark", accent: "rose", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT })).toEqual({
       theme: "dark",
       accent: "rose",
+      language: null,
       reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT
     });
   });
@@ -90,10 +90,20 @@ describe("parseAppearance", () => {
     undefined,
     "dark",
     {},
-    { theme: "sepia", accent: "cyan", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
-    { theme: "dark", accent: "brown", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
+    { theme: "sepia", accent: "cyan", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
+    { theme: "dark", accent: "brown", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT },
   ])("when the value is %j, should return null", (value) => {
     expect(parseAppearance(value)).toBeNull();
+  });
+});
+
+describe("parseAppearance language", () => {
+  it("when the language is supported, should keep it", () => {
+    expect(parseAppearance({ theme: "dark", accent: "rose", language: "en" })?.language).toBe("en");
+  });
+
+  it.each(["fr", 3, undefined])("when the language is %p, should treat it as not chosen", (language) => {
+    expect(parseAppearance({ theme: "dark", accent: "rose", language })?.language).toBeNull();
   });
 });
 
@@ -102,6 +112,7 @@ describe("parseAppearance reading", () => {
     expect(parseAppearance({ theme: "dark", accent: "rose" })).toEqual({
       theme: "dark",
       accent: "rose",
+      language: null,
       reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT
     });
   });
@@ -153,12 +164,13 @@ describe("cached appearance", () => {
       setItem: (key: string, value: string) => void store.set(key, value),
     };
 
-    writeCachedAppearance({ theme: "light", accent: "orange", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }, storage);
+    writeCachedAppearance({ theme: "light", accent: "orange", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }, storage);
 
     expect(store.has(APPEARANCE_CACHE_KEY)).toBe(true);
     expect(readCachedAppearance(storage)).toEqual({
       theme: "light",
       accent: "orange",
+      language: null,
       reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT
     });
   });
@@ -189,10 +201,6 @@ describe("accent order", () => {
 describe("labels and tokens", () => {
   it("when listing the accents, should have a label for each one", () => {
     expect(Object.keys(accentLabels).sort()).toEqual([...ACCENT_IDS].sort());
-  });
-
-  it("when listing the themes, should have the three labels", () => {
-    expect(Object.values(themeLabels)).toEqual(["Sistema", "Claro", "Escuro"]);
   });
 
   it.each(ACCENT_IDS)(

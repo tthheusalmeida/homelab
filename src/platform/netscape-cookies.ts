@@ -11,7 +11,7 @@ export interface CookieLike {
 }
 
 const HEADER =
-  '# Netscape HTTP Cookie File\n# Gerado pelo HomeLab para o yt-dlp. Apagado ao fim do download.\n';
+  '# Netscape HTTP Cookie File\n# Gerado pelo Zettel para o yt-dlp. Apagado ao fim do download.\n';
 
 /** Cookie de sessão não tem validade; o yt-dlp o trata como vencido se for 0, então dá um dia de prazo. */
 const SESSION_COOKIE_SECONDS = 24 * 60 * 60;

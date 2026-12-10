@@ -25,7 +25,7 @@ export const StateFiles = {
 } as const;
 
 /**
- * Pastas **fixas** do app, todas derivadas da raiz de dados (padrão: Documentos/HomeLab). Só a
+ * Pastas **fixas** do app, todas derivadas da raiz de dados (padrão: Documentos/Zettel). Só a
  * biblioteca pode ser trocada pelo usuário (fica no `settings.json`); `defaultLibraryDir` é o padrão.
  */
 export interface AppPaths {

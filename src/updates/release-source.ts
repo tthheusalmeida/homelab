@@ -1,6 +1,6 @@
 import { compareVersions, parseVersion } from './version';
 
-/** Repositório público de onde saem as versões do HomeLab. */
+/** Repositório público de onde saem as versões do Zettel. */
 export const UPDATE_REPOSITORY = 'tthheusalmeida/homelab';
 
 /** Só tags de versão do app (`v1.2.3`): Releases de componentes e binários ficam de fora. */

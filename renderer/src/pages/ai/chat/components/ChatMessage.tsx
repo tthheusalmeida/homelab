@@ -16,7 +16,7 @@ interface ChatMessageProps {
 }
 
 /**
- * Mensagem em estilo terminal: uma linha mono com quem fala (`você@homelab`, `assistente`) e o
+ * Mensagem em estilo terminal: uma linha mono com quem fala (`você@zettel`, `assistente`) e o
  * texto numa caixa de borda fina. A do usuário vem à direita, na cor de destaque; a do assistente
  * ocupa a largura toda. Memoizado: o Markdown de uma resposta longa não é refeito a cada tecla do campo.
  */
@@ -33,7 +33,7 @@ export const ChatMessage = memo(function ChatMessage({
         <HexDot className={isUser ? "bg-primary" : "bg-emerald-500"} />
         {isUser ? (
           <span>
-            você<span className="text-primary">@</span>homelab
+            você<span className="text-primary">@</span>zettel
           </span>
         ) : (
           <span>assistente</span>

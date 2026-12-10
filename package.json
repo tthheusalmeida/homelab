@@ -2,7 +2,7 @@
   "name": "homelab-desktop",
   "version": "0.2.0",
   "private": true,
-  "description": "HomeLab desktop (Electron)",
+  "description": "Zettel desktop (Electron)",
   "license": "PolyForm-Strict-1.0.0",
   "main": "dist/main/index.js",
   "engines": {
@@ -138,5 +138,5 @@
     "yauzl": "^3.4.0",
     "yazl": "^3.3.1"
   },
-  "author": "HomeLab"
+  "author": "Zettel"
 }

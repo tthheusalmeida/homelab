@@ -9,7 +9,7 @@ import { IpcError, IpcErrorCode } from '../shared/errors';
 import { isSameOrInside, reasonOf } from '../storage/tree';
 
 export const ZipMessages = {
-  invalidZip: 'Este arquivo não é um backup do HomeLab válido.',
+  invalidZip: 'Este arquivo não é um backup do Zettel válido.',
   unsafePath: (name: string) => `O backup contém um caminho inválido: ${name}`,
   tooBig: (name: string) => `O arquivo ${name} do backup é grande demais para ser lido.`,
   writeFailed: (reason: string) => `Não foi possível criar o backup: ${reason}`,

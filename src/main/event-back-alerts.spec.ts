@@ -89,7 +89,7 @@ describe('EventBackAlerts', () => {
 
       expect(system.notify).toHaveBeenCalledWith({
         title: 'Resumo de vídeo concluído',
-        body: expect.stringContaining('HomeLab'),
+        body: expect.stringContaining('Zettel'),
       });
     });
 

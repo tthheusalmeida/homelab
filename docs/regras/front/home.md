@@ -1,7 +1,7 @@
 # Home (`pages/home`)
 
 ## Serviços monitorados
-- Lista fixa em `types/services.types.ts`: **HomeLab** (`health:system`) e **AI** (`health:ai`); cada serviço declara o `healthChannel` (sem URL).
+- Lista fixa em `types/services.types.ts`: **Zettel** (`health:system`) e **AI** (`health:ai`); cada serviço declara o `healthChannel` (sem URL).
 - Cada serviço é consultado a cada **15 s**, sem retry. Falha de um serviço não afeta os outros.
 
 ## Contadores (`useSystemHealth`)

@@ -3,7 +3,7 @@
 Convite discreto, em **Configurações > Sobre**, para a pessoa apoiar o desenvolvimento com uma estrela no repositório do GitHub.
 
 ## Como se comporta
-- Aparece como o último grupo da seção Sobre ("Apoie o projeto"), com o texto "Gostando do HomeLab? Uma estrela no GitHub ajuda a apoiar o desenvolvimento.". Não há popup, banner nem aviso nas telas de uso: só quem abre a seção vê.
+- Aparece como o último grupo da seção Sobre ("Apoie o projeto"), com o texto "Gostando do Zettel? Uma estrela no GitHub ajuda a apoiar o desenvolvimento.". Não há popup, banner nem aviso nas telas de uso: só quem abre a seção vê.
 - **Abrir no GitHub** só abre o repositório no navegador do sistema; o convite continua.
 - Só **Já dei minha estrela** esconde o convite, para sempre. Ao clicar, o cartão troca para um **agradecimento** que usa os **três hexágonos da logo** (`LogoImplosion`), numa linha do tempo só de ~3,4 s (`hl-implosion` em `global.css`):
   1. **implosão**: os hexágonos giram e encolhem, cada vez mais rápido, como uma galáxia implodindo (o conjunto gira em torno do centro e cada hexágono gira em torno de si);

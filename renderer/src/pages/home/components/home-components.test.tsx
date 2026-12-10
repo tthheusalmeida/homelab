@@ -15,7 +15,7 @@ const health: HealthService = {
   service: "ai",
   description: "Serviços de IA",
   checks: [
-    { service: "api", description: "API do HomeLab", status: "ok" },
+    { service: "api", description: "API do Zettel", status: "ok" },
     { service: "ollama", description: "Local", status: "error" },
   ],
 };
@@ -136,7 +136,7 @@ describe("ServiceCard", () => {
 
     expect(screen.getByText("API")).toBeInTheDocument();
     expect(screen.getByText("Ollama")).toBeInTheDocument();
-    expect(screen.getByText("API do HomeLab")).toBeInTheDocument();
+    expect(screen.getByText("API do Zettel")).toBeInTheDocument();
   });
 
   it("when health is loaded, should prefer the health description over the service one", () => {

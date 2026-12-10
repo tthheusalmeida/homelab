@@ -47,7 +47,7 @@ describe("BookPrintView", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     window.print = print;
-    document.title = "HomeLab";
+    document.title = "Zettel";
   });
 
   afterEach(() => {
@@ -129,7 +129,7 @@ describe("BookPrintView", () => {
     });
 
     expect(document.body).not.toHaveClass("printing-book");
-    expect(document.title).toBe("HomeLab");
+    expect(document.title).toBe("Zettel");
     expect(document.getElementById("print-root")).toBeNull();
     expect(print).not.toHaveBeenCalled();
   });

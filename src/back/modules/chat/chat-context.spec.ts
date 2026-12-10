@@ -39,6 +39,12 @@ describe('withContext', () => {
     expect(withContext('x', [passage()])).toContain('cite o número em negrito, como **[1]**');
   });
 
+  it('when there are passages, should ask to answer in the language of the question', () => {
+    expect(withContext('what is devops?', [passage()])).toContain(
+      'Responda no mesmo idioma da pergunta',
+    );
+  });
+
   it('when the excerpts help, should ask to prioritize them and cite the numbers', () => {
     const prompt = withContext('x', [passage()]);
 

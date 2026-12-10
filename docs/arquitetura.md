@@ -92,7 +92,7 @@ export class LibraryHandler extends IpcHandler {
 - No front, o cliente (`shared/ipc-client.ts`, `createIpcClient(window.api)`) chama `window.api`, desembrulha o envelope e **lança `IpcError`** (um `Error` com `code`) quando `ok` é falso. Assim hooks, TanStack Query e telas continuam tratando erro como hoje.
 
 ## Persistência, eventos e backup (trabalho avulso)
-- **Raiz fixa** `Documentos/HomeLab` com `library`, `inbox`, `data`, `config` e `temp` (`settings/app-paths.ts`); só a biblioteca é configurável. Detalhes e decisões em `persistencia.md`.
+- **Raiz fixa** `Documentos/Zettel` com `library`, `inbox`, `data`, `config` e `temp` (`settings/app-paths.ts`); só a biblioteca é configurável. Detalhes e decisões em `persistencia.md`.
 - **Armazenamento em JSON:** `storage/json-file.ts` (escrita atômica + cópia `.bak`), usado por configurações, jobs (`FileJobRepository`), chats (`FileChatRepository`) e consumo de IA. Gravar **nunca lança** nos repositórios: erro de disco vira aviso ao usuário (`BackAlerts`) e o dado segue em memória.
 - **Eventos main → renderer:** `shared/events.ts` (`IpcEvents`), porta `EventPublisher` (`WindowEventPublisher` envia a todas as janelas), `window.api.on` na ponte e o hook `useIpcEvent` no renderer.
 - **Avisos:** o back avisa pela porta abstrata `BackAlerts` (falha ao gravar, job terminou); o main os transforma em `app:notice` (`EventBackAlerts`). Os que nascem na abertura ficam no `NoticeStore`, que o renderer busca por `notices:pending`. A `NoticeCenter` os mostra.

@@ -22,7 +22,7 @@ const preview = {
 
 const inspection = {
   token: 'tok-1',
-  fileName: 'homelab-backup-2026-11-15.zip',
+  fileName: 'zettel-backup-2026-11-15.zip',
   createdAt: '2026-11-15T16:45:30.000Z',
   appVersion: '1.0.0',
   items: [
@@ -244,7 +244,7 @@ describe('BackupSection: restaurar backup', () => {
     render();
     await chooseBackup(user);
 
-    expect(screen.getByText(/Criado em .* · HomeLab 1\.0\.0/)).toBeVisible();
+    expect(screen.getByText(/Criado em .* · Zettel 1\.0\.0/)).toBeVisible();
     expect(restoreBox(/Biblioteca.*Páginas e livros/)).toBeChecked();
     expect(restoreBox(/Chats.*Todas as conversas/)).toBeChecked();
     expect(within(restoreCard()).getByText('5 arquivos · 4,0 KB')).toBeVisible();
@@ -270,12 +270,12 @@ describe('BackupSection: restaurar backup', () => {
 
     render({
       [IpcChannels.backup.inspect]: () =>
-        failure('VALIDATION', 'Este arquivo não é um backup do HomeLab válido.'),
+        failure('VALIDATION', 'Este arquivo não é um backup do Zettel válido.'),
     });
     await screen.findByTestId('backup-total');
     await user.click(screen.getByRole('button', { name: 'Escolher backup…' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('não é um backup do HomeLab válido');
+    expect(await screen.findByRole('alert')).toHaveTextContent('não é um backup do Zettel válido');
   });
 
   it('when restoring in merge mode, should restore right away with the chosen items, summarize and report no restart', async () => {

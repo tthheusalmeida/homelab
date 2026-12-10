@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '..');
 
 /**
  * Tudo (userData, raiz de dados, biblioteca, jobs, chats) vive numa pasta temporária: não toca nos
- * dados reais. A raiz de dados (Documentos/HomeLab) é trocada por `HOMELAB_DATA_ROOT_DIR`.
+ * dados reais. A raiz de dados (Documentos/Zettel) é trocada por `HOMELAB_DATA_ROOT_DIR`.
  */
 function makeUserData(withSettings: boolean): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'homelab-e2e-'));

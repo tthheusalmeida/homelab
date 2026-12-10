@@ -10,7 +10,7 @@ export class HealthSystemService implements HealthCheckService {
       checks: [
         {
           service: 'api',
-          description: 'API do HomeLab',
+          description: 'API do Zettel',
           status: HealthStatusOptions.OK,
         },
       ],

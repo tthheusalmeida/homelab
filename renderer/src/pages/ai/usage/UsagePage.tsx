@@ -72,7 +72,7 @@ export function UsagePage() {
       <Card className="animate-enter">
         <CardContent className="space-y-2 text-sm">
           <p>
-            <span className="font-medium">Consumo registrado pelo HomeLab</span>, neste computador:
+            <span className="font-medium">Consumo registrado pelo Zettel</span>, neste computador:
             tokens e custo estimado de cada resposta, guardados em disco (não se perdem ao fechar o
             app).
           </p>

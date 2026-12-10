@@ -1,6 +1,6 @@
 # Do front + back ao app desktop: decisões e próximos passos
 
-O HomeLab (front React + back Nest) virou um **app desktop Electron com IPC**, instalável no Windows e executável no Linux (AppImage). A migração (casca Electron, infra IPC, configurações, IA, chat, biblioteca, livros, jobs, back e front dentro do desktop, empacotamento, validação de commits, release automático e atualização no app) **está concluída**; os arquivos por fase foram apagados porque descreviam trabalho já feito. O histórico fica no Git.
+O Zettel (front React + back Nest) virou um **app desktop Electron com IPC**, instalável no Windows e executável no Linux (AppImage). A migração (casca Electron, infra IPC, configurações, IA, chat, biblioteca, livros, jobs, back e front dentro do desktop, empacotamento, validação de commits, release automático e atualização no app) **está concluída**; os arquivos por fase foram apagados porque descreviam trabalho já feito. O histórico fica no Git.
 
 ## Decisões que continuam valendo
 - **Nest como contêiner de DI** no processo main (`createApplicationContext`): services e testes do back foram reaproveitados e os controllers viraram handlers IPC. Sem HTTP, sem porta, sem `.env`.

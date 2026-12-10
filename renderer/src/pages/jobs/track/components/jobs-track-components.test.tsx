@@ -64,7 +64,7 @@ describe("JobStatusBadge", () => {
 });
 
 describe("JobListItem", () => {
-  it("when rendered, should be a card with a small 4px radius, in the HomeLab theme, not a very rounded one", () => {
+  it("when rendered, should be a card with a small 4px radius, in the Zettel theme, not a very rounded one", () => {
     const { container } = render(<JobListItem job={makeJob()} />);
 
     expect(container.querySelector('[data-slot="card"]')).toHaveClass("rounded-[4px]");

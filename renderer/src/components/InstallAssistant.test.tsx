@@ -24,7 +24,7 @@ describe('InstallAssistant', () => {
     renderWithQuery(<InstallAssistant />);
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText('Vamos preparar o HomeLab')).toBeInTheDocument();
+    expect(screen.getByText('Vamos preparar o Zettel')).toBeInTheDocument();
     expect(screen.getByText(/Marcamos a aceleração por placa de vídeo/)).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByRole('checkbox', { name: 'Modelo small' })).toBeChecked(),
@@ -123,7 +123,7 @@ describe('InstallAssistant', () => {
       ),
     );
 
-    expect(await screen.findByText('Instalando o que o HomeLab precisa')).toBeInTheDocument();
+    expect(await screen.findByText('Instalando o que o Zettel precisa')).toBeInTheDocument();
     expect(screen.getByText('Instalando 0 de 2')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Progresso da instalação' })).toHaveAttribute(
       'aria-valuenow',
@@ -167,7 +167,7 @@ describe('InstallAssistant', () => {
     act(() =>
       emitEvent(IpcEvents.componentsProgress, setupStatus({ running: true, needsSetup: true })),
     );
-    await screen.findByText('Instalando o que o HomeLab precisa');
+    await screen.findByText('Instalando o que o Zettel precisa');
     act(() =>
       emitEvent(IpcEvents.componentsProgress, setupStatus({ running: false, needsSetup: false })),
     );

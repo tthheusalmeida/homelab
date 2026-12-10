@@ -5,7 +5,11 @@ import { Button } from '#ui/button';
 import { HexColorPicker } from '#components/HexColorPicker';
 import { SettingsGroup, SettingsPanel, SettingsRow, SettingsStack } from '#components/SettingsGroup';
 import { useAppearance } from '#hooks/use-appearance';
-import { accentOptions, themeLabels } from '#lib/appearance';
+import { accentOptions } from '#lib/appearance';
+import { useT } from '#hooks/use-language';
+import { languageNames } from '#locales/index';
+import { ChoiceButtons } from '#components/ChoiceButtons';
+import { LANGUAGE_IDS } from '#shared/contracts/language';
 import {
   DEFAULT_APPEARANCE,
   THEME_MODES,
@@ -23,6 +27,7 @@ import { useErrorAlert } from '#hooks/use-error-alert';
  */
 export function AppearanceSection() {
   const { appearance, update } = useAppearance();
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
   useErrorAlert(error);
 
@@ -37,28 +42,28 @@ export function AppearanceSection() {
 
   return (
     <SettingsStack>
+      <SettingsGroup title={t.settings.language.group} hint={t.settings.language.groupHint}>
+        <SettingsPanel className="gap-2.5 p-3">
+          <SettingsRow label={t.settings.language.label} hint={t.settings.language.hint}>
+            <ChoiceButtons
+              label={t.settings.language.label}
+              choices={LANGUAGE_IDS.map((id) => ({ id, label: languageNames[id] }))}
+              value={appearance.language}
+              onChange={(language) => change({ language })}
+            />
+          </SettingsRow>
+        </SettingsPanel>
+      </SettingsGroup>
+
       <SettingsGroup title={Strings.appearance.group} hint={Strings.appearance.groupHint}>
         <SettingsPanel className="gap-2.5 p-3">
           <SettingsRow label={Strings.appearance.theme} hint={Strings.appearance.themeHint}>
-            <div
-              role="radiogroup"
-              aria-label={Strings.appearance.theme}
-              className="inline-flex w-fit gap-1"
-            >
-              {THEME_MODES.map((mode) => (
-                <Button
-                  key={mode}
-                  type="button"
-                  role="radio"
-                  aria-checked={appearance.theme === mode}
-                  variant={appearance.theme === mode ? 'default' : 'outline'}
-                  size="xs"
-                  onClick={() => change({ theme: mode })}
-                >
-                  {themeLabels[mode]}
-                </Button>
-              ))}
-            </div>
+            <ChoiceButtons
+              label={Strings.appearance.theme}
+              choices={THEME_MODES.map((id) => ({ id, label: t.settings.theme[id] }))}
+              value={appearance.theme}
+              onChange={(theme) => change({ theme })}
+            />
           </SettingsRow>
 
           <SettingsRow label={Strings.appearance.accent} hint={Strings.appearance.accentHint}>

@@ -46,9 +46,9 @@ export const NOT_INCLUDED: readonly BackupExclusionId[] = [
 ];
 
 export const ManifestMessages = {
-  notManifest: 'Este arquivo não é um backup do HomeLab (o manifesto está ausente ou ilegível).',
+  notManifest: 'Este arquivo não é um backup do Zettel (o manifesto está ausente ou ilegível).',
   tooNew:
-    'Este backup foi criado por uma versão mais nova do HomeLab. Atualize o app para restaurá-lo.',
+    'Este backup foi criado por uma versão mais nova do Zettel. Atualize o app para restaurá-lo.',
   unknownEntry: (name: string) => `O backup contém um arquivo inesperado: ${name}`,
   missingItem: (id: string) => `O backup diz ter "${id}", mas os arquivos não estão no zip.`,
 } as const;

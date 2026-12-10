@@ -28,7 +28,7 @@ export const UpdateStrings = {
   restart: 'Reiniciar e atualizar',
   openPage: 'Ver a versão no navegador',
   downloading: (percent: number) => `Baixando a atualização… ${percent}%`,
-  installing: 'Instalando… o HomeLab vai fechar e abrir de novo sozinho.',
+  installing: 'Instalando… o Zettel vai fechar e abrir de novo sozinho.',
   keepData: 'Biblioteca, conversas, configurações e componentes instalados são mantidos.',
   disabledInDev:
     'Esta é uma execução de desenvolvimento: as atualizações só são verificadas no app instalado.',
@@ -41,7 +41,7 @@ export const UpdateStrings = {
   showTranslation: 'Ver tradução',
   translatedHint: 'Traduzido pela IA local; pode ter imprecisões.',
   translateFailed: 'Não foi possível traduzir. Tente de novo.',
-  confirmTitle: 'Reiniciar o HomeLab?',
+  confirmTitle: 'Reiniciar o Zettel?',
   confirmDescription:
     'O app vai fechar para instalar a versão nova e abrir de novo. Tarefas em andamento serão interrompidas.',
   confirm: 'Reiniciar agora',

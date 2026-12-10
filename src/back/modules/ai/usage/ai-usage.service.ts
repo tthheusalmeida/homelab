@@ -39,7 +39,7 @@ export const RECENT_REQUESTS_LIMIT = 10;
 
 /**
  * Consumo de IA do app. Fica em memória e, quando o `BackConfig` informa `usageFile`, também em
- * disco: sobrevive a reinícios. É o consumo **registrado pelo HomeLab neste computador** (tokens
+ * disco: sobrevive a reinícios. É o consumo **registrado pelo Zettel neste computador** (tokens
  * devolvidos pelas respostas), não o gasto real da conta no provedor.
  */
 @Injectable()

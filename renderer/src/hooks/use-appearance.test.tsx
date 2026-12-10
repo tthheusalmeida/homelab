@@ -86,7 +86,7 @@ describe("useAppearance", () => {
     const { result } = renderHook(() => useAppearance(), { wrapper });
 
     await waitFor(() => expect(document.documentElement.dataset.accent).toBe("cyan"));
-    expect(result.current.appearance).toEqual({ theme: "system", accent: "cyan", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
+    expect(result.current.appearance).toEqual({ theme: "system", accent: "cyan", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
     expect(document.documentElement).not.toHaveClass("dark");
   });
 
@@ -100,6 +100,7 @@ describe("useAppearance", () => {
     expect(JSON.parse(localStorage.getItem(APPEARANCE_CACHE_KEY)!)).toEqual({
       theme: "dark",
       accent: "violet",
+      language: null,
       reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT
     });
   });
@@ -130,7 +131,7 @@ describe("useAppearance", () => {
 
     expect(document.documentElement.dataset.accent).toBe("rose");
     expect(invoke).toHaveBeenCalledWith(IpcChannels.appearance.update, { accent: "rose" });
-    expect(FakeChannel.posted).toEqual([{ theme: "system", accent: "rose", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }]);
+    expect(FakeChannel.posted).toEqual([{ theme: "system", accent: "rose", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }]);
   });
 
   it("when the save fails, should go back to the previous appearance and reject", async () => {
@@ -145,7 +146,7 @@ describe("useAppearance", () => {
       await expect(result.current.update({ accent: "orange" })).rejects.toThrow(/cor válida/);
     });
 
-    expect(result.current.appearance).toEqual({ theme: "light", accent: "blue", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
+    expect(result.current.appearance).toEqual({ theme: "light", accent: "blue", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
     expect(document.documentElement.dataset.accent).toBe("blue");
   });
 
@@ -158,7 +159,7 @@ describe("useAppearance", () => {
       FakeChannel.instances[0].onmessage?.({ data: { theme: "dark", accent: "emerald" } });
     });
 
-    expect(result.current.appearance).toEqual({ theme: "dark", accent: "emerald", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
+    expect(result.current.appearance).toEqual({ theme: "dark", accent: "emerald", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT });
     expect(document.documentElement).toHaveClass("dark");
   });
 
@@ -282,10 +283,11 @@ describe("useAppearance", () => {
         ok({
           theme: "dark",
           accent: "rose",
+          language: null,
           reading: { ...DEFAULT_READING, background: "amber" },
         }),
       [IpcChannels.appearance.update]: () =>
-        ok({ theme: "dark", accent: "rose", reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }),
+        ok({ theme: "dark", accent: "rose", language: null, reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT }),
     });
     const { result } = renderHook(() => useAppearance(), { wrapper });
     await waitFor(() => expect(result.current.appearance.reading.background).toBe("amber"));
@@ -300,6 +302,7 @@ describe("useAppearance", () => {
     expect(result.current.appearance).toEqual({
       theme: "dark",
       accent: "rose",
+      language: null,
       reading: DEFAULT_READING, transcript: DEFAULT_TRANSCRIPT
     });
   });

@@ -36,10 +36,28 @@ describe('SettingsService', () => {
     expect(create().updatePaths({}).restartRequired).toBe(false);
   });
 
+  it('when the language was never chosen, should save the default from the locales', () => {
+    const service = create();
+
+    expect(service.getAppearance().language).toBeNull();
+    expect(service.ensureLanguage(['en-US', 'pt-BR'])).toBe('en');
+    expect(service.getAppearance().language).toBe('en');
+  });
+
+  it('when the language was already chosen, should keep it', () => {
+    const service = create();
+
+    service.updateAppearance({ language: 'pt' });
+
+    expect(service.ensureLanguage(['en-US'])).toBe('pt');
+    expect(service.getAppearance().language).toBe('pt');
+  });
+
   it('when getting the appearance, should answer the defaults', () => {
     expect(create().getAppearance()).toEqual({
       theme: 'system',
       accent: 'cyan',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });
@@ -72,12 +90,14 @@ describe('SettingsService', () => {
     expect(service.updateAppearance({ theme: 'dark' })).toEqual({
       theme: 'dark',
       accent: 'cyan',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });
     expect(service.updateAppearance({ accent: 'rose' })).toEqual({
       theme: 'dark',
       accent: 'rose',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });

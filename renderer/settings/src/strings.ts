@@ -2,8 +2,6 @@ import { RestartStrings } from '#lib/restart';
 
 /** Textos repetidos da janela de Configurações (interface em português). */
 export const Strings = {
-  title: 'Configurações',
-  subtitle: 'Biblioteca, aparência e serviços usados pelo HomeLab',
   loading: 'Carregando',
   loadError: 'Não foi possível carregar as configurações',
   save: 'Salvar',
@@ -74,7 +72,7 @@ export const Strings = {
     emptyHint: 'A pasta nova fica vazia; a biblioteca atual continua onde está.',
     deleteOrigin: 'Apagar a pasta antiga depois de mover',
     useExisting: (count: number) =>
-      `Esta pasta já tem ${count} arquivo(s). O HomeLab passa a usá-la como está; a biblioteca atual continua onde está.`,
+      `Esta pasta já tem ${count} arquivo(s). O Zettel passa a usá-la como está; a biblioteca atual continua onde está.`,
     confirmMove: 'Mover e usar',
     confirmUse: 'Usar esta pasta',
     progressPreparing: 'Preparando a cópia',
@@ -239,7 +237,7 @@ export const SECTIONS: ReadonlyArray<SectionInfo> = [
     id: 'access',
     label: 'Acessos',
     description:
-      'Logins que o HomeLab guarda, cifrados, para baixar vídeos de sites que exigem conta. Você entra uma vez; aqui dá para esquecê-los.',
+      'Logins que o Zettel guarda, cifrados, para baixar vídeos de sites que exigem conta. Você entra uma vez; aqui dá para esquecê-los.',
   },
   {
     id: 'backup',
@@ -250,7 +248,7 @@ export const SECTIONS: ReadonlyArray<SectionInfo> = [
     id: 'updates',
     label: 'Sobre',
     description:
-      'Versão instalada, novidades e atualização do HomeLab (baixa só o que mudou, sem perder nada), e como apoiar o projeto.',
+      'Versão instalada, novidades e atualização do Zettel (baixa só o que mudou, sem perder nada), e como apoiar o projeto.',
   },
 ];
 

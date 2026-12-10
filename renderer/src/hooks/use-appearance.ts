@@ -165,7 +165,11 @@ export function useAppearanceState(): AppearanceApi {
     [update],
   );
 
-  const reset = useCallback(() => update(DEFAULT_APPEARANCE), [update]);
+  // Restaurar o padrão visual não desfaz o idioma escolhido.
+  const reset = useCallback(
+    () => update({ ...DEFAULT_APPEARANCE, language: current.current.language }),
+    [update],
+  );
 
   const resetReading = useCallback(
     () => update({ reading: DEFAULT_READING }),

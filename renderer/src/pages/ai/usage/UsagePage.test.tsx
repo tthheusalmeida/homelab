@@ -23,10 +23,10 @@ vi.mock("./hooks/useAiUsage", () => ({
 }));
 
 describe("UsagePage", () => {
-  it("when loaded, should say the numbers are the usage recorded by HomeLab, not the invoice", () => {
+  it("when loaded, should say the numbers are the usage recorded by Zettel, not the invoice", () => {
     render(<UsagePage />);
 
-    expect(screen.getByText(/Consumo registrado pelo HomeLab/)).toBeInTheDocument();
+    expect(screen.getByText(/Consumo registrado pelo Zettel/)).toBeInTheDocument();
     expect(screen.getByText(/Isto não é a fatura/)).toBeInTheDocument();
   });
 

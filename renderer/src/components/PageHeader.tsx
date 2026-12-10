@@ -48,7 +48,7 @@ export function PageHeader({
 
   const prompt = (
     <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground select-none">
-      <span>root@homelab:~$</span>
+      <span>root@zettel:~$</span>
       <span>{command}</span>
       <span aria-hidden="true" className="inline-block h-3.5 w-1.5 animate-pulse bg-brand" />
     </div>

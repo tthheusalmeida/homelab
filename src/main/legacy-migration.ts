@@ -45,7 +45,7 @@ export const MigrationMessages = {
   inboxNotEmpty: (dir: string) =>
     `A pasta ${dir} já tem arquivos; a entrada antiga não foi copiada.`,
   failed: (reason: string) =>
-    `${reason} Seus dados antigos continuam intactos e o HomeLab tentará de novo na próxima abertura.`,
+    `${reason} Seus dados antigos continuam intactos e o Zettel tentará de novo na próxima abertura.`,
 } as const;
 
 export interface LegacyMigrationOptions {

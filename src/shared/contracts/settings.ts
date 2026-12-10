@@ -3,7 +3,7 @@ import type { Appearance, AppearancePatch } from './appearance';
 
 /**
  * Única pasta que o usuário escolhe: onde ficam as páginas e os livros. Inbox, temporários e dados
- * do app são fixos, dentro da raiz `Documentos/HomeLab` (ver `docs/persistencia.md`).
+ * do app são fixos, dentro da raiz `Documentos/Zettel` (ver `docs/persistencia.md`).
  */
 export interface SettingsPaths {
   libraryDir: string;

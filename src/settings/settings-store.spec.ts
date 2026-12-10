@@ -154,6 +154,7 @@ describe('SettingsStore', () => {
     expect(create().get().appearance).toEqual({
       theme: 'system',
       accent: 'cyan',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });
@@ -167,9 +168,25 @@ describe('SettingsStore', () => {
     expect(create().get().appearance).toEqual({
       theme: 'system',
       accent: 'violet',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });
+  });
+
+  it('when the language is chosen, should save it and survive a reload', () => {
+    create().update({ appearance: { language: 'en' } });
+
+    expect(create().get().appearance.language).toBe('en');
+  });
+
+  it('when another appearance field changes, should keep the chosen language', () => {
+    const store = create();
+
+    store.update({ appearance: { language: 'en' } });
+    store.update({ appearance: { theme: 'dark' } });
+
+    expect(create().get().appearance.language).toBe('en');
   });
 
   it('when only part of the reading preferences changes, should keep the rest and survive a reload', () => {
@@ -191,6 +208,7 @@ describe('SettingsStore', () => {
     expect(create().get().appearance).toEqual({
       theme: 'dark',
       accent: 'rose',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });
@@ -202,6 +220,7 @@ describe('SettingsStore', () => {
     expect(create().get().appearance).toEqual({
       theme: 'system',
       accent: 'cyan',
+      language: null,
       reading: DEFAULT_READING,
       transcript: DEFAULT_TRANSCRIPT,
     });

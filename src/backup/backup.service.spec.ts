@@ -258,8 +258,8 @@ describe('BackupService', () => {
       await e.service.create({ items: ['library'] });
 
       expect(e.picker.pickSavePath).toHaveBeenCalledWith({
-        defaultPath: 'homelab-backup-2026-11-15.zip',
-        filters: [{ name: 'Backup do HomeLab', extensions: ['zip'] }],
+        defaultPath: 'zettel-backup-2026-11-15.zip',
+        filters: [{ name: 'Backup do Zettel', extensions: ['zip'] }],
       });
     });
 
@@ -553,7 +553,7 @@ describe('BackupService', () => {
       await expect(e.service.inspect()).rejects.toMatchObject({ code: 'VALIDATION' });
     });
 
-    it('when the zip has no manifest, should reject saying it is not a HomeLab backup', async () => {
+    it('when the zip has no manifest, should reject saying it is not a Zettel backup', async () => {
       const e = env();
       const zip = path.join(e.dir, 'sem-manifesto.zip');
 
@@ -883,6 +883,7 @@ describe('BackupService', () => {
       expect(b.settings.get().appearance).toEqual({
         theme: 'system',
         accent: 'cyan',
+        language: null,
         reading: DEFAULT_READING,
         transcript: DEFAULT_TRANSCRIPT,
       });
@@ -902,12 +903,25 @@ describe('BackupService', () => {
       expect(b.settings.get().appearance).toEqual({
         theme: 'dark',
         accent: 'rose',
+        language: null,
         reading: DEFAULT_READING,
         transcript: DEFAULT_TRANSCRIPT,
       });
       expect(b.settings.get().local.ollama.url).toBe('http://outro:1234');
       expect(b.settings.get().paths.libraryDir).toBe(b.library);
       expect(result.restartRequired).toBe(true);
+    });
+
+    it('when replacing settings, should bring back the language chosen in the backup', async () => {
+      const a = env('a');
+      const b = env('b');
+
+      a.settings.update({ appearance: { language: 'en' } });
+      const { token } = await backupFrom(a, b);
+
+      await b.service.restore({ token, items: ['settings'], mode: 'replace' });
+
+      expect(b.settings.get().appearance.language).toBe('en');
     });
 
     it('when replacing settings and Ollama stays the same, should not ask for a restart', async () => {

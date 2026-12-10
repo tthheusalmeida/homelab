@@ -5,7 +5,7 @@ import * as path from 'node:path';
 import { _electron as electron, expect, test } from '@playwright/test';
 
 // Roda o app EMPACOTADO (`npm run dist:dir` gera release/win-unpacked). Sem ele, o teste é pulado.
-const exe = path.resolve(__dirname, '..', 'release', 'win-unpacked', 'HomeLab.exe');
+const exe = path.resolve(__dirname, '..', 'release', 'win-unpacked', 'Zettel.exe');
 
 test('when running the packaged app, should open the home and find the bundled whisper', async () => {
   test.skip(!fs.existsSync(exe), 'rode `npm run dist:dir` antes');

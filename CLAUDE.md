@@ -1,6 +1,6 @@
 # CLAUDE.md — Desktop (homelab-desktop)
 
-App desktop (Windows e Linux; sem macOS) do HomeLab: **Electron + React + IPC**. É a raiz do projeto Electron: o front fala com o back por **IPC** (não há HTTP). A migração do front + back para o desktop está **concluída**; o projeto evolui com funcionalidades novas, sempre pelo fluxo de `docs/versionamento.md`.
+App desktop (Windows e Linux; sem macOS) do Zettel: **Electron + React + IPC**. É a raiz do projeto Electron: o front fala com o back por **IPC** (não há HTTP). A migração do front + back para o desktop está **concluída**; o projeto evolui com funcionalidades novas, sempre pelo fluxo de `docs/versionamento.md`.
 
 - **Back:** os services do Nest 11 vivem em `src/back` (copiados do antigo `back/`). Nest é só contêiner de injeção de dependência (`createApplicationContext`): sem HTTP, sem controllers, sem `.env`, sem porta. Os handlers IPC substituíram os controllers.
 - **Front:** o renderer é o próprio front em `renderer/src` (mesma estrutura de pastas: `pages/<rota>`, `components`, `ui`, `lib`, `hooks`, `app`), com IPC nos `api.ts`, sem overrides e sem `fetch`.
@@ -36,10 +36,12 @@ Estado: app instalável e em uso (versão `0.1.x`). Todas as fases da migração
 | `docs/formulas.md` | Fórmulas em LaTeX (`$...$`, `$$...$$`) no resumo, mapa mental e infográfico: regras de notação nos prompts, KaTeX no renderer, `MathText`, cuidados com `_`/`*` e barras no JSON |
 | `docs/prompts.md` | Prompts personalizáveis: instruções editáveis (versões nomeadas) separadas do contrato fixo (limites, formato, segurança), onde ficam, canais e limites do texto |
 | `docs/leitura-de-pdf.md` | Criar página a partir de um PDF: leitura só do texto, limites, avisos, divisão em partes, IA por parte, progresso em disco e retomada |
+| `docs/migracoes.md` | Mudanças que quebram a compatibilidade com dados antigos: como o app as aplica uma vez na abertura, como acrescentar uma nova e a lista das registradas (HomeLab -> Zettel) |
 | `docs/persistencia.md` | Jobs e chats em disco, pasta-raiz única para backup, exclusão de jobs, seção de Chats |
 | `docs/chat-com-paginas.md` | RAG no chat: a pergunta busca nas páginas publicadas, o modelo responde com base nos trechos e a resposta traz as referências (link que abre a página na seção); busca por palavras, correção de digitação, âncoras |
 | `docs/ia-padrao.md` | IA padrão (Configurações), troca temporária por sessão, o chip "IA em uso" e as camadas que decidem qual IA vale |
 | `docs/adicionar-provider.md` | Como adicionar um provider de IA na nuvem (cinco passos, o que o compilador e os testes cobram, peças comuns para reaproveitar) |
+| `docs/idiomas.md` | Idiomas da interface (pt e en): onde fica a escolha, padrão no primeiro uso, dicionários e `useT`, como traduzir uma tela, textos da IA e o que falta |
 | `docs/regras-de-negocio.md` | Onde ficam as regras que **não mudam** (`docs/regras/back`, `docs/regras/front`) |
 
 Regras de negócio (biblioteca, jobs, IA, vídeo) estão documentadas em `docs/regras/back/` e `docs/regras/front/` (ver `docs/regras-de-negocio.md`). Leia a regra antes de mexer em `src/back`.

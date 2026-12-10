@@ -234,6 +234,7 @@ export function withContext(question: string, passages: ChatContextPassage[]): s
     'Só cite um trecho se você de fato usou o que ele diz; conversa e perguntas de assunto geral não levam citação.',
     'Se os trechos cobrem só uma parte, use o que eles trazem (citando) e complete com o que você sabe.',
     'Se nenhum trecho tratar do assunto, ignore-os e responda normalmente com o seu melhor conhecimento, sem citar número e sem comentar que não achou nas páginas.',
+    'Responda no mesmo idioma da pergunta, mesmo que os trechos estejam em outro idioma (os nomes, termos e comandos dos trechos ficam como estão).',
     'Fale com o usuário em segunda pessoa, de forma simples e direta, sem dizer "trechos fornecidos" nem "documentos".',
     '',
     'Trechos:',

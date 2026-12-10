@@ -9,6 +9,8 @@ import { cn } from "#lib/utils";
 
 import { useDocuments } from "../pages/library/hooks/useLibrary";
 
+import { useT } from "#hooks/use-language";
+import type { Dictionary } from "#locales/index";
 import { navigation } from "./AppSidebar";
 
 /** Mínimo de letras para buscar nas páginas da biblioteca. */
@@ -35,16 +37,18 @@ interface PaletteItem {
   group: "screens" | "pages";
 }
 
-const screenItems: PaletteItem[] = navigation.flatMap((group) =>
+function screenItemsOf(t: Dictionary): PaletteItem[] {
+  return navigation.flatMap((group) =>
   group.items.map((item) => ({
     id: item.url,
-    title: group.label ? `${group.label} · ${item.title}` : item.title,
+    title: group.label ? `${t.nav[group.label]} · ${t.nav[item.title]}` : t.nav[item.title],
     hint: goShortcutLabel(item.url),
     url: item.url,
     icon: item.icon,
     group: "screens" as const,
   })),
-);
+  );
+}
 
 const normalize = (text: string) =>
   text
@@ -63,6 +67,7 @@ export function CommandPalette({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useT();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -77,6 +82,7 @@ export function CommandPalette({
 
   const items = useMemo<PaletteItem[]>(() => {
     const text = normalize(query.trim());
+    const screenItems = screenItemsOf(t);
     const screens = text
       ? screenItems.filter((item) => normalize(item.title).includes(text))
       : screenItems;

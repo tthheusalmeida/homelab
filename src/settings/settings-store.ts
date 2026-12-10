@@ -78,6 +78,11 @@ export class SettingsStore {
       appearance: {
         theme: patch.appearance?.theme ?? base.appearance.theme,
         accent: patch.appearance?.accent ?? base.appearance.accent,
+        // `null` só aparece no estado inicial; ausente mantém o que havia.
+        language:
+          patch.appearance?.language !== undefined
+            ? patch.appearance.language
+            : base.appearance.language,
         reading: { ...base.appearance.reading, ...patch.appearance?.reading },
         transcript: { ...base.appearance.transcript, ...patch.appearance?.transcript },
       },

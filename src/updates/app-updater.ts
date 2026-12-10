@@ -8,10 +8,10 @@ export const UpdateMessages = {
   checkFailed: 'Não foi possível verificar as atualizações. Confira a conexão e tente de novo.',
   installFailed: 'Não foi possível baixar a atualização. Tente de novo.',
   noInstaller: 'Esta versão ainda não tem instalador para o seu sistema.',
-  notifyTitle: 'Atualização do HomeLab disponível',
+  notifyTitle: 'Atualização do Zettel disponível',
   notifyBody: (version: string) =>
     `A versão ${version} já pode ser instalada. Abra as Configurações.`,
-  readyTitle: 'Atualização do HomeLab pronta',
+  readyTitle: 'Atualização do Zettel pronta',
   readyBody: (version: string) =>
     `A versão ${version} já foi baixada e será instalada ao reiniciar o app.`,
 } as const;

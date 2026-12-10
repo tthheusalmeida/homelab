@@ -90,15 +90,15 @@ jobs:
         shell: bash
         run: |
           ls -la release
-          test -f "release/HomeLab-Setup-${{ needs.plan.outputs.version }}.exe"
+          test -f "release/Zettel-Setup-${{ needs.plan.outputs.version }}.exe"
           test -f release/latest.yml
       - uses: actions/upload-artifact@v4
         with:
           name: windows
           if-no-files-found: error
           path: |
-            release/HomeLab-Setup-*.exe
-            release/HomeLab-Setup-*.exe.blockmap
+            release/Zettel-Setup-*.exe
+            release/Zettel-Setup-*.exe.blockmap
             release/latest.yml
 
   build-linux:
@@ -125,14 +125,14 @@ jobs:
       - name: Conferir o que foi gerado
         run: |
           ls -la release
-          test -f "release/HomeLab-${{ needs.plan.outputs.version }}.AppImage"
+          test -f "release/Zettel-${{ needs.plan.outputs.version }}.AppImage"
           test -f release/latest-linux.yml
       - uses: actions/upload-artifact@v4
         with:
           name: linux
           if-no-files-found: error
           path: |
-            release/HomeLab-*.AppImage
+            release/Zettel-*.AppImage
             release/latest-linux.yml
 
   publish:
@@ -155,7 +155,7 @@ jobs:
           gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "HomeLab $TAG" \
+            --title "Zettel $TAG" \
             --notes-file assets/release-notes/release-notes.md \
             --latest \
             assets/windows/* assets/linux/*

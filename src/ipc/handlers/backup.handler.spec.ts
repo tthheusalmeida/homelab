@@ -86,7 +86,7 @@ describe('BackupHandler', () => {
   });
 
   it.each([
-    [IpcErrorCode.VALIDATION, 'Este arquivo não é um backup do HomeLab válido.'],
+    [IpcErrorCode.VALIDATION, 'Este arquivo não é um backup do Zettel válido.'],
     [IpcErrorCode.PERSIST_FAILED, 'Não foi possível criar o backup: disco cheio'],
   ])('when the service fails with %s, should keep the code and message', async (code, message) => {
     const { ipc } = setup({ create: jest.fn().mockRejectedValue(new IpcError(code, message)) });

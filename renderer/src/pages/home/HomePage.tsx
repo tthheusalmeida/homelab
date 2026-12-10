@@ -19,7 +19,7 @@ export function HomePage() {
       <div className="relative mx-auto space-y-8">
         {/* Painel de terminal: a cara de console do homelab */}
         <section
-          aria-label="Painel do HomeLab"
+          aria-label="Painel do Zettel"
           className="overflow-hidden rounded-lg border border-border bg-card/60 select-none"
         >
           <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-2">
@@ -27,18 +27,18 @@ export function HomePage() {
             <HexDot className="bg-amber-500/80" />
             <HexDot className="bg-emerald-500/80" />
 
-            <span className="ml-2 font-mono text-xs text-muted-foreground">homelab — status</span>
+            <span className="ml-2 font-mono text-xs text-muted-foreground">zettel — status</span>
           </div>
 
           <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                <span className="text-brand">root@homelab:~$</span>
+                <span className="text-brand">root@zettel:~$</span>
                 <span>./home --status</span>
                 <span className="inline-block h-3.5 w-1.5 animate-pulse bg-brand" />
               </div>
 
-              <h1 className="text-4xl font-semibold tracking-tight">HomeLab</h1>
+              <h1 className="text-4xl font-semibold tracking-tight">Zettel</h1>
 
               <p className="text-sm text-muted-foreground">
                 Central de controle do seu ambiente.

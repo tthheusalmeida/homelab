@@ -72,9 +72,9 @@ describe('SettingsApp', () => {
 
     renderApp();
 
-    expect(screen.getByText('root@homelab:~$')).toBeInTheDocument();
+    expect(screen.getByText('root@zettel:~$')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Configurações' })).toBeVisible();
-    expect(screen.getByText('Biblioteca, aparência e serviços usados pelo HomeLab')).toBeVisible();
+    expect(screen.getByText('Biblioteca, aparência e serviços usados pelo Zettel')).toBeVisible();
     expect(screen.getByText('settings --appearance')).toBeInTheDocument();
 
     await openLibrary(user);

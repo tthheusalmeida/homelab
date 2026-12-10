@@ -1,6 +1,6 @@
 import { DialogFilePicker, type FileDialogs } from './file-picker';
 
-const zip = [{ name: 'Backup do HomeLab', extensions: ['zip'] }];
+const zip = [{ name: 'Backup do Zettel', extensions: ['zip'] }];
 
 const dialogs = (): jest.Mocked<FileDialogs> => ({ showSave: jest.fn(), showOpen: jest.fn() });
 

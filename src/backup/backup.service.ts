@@ -65,7 +65,7 @@ export const BackupMessages = {
   restoreFailed: (reason: string) => `Não foi possível restaurar o backup: ${reason}`,
 } as const;
 
-export const BACKUP_FILE_FILTERS = [{ name: 'Backup do HomeLab', extensions: ['zip'] }];
+export const BACKUP_FILE_FILTERS = [{ name: 'Backup do Zettel', extensions: ['zip'] }];
 
 /** Uma coleção do app (jobs, chats, consumo) que sabe se exportar e receber registros de um backup. */
 export interface BackupCollection {
@@ -184,7 +184,7 @@ export class BackupService {
     }
 
     const destination = await this.deps.filePicker.pickSavePath({
-      defaultPath: `homelab-backup-${dayStamp(this.now())}.zip`,
+      defaultPath: `zettel-backup-${dayStamp(this.now())}.zip`,
       filters: BACKUP_FILE_FILTERS,
     });
 

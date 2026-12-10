@@ -63,13 +63,13 @@ export const ComponentStrings = {
   activated: (label: string) => `${label} agora está em uso.`,
   installFailed: 'Não foi possível instalar.',
   assistant: {
-    title: 'Vamos preparar o HomeLab',
+    title: 'Vamos preparar o Zettel',
     description:
       'Para transcrever as aulas no seu computador, o app precisa de alguns componentes. Veja o que vai ser instalado e escolha os modelos.',
-    runningTitle: 'Instalando o que o HomeLab precisa',
+    runningTitle: 'Instalando o que o Zettel precisa',
     runningDescription: 'Pode deixar o app aberto. Você acompanha cada item abaixo.',
     doneTitle: 'Tudo pronto',
-    doneDescription: 'O HomeLab já pode transcrever as suas aulas.',
+    doneDescription: 'O Zettel já pode transcrever as suas aulas.',
     later: 'Agora não',
     done: 'Concluir',
     start: 'Instalar',

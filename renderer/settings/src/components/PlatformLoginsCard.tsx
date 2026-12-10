@@ -6,7 +6,7 @@ import { Button } from '#ui/button';
 
 export const PlatformLoginsStrings = {
   title: 'Logins dos sites de vídeo',
-  hint: 'Quando um vídeo pede login, você entra uma vez e o HomeLab guarda o acesso cifrado neste computador. Aqui você pode esquecer esses logins.',
+  hint: 'Quando um vídeo pede login, você entra uma vez e o Zettel guarda o acesso cifrado neste computador. Aqui você pode esquecer esses logins.',
   forget: 'Esquecer logins',
   forgotten: (count: number) =>
     count === 1 ? '1 login esquecido.' : `${count} logins esquecidos.`,

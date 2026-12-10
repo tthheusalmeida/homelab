@@ -75,6 +75,18 @@ describe('validateSettings', () => {
     expectValidation((s) => (s.appearance.theme = 'sepia' as never), /tema válido/);
   });
 
+  it('when the language is unknown, should reject', () => {
+    expectValidation((s) => (s.appearance.language = 'fr' as never), /idiomas disponíveis/);
+  });
+
+  it.each(['pt', 'en', null] as const)('when the language is %s, should accept', (language) => {
+    const settings = testDefaults();
+
+    settings.appearance.language = language;
+
+    expect(() => validateSettings(settings)).not.toThrow();
+  });
+
   it('when the accent is unknown, should reject', () => {
     expectValidation((s) => (s.appearance.accent = 'brown' as never), /cores de destaque/);
   });

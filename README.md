@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="build/icon.png" alt="Logo do HomeLab" width="112" />
+  <img src="build/icon.png" alt="Logo do Zettel" width="112" />
 </p>
 
-<h1 align="center">HomeLab</h1>
+<h1 align="center">Zettel</h1>
 
 <p align="center"><strong>Transforme vídeos, aulas e PDFs em conhecimento organizado, no seu computador.</strong></p>
 
@@ -24,10 +24,10 @@
 <br />
 
 <p align="center">
-  <img src="docs/img/biblioteca.png" alt="Biblioteca de páginas do HomeLab" width="860" />
+  <img src="docs/img/biblioteca.png" alt="Biblioteca de páginas do Zettel" width="860" />
 </p>
 
-O **HomeLab** é um app desktop (Windows e Linux) para quem aprende e pesquisa com vídeos, aulas e documentos. Você cola um link ou escolhe um PDF; o app **baixa, transcreve no seu computador, resume com IA** e guarda tudo numa biblioteca de páginas em Markdown, que você pesquisa, lê, organiza em livros e conversa com a IA. Cada resumo ainda vira **mapa mental** e **infográfico**.
+O **Zettel** é um app desktop (Windows e Linux) para quem aprende e pesquisa com vídeos, aulas e documentos. Você cola um link ou escolhe um PDF; o app **baixa, transcreve no seu computador, resume com IA** e guarda tudo numa biblioteca de páginas em Markdown, que você pesquisa, lê, organiza em livros e conversa com a IA. Cada resumo ainda vira **mapa mental** e **infográfico**.
 
 ## Como funciona
 
@@ -88,6 +88,7 @@ O **HomeLab** é um app desktop (Windows e Linux) para quem aprende e pesquisa c
 - ⌨️ **Paleta de comandos:** `Ctrl K` abre a busca em qualquer tela; `G` e uma letra navegam entre as telas.
 - 🔎 **Buscar no texto:** `Ctrl F` procura em livros, transcrições e resumos, achando primeiro a frase inteira ("casa da vida") e destacando cada ocorrência.
 - 🎨 **Identidade Colmeia:** tema claro, escuro ou do sistema, cor de destaque à escolha e animações suaves (respeita "reduzir movimento").
+- 🌐 **Português e inglês:** o app abre no idioma do seu sistema e você troca em Configurações > Aparência; a escolha vai no backup. O chat responde no idioma da pergunta.
 - 🪶 **Leve em PCs fracos:** telas carregadas sob demanda e consultas mais calmas.
 
 <table>
@@ -115,19 +116,19 @@ O **HomeLab** é um app desktop (Windows e Linux) para quem aprende e pesquisa c
 - Só o **texto** vai para a IA que você configurou (Gemini, Anthropic, Groq ou Ollama local).
 - As chaves do Gemini, da Anthropic e da Groq ficam **cifradas** pelo sistema e não entra no backup.
 - Páginas, livros, conversas e histórico ficam numa **pasta única** de fácil backup, em formatos abertos (Markdown e JSON).
-- Não existe servidor do HomeLab nem conta: o app não abre portas.
+- Não existe servidor do Zettel nem conta: o app não abre portas.
 
 ## Instalação
 
 Baixe a última versão em [Releases](https://github.com/tthheusalmeida/homelab/releases/latest).
 
-**Windows:** execute `HomeLab-Setup-<versão>.exe`. O instalador não pede administrador. Como não é assinado, o SmartScreen pode avisar: clique em *Mais informações > Executar assim mesmo*.
+**Windows:** execute `Zettel-Setup-<versão>.exe`. O instalador não pede administrador. Como não é assinado, o SmartScreen pode avisar: clique em *Mais informações > Executar assim mesmo*.
 
-**Linux:** baixe `HomeLab-<versão>.AppImage`, marque como executável e rode:
+**Linux:** baixe `Zettel-<versão>.AppImage`, marque como executável e rode:
 
 ```bash
-chmod +x HomeLab-*.AppImage
-./HomeLab-*.AppImage
+chmod +x Zettel-*.AppImage
+./Zettel-*.AppImage
 ```
 
 > [!NOTE]

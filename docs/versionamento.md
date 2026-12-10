@@ -13,7 +13,7 @@ Desde a versão `0.1.x` o projeto segue **SemVer** para versões e **Conventiona
 
 - Enquanto a versão for `0.x`, uma quebra de compatibilidade sobe o MINOR (`0.2.0` → `0.3.0`); o `1.0.0` é decisão do usuário.
 - "Quebra" aqui é o que o usuário final sente: formato de dados em disco que exige migração, canal IPC removido, configuração que muda de lugar.
-- A versão do app é a do `package.json` no momento do build (a CI injeta a do release) e dá o nome ao instalador (`HomeLab-Setup-<versão>.exe`). Tag e Release no GitHub: `v<versão>`.
+- A versão do app é a do `package.json` no momento do build (a CI injeta a do release) e dá o nome ao instalador (`Zettel-Setup-<versão>.exe`). Tag e Release no GitHub: `v<versão>`.
 - Os pacotes de componentes (`components-vN`, ver `componentes.md`) têm versão própria e **não** acompanham a do app.
 
 ## Mensagem de commit (Conventional Commits)

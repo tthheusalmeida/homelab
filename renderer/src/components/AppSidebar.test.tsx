@@ -14,6 +14,7 @@ import { availableUpdate } from '#test/updates-fixtures';
 
 import { COLLAPSED_GROUPS_KEY } from '#hooks/use-collapsed-groups';
 
+import { AppearanceProvider } from '#components/AppearanceProvider';
 import { AppSidebar, findActiveUrl } from './AppSidebar';
 
 function Where() {
@@ -31,6 +32,31 @@ const renderSidebar = (path = '/') =>
       </MemoryRouter>
     </QueryClientProvider>,
   );
+
+describe('AppSidebar in English', () => {
+  it('when the saved language is English, should show the sections and items in English', async () => {
+    mockApi({
+      [IpcChannels.appearance.get]: () => ok({ theme: 'system', accent: 'cyan', language: 'en' }),
+    });
+
+    render(
+      <QueryClientProvider client={createTestQueryClient()}>
+        <AppearanceProvider>
+          <MemoryRouter>
+            <SidebarProvider>
+              <AppSidebar />
+            </SidebarProvider>
+          </MemoryRouter>
+        </AppearanceProvider>
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByRole('button', { name: 'Settings' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Library' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New task' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Configurações' })).not.toBeInTheDocument();
+  });
+});
 
 describe('AppSidebar', () => {
   it('when a restart is pending, should show the restart notice with its button above Configurações', async () => {
@@ -62,7 +88,7 @@ describe('AppSidebar', () => {
 
     renderSidebar();
 
-    for (const label of ['HomeLab', 'IA', 'Biblioteca', 'Tarefas']) {
+    for (const label of ['Zettel', 'IA', 'Biblioteca', 'Tarefas']) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
     for (const item of [
@@ -80,12 +106,12 @@ describe('AppSidebar', () => {
     }
   });
 
-  it('when rendered, should list the sections in the order HomeLab, Biblioteca, Tarefas and IA (IA last)', () => {
+  it('when rendered, should list the sections in the order Zettel, Biblioteca, Tarefas and IA (IA last)', () => {
     mockApi({});
 
     renderSidebar();
 
-    const order = ['HomeLab', 'Biblioteca', 'Tarefas', 'IA'].map((label) =>
+    const order = ['Zettel', 'Biblioteca', 'Tarefas', 'IA'].map((label) =>
       screen.getByText(label),
     );
 
@@ -388,11 +414,11 @@ describe('AppSidebar: seções recolhíveis', () => {
     renderSidebar();
     await user.click(trigger('Tarefas'));
 
-    expect(JSON.parse(window.localStorage.getItem(COLLAPSED_GROUPS_KEY) ?? '[]')).toEqual(['Tarefas']);
+    expect(JSON.parse(window.localStorage.getItem(COLLAPSED_GROUPS_KEY) ?? '[]')).toEqual(['tasks']);
   });
 
   it('when the app opens with collapsed sections saved, should restore them and keep the others open', async () => {
-    window.localStorage.setItem(COLLAPSED_GROUPS_KEY, JSON.stringify(['Biblioteca']));
+    window.localStorage.setItem(COLLAPSED_GROUPS_KEY, JSON.stringify(['library']));
     mockApi({});
 
     renderSidebar();
@@ -404,7 +430,7 @@ describe('AppSidebar: seções recolhíveis', () => {
   });
 
   it('when the current page is in a collapsed section, should flag that section with a marker', () => {
-    window.localStorage.setItem(COLLAPSED_GROUPS_KEY, JSON.stringify(['IA']));
+    window.localStorage.setItem(COLLAPSED_GROUPS_KEY, JSON.stringify(['ai']));
     mockApi({});
 
     renderSidebar('/ai/chat');

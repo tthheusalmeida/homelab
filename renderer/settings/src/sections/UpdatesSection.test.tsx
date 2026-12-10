@@ -119,7 +119,7 @@ describe('UpdatesSection', () => {
     renderWithProviders(<UpdatesSection />);
     await user.click(await screen.findByRole('button', { name: 'Reiniciar e atualizar' }));
 
-    expect(await screen.findByText('Reiniciar o HomeLab?')).toBeVisible();
+    expect(await screen.findByText('Reiniciar o Zettel?')).toBeVisible();
     expect(payloadsOf(invoke, IpcChannels.updates.install)).toHaveLength(0);
   });
 
@@ -144,7 +144,7 @@ describe('UpdatesSection', () => {
     await user.click(await screen.findByRole('button', { name: 'Reiniciar e atualizar' }));
     await user.keyboard('{Escape}');
 
-    await waitFor(() => expect(screen.queryByText('Reiniciar o HomeLab?')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Reiniciar o Zettel?')).not.toBeInTheDocument());
     expect(payloadsOf(invoke, IpcChannels.updates.install)).toHaveLength(0);
   });
 
@@ -208,7 +208,7 @@ describe('UpdatesSection', () => {
     await user.click(screen.getByRole('button', { name: 'Baixar atualização' }));
 
     await waitFor(() => expect(payloadsOf(invoke, IpcChannels.updates.install)).toHaveLength(1));
-    expect(screen.queryByText('Reiniciar o HomeLab?')).not.toBeInTheDocument();
+    expect(screen.queryByText('Reiniciar o Zettel?')).not.toBeInTheDocument();
   });
 
   it('when the app cannot update by itself, should offer the release page without a confirmation', async () => {
@@ -221,7 +221,7 @@ describe('UpdatesSection', () => {
     await user.click(await screen.findByRole('button', { name: 'Ver a versão no navegador' }));
 
     await waitFor(() => expect(payloadsOf(invoke, IpcChannels.updates.install)).toHaveLength(1));
-    expect(screen.queryByText('Reiniciar o HomeLab?')).not.toBeInTheDocument();
+    expect(screen.queryByText('Reiniciar o Zettel?')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Baixar atualização' })).not.toBeInTheDocument();
     expect(screen.getByText(/instalada por você/)).toBeVisible();
   });
