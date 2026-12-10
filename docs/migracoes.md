@@ -18,7 +18,7 @@ Quando uma versão muda algo que o usuário **já tem no disco** (nome de pasta,
 ## Mudanças registradas
 | id | desde | o que faz |
 |---|---|---|
-| `2026-12-zettel-rename` | 0.3.0 | HomeLab -> Zettel. Move `%APPDATA%/homelab-desktop` para `%APPDATA%/Zettel` (no Linux, `~/.config`) e `Documentos/HomeLab` para `Documentos/Zettel`, e acerta nos `.json` os caminhos absolutos que apontavam para as pastas antigas (`config/`, `data/` e a raiz do `userData`). |
+| `2026-12-zettel-rename` | 0.3.0 | HomeLab -> Zettel. Move `%APPDATA%/homelab-desktop` para `%APPDATA%/zettel` (no Linux, `~/.config`) e `Documentos/HomeLab` para `Documentos/Zettel`, e acerta nos `.json` os caminhos absolutos que apontavam para as pastas antigas (`config/`, `data/` e a raiz do `userData`). |
 
 ### `2026-12-zettel-rename`: detalhes
 - **Segredos** (`secrets.json`) vão junto: são cifrados pelo sistema para o usuário (não dependem do caminho).
@@ -26,4 +26,4 @@ Quando uma versão muda algo que o usuário **já tem no disco** (nome de pasta,
 - **Destino já tem arquivos** (o usuário abriu uma versão nova antes de migrar, por exemplo): não mistura nem sobrescreve; continua nas pastas antigas e avisa. Para resolver à mão, feche o app, deixe só uma das duas pastas com dados e abra de novo.
 - **Destino é só um esqueleto vazio** (pastas criadas por uma abertura anterior): é substituído pelos dados antigos.
 - **Backups** (`homelab-backup`): o formato continua lido como sempre; só o nome sugerido do arquivo novo passou a `zettel-backup-<data>.zip`.
-- **Instalador:** o `appId` continua `homelab` para o Windows tratar como a mesma instalação (atualização no lugar). Teste a atualização de uma instalação antiga antes de publicar.
+- **Instalador:** o `appId` passou de `homelab` para `zettel`, então o Windows trata como um app novo: a versão antiga (HomeLab) continua instalada ao lado até ser desinstalada, e os dados são levados pela migração na primeira abertura do Zettel.

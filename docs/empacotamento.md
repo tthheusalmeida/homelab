@@ -19,11 +19,11 @@ O instalador é gerado pelo `electron-builder` (config em `electron-builder.yml`
 
 ## Caminhos
 - `resolveResourcesDir` (`src/main/paths.ts`): empacotado usa `process.resourcesPath`; em desenvolvimento, `resources/` do projeto. O padrão do Whisper em Configurações é `<resources>/bin/<plataforma>-<arch>`.
-- Dados do usuário (`userData`): `%APPDATA%\Zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%\homelab-desktop`, ver `migracoes.md`). `HOMELAB_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\Zettel).
+- Dados do usuário (`userData`): `%APPDATA%\zettel` (fixo no código, igual em dev e instalado; antes da 0.3.0 era `%APPDATA%\homelab-desktop`, ver `migracoes.md`). `HOMELAB_USER_DATA_DIR` troca a pasta. Bibliotecas e jobs ficam nas pastas escolhidas em Configurações (padrão em Documentos\Zettel).
 - Desinstalar **não apaga** `userData` nem os dados do usuário (`deleteAppDataOnUninstall: false`).
 
 ## Identidade
-`appId: homelab`, nome `Zettel`, instalador por usuário (sem administrador), com escolha da pasta de instalação.
+`appId: zettel`, nome `Zettel`, instalador por usuário (sem administrador), com escolha da pasta de instalação.
 
 ## Tamanho
 O instalador fica pequeno de propósito (app + Whisper em CPU + ffmpeg). Os itens grandes (modelos do Whisper e o pacote CUDA, ~1 GB) são baixados pelo app. Até o assistente de instalação existir, um instalador novo não traz modelo: o job de vídeo avisa "Modelo Whisper não encontrado".
@@ -46,7 +46,7 @@ Baixe o `Zettel-<versão>.AppImage` do Release, marque como executável (`chmod 
 - Desinstalar **não apaga** `userData` nem os dados do usuário (`deleteAppDataOnUninstall: false`).
 
 ## Identidade
-`appId: homelab`, nome `Zettel`, instalador por usuário (sem administrador), com escolha da pasta de instalação.
+`appId: zettel`, nome `Zettel`, instalador por usuário (sem administrador), com escolha da pasta de instalação.
 
 ## Tamanho
 O instalador fica pequeno de propósito (app + Whisper em CPU + ffmpeg). Os itens grandes (modelos do Whisper e o pacote CUDA, ~1 GB) são baixados pelo app. Até o assistente de instalação existir, um instalador novo não traz modelo: o job de vídeo avisa "Modelo Whisper não encontrado".

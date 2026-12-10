@@ -58,7 +58,7 @@ describe('resolveBinDir packaged', () => {
 
 describe('resolveUserDataDir', () => {
   it('when HOMELAB_USER_DATA_DIR is not set, should use the Zettel folder inside the app data folder', () => {
-    expect(resolveUserDataDir('/home/u/.config', {})).toBe(path.join('/home/u/.config', 'Zettel'));
+    expect(resolveUserDataDir('/home/u/.config', {})).toBe(path.join('/home/u/.config', 'zettel'));
   });
 
   it('when HOMELAB_USER_DATA_DIR is set, should use it', () => {

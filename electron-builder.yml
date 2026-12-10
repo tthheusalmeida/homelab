@@ -1,7 +1,7 @@
 # Empacotamento do Zettel. Cada sistema tem o seu instalador, com só os binários do seu sistema,
 # e é gerado no próprio sistema (ver docs/empacotamento.md). Windows x64 (NSIS) e Linux x64 (AppImage);
 # sem assinatura de código.
-appId: homelab
+appId: zettel
 productName: Zettel
 copyright: Zettel
 directories:

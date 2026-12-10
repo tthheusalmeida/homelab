@@ -26,7 +26,7 @@ describe('main/breaking-changes/runner', () => {
     context = {
       appDataDir: path.join(dir, 'appdata'),
       documentsDir: path.join(dir, 'docs'),
-      userDataDir: path.join(dir, 'appdata', 'Zettel'),
+      userDataDir: path.join(dir, 'appdata', 'zettel'),
       dataRootDir: path.join(dir, 'docs', 'Zettel'),
       platform: process.platform,
       log: () => undefined,

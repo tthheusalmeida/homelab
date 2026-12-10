@@ -32,7 +32,7 @@ export const DataFiles = {
 export const DATA_ROOT_FOLDER = 'Zettel';
 
 /** Pasta de `userData` dentro dos dados de aplicativos do sistema (`%APPDATA%`, `~/.config`). */
-export const USER_DATA_FOLDER = 'Zettel';
+export const USER_DATA_FOLDER = 'zettel';
 
 /** Fundos iguais aos do tema (grafite e cinza claro), para a janela não piscar na cor errada ao abrir. */
 export const WINDOW_BACKGROUNDS = { dark: '#1b1b1b', light: '#f1f1f1' } as const;

@@ -25,7 +25,7 @@ describe('main/breaking-changes/zettel-rename', () => {
     context = {
       appDataDir: path.join(dir, 'appdata'),
       documentsDir: path.join(dir, 'docs'),
-      userDataDir: path.join(dir, 'appdata', 'Zettel'),
+      userDataDir: path.join(dir, 'appdata', 'zettel'),
       dataRootDir: path.join(dir, 'docs', 'Zettel'),
       platform: process.platform,
       log: () => undefined,
@@ -153,7 +153,7 @@ describe('main/breaking-changes/zettel-rename', () => {
     write(path.join(legacyUserData, 'settings.json'), '{}');
     // um arquivo onde deveria haver a pasta-pai do destino: criar o destino falha de verdade
     write(blocker, 'x');
-    context.userDataDir = path.join(blocker, 'Zettel');
+    context.userDataDir = path.join(blocker, 'zettel');
 
     const result = run();
 
