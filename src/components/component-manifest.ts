@@ -64,7 +64,7 @@ export function platformTarget(platform: string, arch: string): PlatformTarget {
 }
 
 const HUGGING_FACE = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main';
-const RELEASES = 'https://github.com/tthheusalmeida/homelab/releases/download/components-v1';
+const RELEASES = 'https://github.com/tthheusalmeida/zettel-desktop/releases/download/components-v1';
 
 export const CUDA_PACK_ID = 'cuda-pack';
 export const WHISPER_RUNTIME_ID = 'whisper-runtime';
@@ -95,7 +95,7 @@ const YTDLP_RELEASE = `https://github.com/yt-dlp/yt-dlp/releases/download/${YTDL
  * aqui e em `windows-bin.json` (o teste do catálogo confere os dois).
  */
 export const WINDOWS_BIN_PACKAGE = {
-  url: 'https://github.com/tthheusalmeida/homelab/releases/download/bin-v1/win32-x64.zip',
+  url: 'https://github.com/tthheusalmeida/zettel-desktop/releases/download/bin-v1/win32-x64.zip',
   sha256: '1b2b4cf8c31a8687e0600cf3550bda5961f7f756661da80d7ea9251e02d6a199',
   sizeBytes: 44_378_682,
 } as const;

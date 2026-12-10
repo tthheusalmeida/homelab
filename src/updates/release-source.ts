@@ -1,7 +1,7 @@
 import { compareVersions, parseVersion } from './version';
 
 /** Repositório público de onde saem as versões do Zettel. */
-export const UPDATE_REPOSITORY = 'tthheusalmeida/homelab';
+export const UPDATE_REPOSITORY = 'tthheusalmeida/zettel-desktop';
 
 /** Só tags de versão do app (`v1.2.3`): Releases de componentes e binários ficam de fora. */
 const APP_TAG = /^v\d+\.\d+\.\d+$/;

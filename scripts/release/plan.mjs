@@ -23,7 +23,7 @@ const messages = git('log', range, '--no-merges', '--format=%H%x1f%B%x1e')
 const plan = planRelease({
   tags,
   messages,
-  repository: process.env.GITHUB_REPOSITORY ?? 'tthheusalmeida/homelab',
+  repository: process.env.GITHUB_REPOSITORY ?? 'tthheusalmeida/zettel-desktop',
 });
 
 const notesIndex = process.argv.indexOf('--notes');

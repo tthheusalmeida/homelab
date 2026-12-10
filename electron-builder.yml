@@ -36,7 +36,7 @@ asarUnpack:
 publish:
   provider: github
   owner: tthheusalmeida
-  repo: homelab
+  repo: zettel-desktop
   releaseType: release
 # Binários nativos ficam fora do asar (precisam ser executados): <app>/resources/bin/<plataforma>-<arch>.
 # O instalador é pequeno: modelos do Whisper (*.bin) e o pacote CUDA (DLLs de GPU NVIDIA, ~1 GB) não

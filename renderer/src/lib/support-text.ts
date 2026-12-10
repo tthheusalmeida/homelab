@@ -1,5 +1,5 @@
 /** Repositório do projeto: destino do convite para apoiar com uma estrela. */
-export const REPOSITORY_URL = 'https://github.com/tthheusalmeida/homelab';
+export const REPOSITORY_URL = 'https://github.com/tthheusalmeida/zettel-desktop';
 
 /**
  * Instante do ponto crítico da implosão da logo (47% de 7,5 × `--duration-enter`): os hexágonos

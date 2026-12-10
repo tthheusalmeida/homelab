@@ -110,7 +110,7 @@ const run = promisify(execFile);
 const projectRoot = path.resolve(__dirname, '..', '..');
 const preloadPath = path.join(__dirname, '..', 'preload', 'index.js');
 
-// `userData` fica em <dados de aplicativos>/Zettel. As variáveis `HOMELAB_*` isolam os dados em
+// `userData` fica em <dados de aplicativos>/Zettel. As variáveis `ZETTEL_*` isolam os dados em
 // testes e desenvolvimento.
 app.setPath('userData', resolveUserDataDir(app.getPath('appData'), process.env));
 

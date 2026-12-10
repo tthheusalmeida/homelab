@@ -1,4 +1,4 @@
-# CLAUDE.md — Desktop (homelab-desktop)
+# CLAUDE.md — Desktop (zettel-desktop)
 
 App desktop (Windows e Linux; sem macOS) do Zettel: **Electron + React + IPC**. É a raiz do projeto Electron: o front fala com o back por **IPC** (não há HTTP). A migração do front + back para o desktop está **concluída**; o projeto evolui com funcionalidades novas, sempre pelo fluxo de `docs/versionamento.md`.
 

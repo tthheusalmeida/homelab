@@ -7,7 +7,7 @@
 <p align="center"><strong>Transforme vídeos, aulas e PDFs em conhecimento organizado, no seu computador.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/tthheusalmeida/homelab/releases/latest"><img alt="Última versão" src="https://img.shields.io/github/v/release/tthheusalmeida/homelab?style=flat-square&color=0e7490&label=vers%C3%A3o" /></a>
+  <a href="https://github.com/tthheusalmeida/zettel-desktop/releases/latest"><img alt="Última versão" src="https://img.shields.io/github/v/release/tthheusalmeida/zettel-desktop?style=flat-square&color=0e7490&label=vers%C3%A3o" /></a>
   <img alt="Plataformas" src="https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux-0e7490?style=flat-square" />
   <a href="LICENSE"><img alt="Licença PolyForm Strict" src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Strict-0e7490?style=flat-square" /></a>
 </p>
@@ -120,7 +120,7 @@ O **Zettel** é um app desktop (Windows e Linux) para quem aprende e pesquisa co
 
 ## Instalação
 
-Baixe a última versão em [Releases](https://github.com/tthheusalmeida/homelab/releases/latest).
+Baixe a última versão em [Releases](https://github.com/tthheusalmeida/zettel-desktop/releases/latest).
 
 **Windows:** execute `Zettel-Setup-<versão>.exe`. O instalador não pede administrador. Como não é assinado, o SmartScreen pode avisar: clique em *Mais informações > Executar assim mesmo*.
 

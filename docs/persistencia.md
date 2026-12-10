@@ -144,7 +144,7 @@ Hoje seus dados estão em pastas soltas (`D:\homelab\lib`, `D:/homelab/temp/docs
 4. Páginas e livros vão para a **pasta da biblioteca configurada nesta máquina**; o app reindexa. Jobs, chats, uso e configurações são recarregados reiniciando o app (botão "Reiniciar agora" ao final).
 5. A chave do Gemini precisa ser digitada de novo (aviso na tela final).
 
-**Formato:** `homelab-backup-AAAA-MM-DD.zip` com `manifest.json` (`version`, `createdAt`, `appVersion`, `items`), `library/` (páginas e `books/`), `inbox/`, `data/`, `config/`.
+**Formato:** `zettel-backup-AAAA-MM-DD.zip` com `manifest.json` (`version`, `createdAt`, `appVersion`, `items`), `library/` (páginas e `books/`), `inbox/`, `data/`, `config/`.
 
 **Implementação**
 - **Zip: biblioteca JavaScript, não ferramenta do sistema.** Não há zip nativo uniforme: o Node só tem `zlib` (gzip/deflate, sem formato zip) e o Electron não oferece zip. Cada sistema teria um caminho: no Windows o `tar.exe` (bsdtar, testado aqui) gera zip, o macOS tem `zip`/`ditto`, e o Linux **pode não ter** `zip` instalado. Além disso, programas externos não dão progresso por arquivo, não deixam ler só o `manifest.json` e dificultam a validação contra zip-slip.
