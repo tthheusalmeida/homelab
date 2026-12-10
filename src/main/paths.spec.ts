@@ -1,6 +1,12 @@
 import * as path from 'node:path';
 
-import { resolveBinDir, resolveFrontDist, resolveResourcesDir } from './paths';
+import {
+  resolveBinDir,
+  resolveDataRoot,
+  resolveFrontDist,
+  resolveResourcesDir,
+  resolveUserDataDir,
+} from './paths';
 
 const root = path.resolve('/projects/desktop');
 
@@ -47,5 +53,27 @@ describe('resolveBinDir packaged', () => {
     expect(resolveBinDir(resources, 'win32', 'x64', '/user')).toBe(
       path.join('/user', 'bin', 'win32-x64'),
     );
+  });
+});
+
+describe('resolveUserDataDir', () => {
+  it('when HOMELAB_USER_DATA_DIR is not set, should use the Zettel folder inside the app data folder', () => {
+    expect(resolveUserDataDir('/home/u/.config', {})).toBe(path.join('/home/u/.config', 'Zettel'));
+  });
+
+  it('when HOMELAB_USER_DATA_DIR is set, should use it', () => {
+    expect(resolveUserDataDir('/home/u/.config', { HOMELAB_USER_DATA_DIR: '/x/user' })).toBe(
+      '/x/user',
+    );
+  });
+});
+
+describe('resolveDataRoot', () => {
+  it('when HOMELAB_DATA_ROOT_DIR is not set, should use Zettel inside Documents', () => {
+    expect(resolveDataRoot('/docs', {})).toBe(path.join('/docs', 'Zettel'));
+  });
+
+  it('when HOMELAB_DATA_ROOT_DIR is set, should use it', () => {
+    expect(resolveDataRoot('/docs', { HOMELAB_DATA_ROOT_DIR: '/x/root' })).toBe('/x/root');
   });
 });

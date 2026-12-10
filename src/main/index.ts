@@ -81,7 +81,15 @@ import { PlatformSessions } from '../platform/platform-sessions';
 import { resolveFfmpegPath } from '../providers/ffmpeg-binary-resolver';
 import { resolveYtDlpPath } from '../providers/ytdlp-binary-resolver';
 import { seedBinDir } from './bin-seed';
-import { resolveBinDir, resolveDataRoot, resolveFrontDist, resolveResourcesDir } from './paths';
+import {
+  resolveBinDir,
+  resolveDataRoot,
+  resolveFrontDist,
+  resolveResourcesDir,
+  resolveUserDataDir,
+} from './paths';
+import { BREAKING_CHANGES } from './breaking-changes/registry';
+import { runBreakingChanges } from './breaking-changes/runner';
 import { isSettingsShortcut, isZoomInShortcut } from './shortcuts';
 import { createAppUpdater } from './app-updater-factory';
 import { createElectronNativeUpdater } from './electron-native-updater';
@@ -102,11 +110,34 @@ const run = promisify(execFile);
 const projectRoot = path.resolve(__dirname, '..', '..');
 const preloadPath = path.join(__dirname, '..', 'preload', 'index.js');
 
-// Permite isolar os dados (settings, segredos) em testes e desenvolvimento.
-const userDataOverride = process.env[MainEnv.USER_DATA_DIR];
+// `userData` fica em <dados de aplicativos>/Zettel. As variáveis `HOMELAB_*` isolam os dados em
+// testes e desenvolvimento.
+app.setPath('userData', resolveUserDataDir(app.getPath('appData'), process.env));
 
-if (userDataOverride) {
-  app.setPath('userData', userDataOverride);
+/** Raiz de dados em uso nesta abertura (só difere da padrão se a migração não conseguir mover a pasta). */
+let dataRootDir = resolveDataRoot(app.getPath('documents'), process.env);
+/** Avisos das mudanças que quebram a compatibilidade; mostrados ao usuário quando o app abre. */
+let startupNotices: string[] = [];
+
+// Mudanças que quebram a compatibilidade com dados antigos (ex.: HomeLab -> Zettel) rodam primeiro,
+// antes de qualquer parte do app ler as pastas. Com as variáveis de isolamento não tocam nos dados reais.
+if (!process.env[MainEnv.USER_DATA_DIR] && !process.env[MainEnv.DATA_ROOT_DIR]) {
+  const migration = runBreakingChanges({
+    changes: BREAKING_CHANGES,
+    appVersion: app.getVersion(),
+    context: {
+      appDataDir: app.getPath('appData'),
+      documentsDir: app.getPath('documents'),
+      userDataDir: app.getPath('userData'),
+      dataRootDir,
+      platform: process.platform,
+      log: (message) => console.info('[breaking-changes]', message),
+    },
+  });
+
+  app.setPath('userData', migration.userDataDir);
+  dataRootDir = migration.dataRootDir;
+  startupNotices = migration.warnings;
 }
 
 // Precisa ser chamado antes do app ficar pronto.
@@ -278,7 +309,7 @@ async function confirmMigration(plan: MigrationPlan) {
 async function migrateLegacyData(): Promise<void> {
   const outcome = await new LegacyMigration({
     userDataDir: app.getPath('userData'),
-    appPaths: createAppPaths(resolveDataRoot(app.getPath('documents'), process.env)),
+    appPaths: createAppPaths(dataRootDir),
     confirm: confirmMigration,
   }).run();
 
@@ -323,7 +354,7 @@ async function startCore(target: FrontTarget): Promise<{ needsSetup: boolean }> 
   const services = createServices({
     events,
     userDataDir: app.getPath('userData'),
-    rootDir: resolveDataRoot(app.getPath('documents'), process.env),
+    rootDir: dataRootDir,
     resourcesDir,
     packaged: app.isPackaged,
     platform: process.platform,
@@ -375,6 +406,9 @@ async function startCore(target: FrontTarget): Promise<{ needsSetup: boolean }> 
   });
 
   const firstRun = services.settings.isFirstRun();
+
+  // Idioma do primeiro uso: o do sistema (a conta, quando existir, passa o do perfil antes dele).
+  services.settingsService.ensureLanguage([app.getLocale()]);
 
   // O back roda dentro do main, como contêiner de injeção de dependência: sem HTTP e sem porta.
   // Job que termina com o app minimizado ou em segundo plano avisa pelo sistema operacional.
@@ -644,6 +678,15 @@ async function bootstrap(): Promise<void> {
     const { needsSetup } = await startCore(target);
 
     createMainWindow(target);
+
+    if (startupNotices.length > 0) {
+      void dialog.showMessageBox({
+        type: 'warning',
+        title: Messages.startupNoticeTitle,
+        message: Messages.startupNoticeMessage,
+        detail: startupNotices.join(String.fromCharCode(10, 10)),
+      });
+    }
 
     if (process.env[MainEnv.UPDATES] !== UPDATES_OFF) {
       appUpdater?.start();
