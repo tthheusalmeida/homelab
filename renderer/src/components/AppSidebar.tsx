@@ -1,4 +1,5 @@
 import {
+  type LucideIcon,
   BookOpen,
   FilePlus,
   Gauge,
@@ -29,10 +30,13 @@ import {
 import { Logo } from '#components/Hex';
 import { SidebarSection } from '#components/SidebarSection';
 import { SidebarRestartNotice } from '#components/SidebarRestartNotice';
+import { Wordmark } from '#components/Wordmark';
 import { SidebarUpdateNotice } from '#components/SidebarUpdateNotice';
 import { SidebarSetupProgress } from '#components/SidebarSetupProgress';
 import { useCollapsedGroups } from '#hooks/use-collapsed-groups';
 import { InboxStrings } from '#lib/inbox-text';
+import { useT } from '#hooks/use-language';
+import type { Dictionary } from '#locales/index';
 import { useActiveJobsCount } from '../pages/jobs/track/hooks/useActiveJobsCount';
 import { useRefreshLibraryOnJobDone } from '../pages/jobs/track/hooks/useRefreshLibraryOnJobDone';
 import { useInboxCount } from '../pages/library/hooks/useLibrary';
@@ -47,36 +51,44 @@ const JOBS_URL = '/jobs/track';
 const INBOX_URL = '/library/inbox';
 
 /**
- * Navegação do app. Ordem: HomeLab (Início), Biblioteca, Tarefas e IA (por último); Configurações fica
+ * Navegação do app. Ordem: Zettel (Início), Biblioteca, Tarefas e IA (por último); Configurações fica
  * no rodapé. Cada seção com rótulo pode ser recolhida (e o app lembra quais).
  */
-export const navigation = [
+/** Chave de um texto do menu em `Dictionary['nav']` (rótulos de grupo e títulos de item). */
+export type NavTextKey = keyof Dictionary['nav'];
+
+export interface NavGroup {
+  /** Sem `label` (o grupo do Início) não há rótulo nem recolher: o logo do topo já diz "Zettel". */
+  label: NavTextKey | null;
+  items: { title: NavTextKey; url: string; icon: LucideIcon }[];
+}
+
+export const navigation: NavGroup[] = [
   {
-    // Sem rótulo: o logo do topo já diz "HomeLab".
-    label: '',
-    items: [{ title: 'Início', url: '/', icon: Home }],
+    label: null,
+    items: [{ title: 'home', url: '/', icon: Home }],
   },
   {
-    label: 'Biblioteca',
+    label: 'library',
     items: [
-      { title: 'Páginas', url: '/library', icon: Library },
-      { title: 'Livros', url: '/library/books', icon: BookOpen },
-      { title: InboxStrings.name, url: INBOX_URL, icon: Inbox },
-      { title: 'Nova página', url: '/library/new', icon: FilePlus },
+      { title: 'pages', url: '/library', icon: Library },
+      { title: 'books', url: '/library/books', icon: BookOpen },
+      { title: 'inbox', url: INBOX_URL, icon: Inbox },
+      { title: 'newPage', url: '/library/new', icon: FilePlus },
     ],
   },
   {
-    label: 'Tarefas',
+    label: 'tasks',
     items: [
-      { title: 'Nova tarefa', url: '/jobs/create', icon: LayersPlus },
-      { title: 'Em andamento', url: '/jobs/track', icon: StepForward },
+      { title: 'newTask', url: '/jobs/create', icon: LayersPlus },
+      { title: 'inProgress', url: '/jobs/track', icon: StepForward },
     ],
   },
   {
-    label: 'IA',
+    label: 'ai',
     items: [
-      { title: 'Conversa', url: '/ai/chat', icon: MessageSquare },
-      { title: 'Consumo', url: '/ai/usage', icon: Gauge },
+      { title: 'chat', url: '/ai/chat', icon: MessageSquare },
+      { title: 'usage', url: '/ai/usage', icon: Gauge },
     ],
   },
 ];
@@ -96,6 +108,7 @@ export function findActiveUrl(pathname: string, urls: readonly string[]): string
 const navigationUrls = navigation.flatMap((group) => group.items.map((item) => item.url));
 
 export function AppSidebar() {
+  const t = useT();
   const location = useLocation();
   const navigate = useNavigate();
   const activeUrl = findActiveUrl(location.pathname, navigationUrls);
@@ -114,7 +127,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2.5 px-2 pt-1 font-semibold tracking-tight select-none">
           <Logo />
-          <span>HomeLab</span>
+          <Wordmark />
         </div>
       </SidebarHeader>
 
@@ -134,7 +147,7 @@ export function AppSidebar() {
                       className="select-none text-[13px] [&_svg]:size-[15px]"
                     >
                       <item.icon />
-                      <span>{item.title}</span>
+                      <span>{t.nav[item.title]}</span>
                     </SidebarMenuButton>
 
                     {badge && badge.count > 0 && (
@@ -154,21 +167,22 @@ export function AppSidebar() {
           // Sem rótulo (o grupo do Início) não há o que recolher.
           if (!group.label) {
             return (
-              <SidebarGroup key={group.label}>
+              <SidebarGroup key="home">
                 <SidebarGroupContent>{menu}</SidebarGroupContent>
               </SidebarGroup>
             );
           }
 
-          const isOpen = !collapsed.has(group.label);
+          const { label } = group;
+          const isOpen = !collapsed.has(label);
           const hasActive = group.items.some((item) => item.url === activeUrl);
 
           return (
             <SidebarSection
-              key={group.label}
-              label={group.label}
+              key={label}
+              label={t.nav[label]}
               open={isOpen}
-              onToggle={() => toggleGroup(group.label)}
+              onToggle={() => toggleGroup(label)}
               hasActive={hasActive}
             >
               {menu}
@@ -193,7 +207,7 @@ export function AppSidebar() {
               className="select-none text-[13px] [&_svg]:size-[15px]"
             >
               <Settings />
-              <span>Configurações</span>
+              <span>{t.nav.settings}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

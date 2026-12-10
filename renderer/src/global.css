@@ -1378,13 +1378,10 @@
   color: var(--brand);
 }
 
-.boot-splash__name {
-  margin: 0;
-  font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
+.boot-splash__wordmark {
+  height: 1.5rem;
+  width: auto;
+  color: var(--foreground);
 }
 
 /* ------------------------------------------------------------------

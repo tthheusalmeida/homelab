@@ -25,8 +25,10 @@ import {
 } from '#ui/sidebar';
 
 import { RestartBanner } from './components/RestartBanner';
+import { PoweredBy } from '#components/PoweredBy';
 import { SidebarSection } from '#components/SidebarSection';
 import { SnackbarProvider } from '#components/Snackbar';
+import { useT } from '#hooks/use-language';
 import { useCollapsedGroups } from '#hooks/use-collapsed-groups';
 import { useMarkRestartPending, useRestartPending } from '#hooks/use-restart-pending';
 import { relaunchApp } from '#lib/restart';
@@ -73,6 +75,7 @@ const isSectionId = (value: string | null | undefined): value is SectionId =>
  * `initialSection` vem do endereço (`?section=`); seção desconhecida cai em Aparência.
  */
 export function SettingsApp({ initialSection }: { initialSection?: string | null }) {
+  const t = useT();
   const [sectionId, setSectionId] = useState<SectionId>(
     isSectionId(initialSection) ? initialSection : 'appearance',
   );
@@ -94,9 +97,9 @@ export function SettingsApp({ initialSection }: { initialSection?: string | null
       {/* Mesmo cabeçalho das outras telas (prompt, título e descrição); o comando acompanha a seção. */}
       <div className="flex h-full min-h-0 flex-col gap-4">
         <PageHeader
-          title={Strings.title}
+          title={t.settings.title}
           command={`settings --${section.id}`}
-          description={Strings.subtitle}
+          description={t.settings.subtitle}
         />
 
       <div
@@ -142,6 +145,9 @@ export function SettingsApp({ initialSection }: { initialSection?: string | null
               );
             })}
           </SidebarContent>
+          <div className="border-t px-4 py-3">
+            <PoweredBy />
+          </div>
         </Sidebar>
 
         <div className="flex min-w-0 flex-1 flex-col">
