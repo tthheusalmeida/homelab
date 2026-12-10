@@ -145,9 +145,6 @@ export function SettingsApp({ initialSection }: { initialSection?: string | null
               );
             })}
           </SidebarContent>
-          <div className="border-t px-4 py-3">
-            <PoweredBy />
-          </div>
         </Sidebar>
 
         <div className="flex min-w-0 flex-1 flex-col">
@@ -183,6 +180,11 @@ export function SettingsApp({ initialSection }: { initialSection?: string | null
           {restartPending && <RestartBanner onRestart={() => void relaunchApp()} />}
         </div>
       </div>
+
+      {/* Assinatura no pé da janela: visível em toda seção, fora da lista de menus. */}
+      <footer className="flex shrink-0 justify-center">
+        <PoweredBy />
+      </footer>
       </div>
     </SnackbarProvider>
   );
