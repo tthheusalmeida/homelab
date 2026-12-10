@@ -10,6 +10,11 @@ const jobs: QueryState = { isLoading: false, isError: false };
 const usage: QueryState = { isLoading: false, isError: false };
 const useAiUsageSpy = vi.fn();
 
+// A lista de tipos lê a conta para travar os cartões; estas telas testam só os estados da página.
+vi.mock("#hooks/use-account", () => ({
+  useAccount: () => ({ data: undefined }),
+  useOpenCheckout: () => ({ mutate: vi.fn(), isPending: false, error: null }),
+}));
 vi.mock("./jobs/create/hooks/useJobsTypes", () => ({
   useJobTypes: () => jobTypes,
 }));

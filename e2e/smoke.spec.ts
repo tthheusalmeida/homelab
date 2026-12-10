@@ -40,6 +40,8 @@ const isolatedEnv = (dir: string): NodeJS.ProcessEnv => ({
   HOMELAB_USER_DATA_DIR: dir,
   // Os testes não consultam o GitHub atrás de versão nova.
   HOMELAB_UPDATES: 'off',
+  // Sem login: o bypass só existe fora do app instalado.
+  HOMELAB_ACCOUNT_BYPASS: '1',
   HOMELAB_DATA_ROOT_DIR: dataRoot(dir),
 });
 

@@ -25,6 +25,23 @@ describe('SecretStore', () => {
     await expect(store.get('gemini.apiKey')).resolves.toBeNull();
   });
 
+  it('when removing a secret, should forget it and keep the others', async () => {
+    const store = new SecretStore(new JsonFile(target), fakeCipher());
+
+    await store.set('gemini.apiKey', 'AIza-a');
+    await store.set('account.refreshToken', 'tok');
+    store.remove('account.refreshToken');
+
+    expect(store.has('account.refreshToken')).toBe(false);
+    await expect(store.get('gemini.apiKey')).resolves.toBe('AIza-a');
+  });
+
+  it('when removing a secret that does not exist, should do nothing', () => {
+    const store = new SecretStore(new JsonFile(target), fakeCipher());
+
+    expect(() => store.remove('account.refreshToken')).not.toThrow();
+  });
+
   it('when saving a secret, should read it back decrypted', async () => {
     const store = new SecretStore(new JsonFile(target), fakeCipher());
 

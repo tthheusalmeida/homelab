@@ -18,6 +18,7 @@ import type {
   BookCreateRequest,
   BookDetail,
   BookListRequest,
+  BookPreview,
   BookMarkChapterReadRequest,
   BookReading,
   BookRequest,
@@ -56,6 +57,7 @@ import type {
   ChatSendResponse,
   ChatSummary,
 } from './chat';
+import type { AccountState } from './account';
 import type { AppNotice } from './events';
 import type { HealthReport } from './health';
 import type {
@@ -128,6 +130,20 @@ import type {
  * Cada fase acrescenta aqui os canais do seu domínio.
  */
 export interface IpcContracts {
+  /** Estado da conta e do plano (quem está logado e o que o app libera). */
+  [IpcChannels.account.state]: { request: void; response: AccountState };
+  /** Abre o login no navegador e espera o retorno; responde o estado já com a conta. */
+  [IpcChannels.account.signIn]: { request: void; response: AccountState };
+  /** Abre o pagamento do Pro no navegador. */
+  [IpcChannels.account.checkout]: { request: void; response: void };
+  /** Abre o portal de assinatura (cartão, faturas, cancelar) no navegador. */
+  [IpcChannels.account.portal]: { request: void; response: void };
+  /** Abre a área de assinaturas do site (desistir da compra em até 7 dias). */
+  [IpcChannels.account.subscriptions]: { request: void; response: void };
+  [IpcChannels.account.cancelSignIn]: { request: void; response: AccountState };
+  [IpcChannels.account.signOut]: { request: void; response: AccountState };
+  /** Confirma o plano no servidor agora. */
+  [IpcChannels.account.refresh]: { request: void; response: AccountState };
   [IpcChannels.app.ping]: { request: void; response: 'pong' };
   [IpcChannels.app.version]: { request: void; response: string };
   [IpcChannels.app.relaunch]: { request: void; response: void };
@@ -310,6 +326,7 @@ export interface IpcContracts {
   [IpcChannels.library.infographic.delete]: { request: LibraryDocumentRequest; response: void };
   [IpcChannels.library.reindex]: { request: void; response: LibraryRebuildResult };
   [IpcChannels.library.books.list]: { request: BookListRequest; response: BookSummary[] };
+  [IpcChannels.library.books.preview]: { request: void; response: BookPreview[] };
   [IpcChannels.library.books.get]: { request: BookRequest; response: BookDetail };
   [IpcChannels.library.books.read]: { request: BookRequest; response: BookReading };
   [IpcChannels.library.books.create]: { request: BookCreateRequest; response: BookDetail };

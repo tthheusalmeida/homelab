@@ -13,6 +13,16 @@ describe('createHandlers', () => {
 
     new IpcRegistrar(ipc).register(
       createHandlers({
+        account: {
+          state: jest.fn(),
+          refresh: jest.fn(),
+          signIn: jest.fn(),
+          cancelSignIn: jest.fn(),
+          signOut: jest.fn(),
+          openCheckout: jest.fn(),
+          openPortal: jest.fn(),
+          openSubscriptions: jest.fn(),
+        },
         appInfo: {
           version: () => '0.0.1',
           relaunch: jest.fn(),

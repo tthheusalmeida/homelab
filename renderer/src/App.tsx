@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "react-router/dom";
 
+import { AccountGate } from "#components/AccountGate";
 import { AppearanceProvider } from "#components/AppearanceProvider";
 import { SnackbarProvider } from "#components/Snackbar";
 
@@ -16,7 +17,9 @@ export default function App() {
     <AppearanceProvider>
       <QueryClientProvider client={queryClient}>
         <SnackbarProvider>
-          <RouterProvider router={router} />
+          <AccountGate>
+            <RouterProvider router={router} />
+          </AccountGate>
         </SnackbarProvider>
       </QueryClientProvider>
     </AppearanceProvider>

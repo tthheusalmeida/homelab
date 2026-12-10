@@ -6,6 +6,10 @@ import userEvent from "@testing-library/user-event";
 const mutate = vi.fn();
 const mutationState = { isPending: false, isError: false };
 
+vi.mock("#hooks/use-account", () => ({
+  useAccount: () => ({ data: undefined }),
+  useOpenCheckout: () => ({ mutate: vi.fn(), isPending: false, error: null }),
+}));
 vi.mock("../hooks/useCreateVideoToTranscript", () => ({
   useCreateVideoToTranscript: () => ({ mutate, ...mutationState }),
 }));

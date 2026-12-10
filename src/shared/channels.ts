@@ -15,6 +15,16 @@ export const IpcChannels = {
     restartPending: 'app:restart-pending',
     markRestartPending: 'app:mark-restart-pending',
   },
+  account: {
+    state: 'account:state',
+    signIn: 'account:sign-in',
+    cancelSignIn: 'account:cancel-sign-in',
+    signOut: 'account:sign-out',
+    refresh: 'account:refresh',
+    checkout: 'account:checkout',
+    portal: 'account:portal',
+    subscriptions: 'account:subscriptions',
+  },
   settings: {
     get: 'settings:get',
     update: 'settings:update',
@@ -121,6 +131,7 @@ export const IpcChannels = {
     reindex: 'library:reindex',
     books: {
       list: 'library:books:list',
+      preview: 'library:books:preview',
       get: 'library:books:get',
       read: 'library:books:read',
       create: 'library:books:create',

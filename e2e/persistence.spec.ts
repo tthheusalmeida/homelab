@@ -50,6 +50,8 @@ function launch(sandbox: Sandbox): Promise<ElectronApplication> {
       HOMELAB_USER_DATA_DIR: sandbox.userData,
       // Os testes não consultam o GitHub atrás de versão nova.
       HOMELAB_UPDATES: 'off',
+      // Sem login: o bypass só existe fora do app instalado.
+      HOMELAB_ACCOUNT_BYPASS: '1',
       HOMELAB_DATA_ROOT_DIR: sandbox.dataRoot,
     },
   });

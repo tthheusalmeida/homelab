@@ -15,6 +15,8 @@ interface PageHeaderProps {
   status?: ReactNode;
   /** Botões à direita. */
   actions?: ReactNode;
+  /** Etiqueta no canto superior direito (ex.: `ProTag`, que marca uma tela do plano Pro). */
+  tag?: ReactNode;
   /** Filtros, busca ou abas da tela: ficam presos junto com o cabeçalho, abaixo da descrição. */
   toolbar?: ReactNode;
   /**
@@ -40,6 +42,7 @@ export function PageHeader({
   command,
   status,
   actions,
+  tag,
   toolbar,
   compact = false,
   className,
@@ -58,8 +61,10 @@ export function PageHeader({
     const row = (
       <header
         data-slot="page-header"
-        className={cn("border-b border-border bg-background px-4 py-2", className)}
+        className={cn("relative border-b border-border bg-background px-4 py-2", className)}
       >
+        {tag && <div className="absolute top-1/2 right-4 -translate-y-1/2">{tag}</div>}
+
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex min-w-0 items-baseline gap-3">
             <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
@@ -79,10 +84,12 @@ export function PageHeader({
     <header
       data-slot="page-header"
       className={cn(
-        "space-y-3 border-b border-border bg-background px-4 pt-4 pb-4",
+        "relative space-y-3 border-b border-border bg-background px-4 pt-4 pb-4",
         className,
       )}
     >
+      {tag && <div className="absolute top-3 right-4">{tag}</div>}
+
       {prompt}
 
       <div className="flex flex-wrap items-end justify-between gap-4">

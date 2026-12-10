@@ -42,6 +42,10 @@ import { SettingsBackConfig } from '../settings/settings-back-config';
 
 import { BackContainer } from './back-container';
 import { BackServices } from './back-services';
+import { JobTracking } from '../jobs/job-tracking';
+import type { JobStatusId } from '../shared/contracts/jobs';
+import { createAccount } from './account-composition';
+import { loadDevEnv } from './dev-env';
 import { createServices } from './composition';
 import { applyCspHeader, buildContentSecurityPolicy, CSP_HEADER } from './content-security-policy';
 import {
@@ -356,6 +360,30 @@ async function startCore(target: FrontTarget): Promise<{ needsSetup: boolean }> 
   });
   // O assistente local só roda enquanto o app está aberto.
   app.on('will-quit', () => services.assistant.stop());
+  // Em desenvolvimento, as variáveis HOMELAB_* (site local, chaves públicas) podem vir do .env.local da raiz.
+  if (!app.isPackaged) {
+    const devEnvFile = path.join(app.getAppPath(), '.env.local');
+
+    if (fs.existsSync(devEnvFile)) {
+      loadDevEnv(fs.readFileSync(devEnvFile, 'utf8'), process.env);
+    }
+  }
+
+  // Conta: login pelo site (navegador do sistema) e plano confirmado no servidor; sem acesso, os canais do IPC respondem ACCOUNT_REQUIRED.
+  const { account, policy: accessPolicy } = createAccount({
+    userDataDir: app.getPath('userData'),
+    resourcesDir,
+    packaged: app.isPackaged,
+    env: process.env,
+    readText: (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null),
+    secrets: services.secrets,
+    fetchFn: (url, init) => net.fetch(url, init),
+    openExternal: (url) => shell.openExternal(url),
+    publish: (state) => events.publish(IpcEvents.accountChanged, state),
+  });
+  await account.start();
+  app.on('before-quit', () => account.stop());
+
   // Vídeos que exigem login: o usuário entra uma vez numa janela do app, os logins ficam cifrados e vão ao yt-dlp em arquivo temporário.
   const cookieVault = new CookieVault(services.secrets, () => Date.now());
   const platformSessions = new PlatformSessions({
@@ -459,6 +487,25 @@ async function startCore(target: FrontTarget): Promise<{ needsSetup: boolean }> 
   const notices = new NoticeStore();
 
   const jobService = container.get<JobService>(JobService);
+  accessPolicy.attachJobs(
+    new JobTracking(
+      {
+        find: (id) => {
+          try {
+            const job = jobService.findById(id);
+
+            return { type: job.name ?? '', status: job.status as JobStatusId };
+          } catch {
+            return null;
+          }
+        },
+      },
+      {
+        set: (run, ms) => setInterval(run, ms),
+        clear: (handle) => clearInterval(handle as NodeJS.Timeout),
+      },
+    ),
+  );
   const pdfCheckpoints = container.get<PdfCheckpointStore>(PdfCheckpointStore);
   const jobsReport = jobService.startupReport();
 
@@ -526,9 +573,12 @@ async function startCore(target: FrontTarget): Promise<{ needsSetup: boolean }> 
     events,
   });
 
-  new IpcRegistrar(ipcMain).register(
+  new IpcRegistrar(ipcMain, undefined, (channel, payload) =>
+    accessPolicy.check(channel, payload),
+  ).register(
     createHandlers({
       events,
+      account,
       platformLogin: platformSessions,
       platformLogins: platformSessions,
       mindMapImages: new MindMapImageSaver(filePicker),

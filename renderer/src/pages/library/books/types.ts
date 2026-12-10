@@ -17,6 +17,12 @@ export const bookKindOptions = (
 export type BookCoverColor = AccentId | "slate";
 
 /** Campos da capa; o texto da capa é o título, o subtítulo e o tipo. */
+/** O que a tela bloqueada sabe de cada livro: só a cor e o tipo (sem título nem conteúdo). */
+export interface BookPreview {
+  coverColor: BookCoverColor;
+  kind: BookKind;
+}
+
 export interface BookCoverData {
   subtitle: string;
   coverColor: BookCoverColor;

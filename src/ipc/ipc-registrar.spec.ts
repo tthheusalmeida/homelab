@@ -81,6 +81,99 @@ describe('IpcRegistrar', () => {
     });
   });
 
+  it('when the guard refuses a channel, should answer with the guard error and not run the route', async () => {
+    const ipc = new FakeIpcMain();
+    const run = jest.fn();
+    const guard = () => {
+      throw new IpcError(IpcErrorCode.ACCOUNT_REQUIRED, 'Entre na conta');
+    };
+
+    new IpcRegistrar(ipc, undefined, guard).register([
+      new FakeHandler([route(IpcChannels.app.version, run)]),
+    ]);
+
+    await expect(ipc.invoke(IpcChannels.app.version)).resolves.toEqual({
+      ok: false,
+      error: { code: IpcErrorCode.ACCOUNT_REQUIRED, message: 'Entre na conta' },
+    });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('when the guard allows a channel, should run the route', async () => {
+    const ipc = new FakeIpcMain();
+    const guard = jest.fn();
+
+    new IpcRegistrar(ipc, undefined, guard).register([
+      new FakeHandler([route(IpcChannels.app.version, () => '1')]),
+    ]);
+
+    await expect(ipc.invoke(IpcChannels.app.version)).resolves.toEqual({ ok: true, data: '1' });
+    expect(guard).toHaveBeenCalledWith(IpcChannels.app.version, undefined);
+  });
+
+  it('when an async guard refuses after waiting, should answer with its error and not run the route', async () => {
+    const ipc = new FakeIpcMain();
+    const run = jest.fn();
+    const guard = async () => {
+      await Promise.resolve();
+
+      throw new IpcError(IpcErrorCode.QUOTA_EXCEEDED, 'Cota do dia acabou');
+    };
+
+    new IpcRegistrar(ipc, undefined, guard).register([
+      new FakeHandler([route(IpcChannels.app.version, run)]),
+    ]);
+
+    await expect(ipc.invoke(IpcChannels.app.version)).resolves.toEqual({
+      ok: false,
+      error: { code: IpcErrorCode.QUOTA_EXCEEDED, message: 'Cota do dia acabou' },
+    });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('when the guard gives a ticket, should tell it the route data when the route works', async () => {
+    const ipc = new FakeIpcMain();
+    const settle = jest.fn();
+    const guard = jest.fn(() => ({ settle }));
+
+    new IpcRegistrar(ipc, undefined, guard).register([
+      new FakeHandler([route(IpcChannels.app.version, () => 'v1')]),
+    ]);
+
+    await ipc.invoke(IpcChannels.app.version, { a: 1 });
+
+    expect(guard).toHaveBeenCalledWith(IpcChannels.app.version, { a: 1 });
+    expect(settle).toHaveBeenCalledWith({ ok: true, data: 'v1' });
+  });
+
+  it('when the route fails, should tell the ticket and still answer with the error', async () => {
+    const ipc = new FakeIpcMain();
+    const settle = jest.fn();
+
+    new IpcRegistrar(ipc, undefined, () => ({ settle })).register([
+      new FakeHandler([
+        route(IpcChannels.app.version, () => {
+          throw new IpcError(IpcErrorCode.VALIDATION, 'inválido');
+        }),
+      ]),
+    ]);
+
+    await expect(ipc.invoke(IpcChannels.app.version)).resolves.toMatchObject({ ok: false });
+    expect(settle).toHaveBeenCalledWith({ ok: false });
+  });
+
+  it('when the ticket itself throws, should not change the answer of the route', async () => {
+    const ipc = new FakeIpcMain();
+
+    new IpcRegistrar(ipc, undefined, () => ({
+      settle: () => {
+        throw new Error('boom');
+      },
+    })).register([new FakeHandler([route(IpcChannels.app.version, () => 'v1')])]);
+
+    await expect(ipc.invoke(IpcChannels.app.version)).resolves.toEqual({ ok: true, data: 'v1' });
+  });
+
   it('when the same channel is registered twice, should throw', () => {
     const registrar = new IpcRegistrar(new FakeIpcMain());
     const handler = new FakeHandler([route(IpcChannels.app.ping, () => 'pong')]);

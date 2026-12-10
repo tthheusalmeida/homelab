@@ -5,6 +5,8 @@ import userEvent from '@testing-library/user-event';
 import {
   SNACKBAR_DURATION_MS,
   SNACKBAR_ERROR_DURATION_MS,
+  SNACKBAR_ERROR_MAX_MS,
+  SNACKBAR_ERROR_MS_PER_CHAR,
   SNACKBAR_EXIT_MS,
   SnackbarProvider,
   useSnackbar,
@@ -191,6 +193,27 @@ describe('Snackbar', () => {
     });
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['a long error', 100, 100 * SNACKBAR_ERROR_MS_PER_CHAR],
+    ['a huge error', 1000, SNACKBAR_ERROR_MAX_MS],
+  ])('when %s is shown, should stay on screen proportionally to its length up to a limit', async (_name, length, expected) => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    function LongError() {
+      const snackbar = useSnackbar();
+
+      return <button onClick={() => snackbar.error('x'.repeat(length))}>falhar muito</button>;
+    }
+
+    render(
+      <SnackbarProvider>
+        <LongError />
+      </SnackbarProvider>,
+    );
+    await user.click(screen.getByRole('button', { name: 'falhar muito' }));
+
+    expect(screen.getByTestId('snackbar-progress')).toHaveStyle({ animationDuration: `${expected}ms` });
   });
 
   it('when something is created, should appear at the bottom center and run the action', async () => {

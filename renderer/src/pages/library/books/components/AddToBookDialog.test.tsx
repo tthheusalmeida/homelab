@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
+import { IpcError, IpcErrorCode } from "#shared/errors";
+import { createTestQueryClient } from "#test/utils";
 import { renderWithSnackbar as render } from "#test/utils";
 import userEvent from "@testing-library/user-event";
 
-const books = { data: [] as unknown[], isLoading: false };
+const books = { data: [] as unknown[], isLoading: false, error: null as unknown };
 const add = { mutate: vi.fn(), isPending: false, isError: false };
 const create = { mutate: vi.fn(), isPending: false, isError: false };
 const useBooksSpy = vi.fn();
@@ -37,10 +40,29 @@ const setup = () => {
   return { onOpenChange, user: userEvent.setup() };
 };
 
+describe("AddToBookDialog without the Pro plan", () => {
+  it("when the plan does not include books, should explain it and offer to subscribe instead of a list", () => {
+    books.data = undefined as never;
+    books.isLoading = false;
+    books.error = new IpcError(IpcErrorCode.PLAN_REQUIRED, "Livros fazem parte do plano Pro.");
+
+    render(
+      <QueryClientProvider client={createTestQueryClient()}>
+        <AddToBookDialog open onOpenChange={vi.fn()} documentId="d1" />
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByText(/livros fazem parte do plano pro/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Assinar o Pro" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Nome do novo livro")).not.toBeInTheDocument();
+  });
+});
+
 describe("AddToBookDialog", () => {
   beforeEach(() => {
     books.data = [summary("b1", "Pós"), summary("b2", "Curso", true)];
     books.isLoading = false;
+    books.error = null;
     add.mutate.mockReset();
     add.isError = false;
     add.isPending = false;

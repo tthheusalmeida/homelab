@@ -1,4 +1,5 @@
 import type {
+  BookPreview,
   BookDetail,
   BookPosition,
   BookReading,
@@ -18,6 +19,11 @@ import { ipc } from '#lib/ipc';
 
 export function getBooks(documentId?: string): Promise<BookSummary[]> {
   return ipc.invoke(IpcChannels.library.books.list, documentId ? { documentId } : {});
+}
+
+/** Só cor e tipo de cada livro (vale em qualquer plano): serve para a tela bloqueada desenhar a estante. */
+export function getBooksPreview(): Promise<BookPreview[]> {
+  return ipc.invoke(IpcChannels.library.books.preview);
 }
 
 export function getBook(id: string): Promise<BookDetail> {
