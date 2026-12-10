@@ -18,8 +18,8 @@ export function PoweredBy({ className }: { className?: string }) {
         className,
       )}
     >
-      <span>powered by</span>
-      <FalgrinMark className="h-4" />
+      <span>powered by</span>{' '}
+      <FalgrinMark className="h-4" />{' '}
       <span className="font-semibold tracking-[0.2em] text-foreground uppercase">Falgrin</span>
     </ExternalLink>
   );
